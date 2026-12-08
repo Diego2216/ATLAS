@@ -11,7 +11,7 @@
     "gsap": "^3.13.0",
     "lightweight-charts": "^5.0.0",
     "echarts": "^5.6.0",
-    "lucide": "npm:lucide@^0.468.0",
+    "lucide": "^0.468.0",
     "@fontsource-variable/geist": "^5.2.0",
     "@fontsource-variable/geist-mono": "^5.2.0"
   },
