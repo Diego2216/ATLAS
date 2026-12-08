@@ -1,0 +1,9 @@
+'use strict';
+window.AtlasReplay=(()=>{
+const contracts=new Set(['OVER','UNDER','DIFFER','MATCH']),sources=new Set(['local','public']),markets=new Set(['R_100','R_75','R_50','R_25','R_10','RDBEAR','RDBULL']);
+const digit=d=>Number.isInteger(d)&&d>=0&&d<=9;
+function evaluate(d,c,b){return c==='OVER'?d>b:c==='UNDER'?d<b:c==='DIFFER'?d!==b:d===b}
+function parse(payload){const rows=Array.isArray(payload)?payload:payload?.records??payload?.rows;if(!Array.isArray(rows)||rows.length>10000)throw Error('Arquivo inválido ou superior a 10.000 registros');let invalid=0,duplicates=0,mismatch=0;const seen=new Set(),out=[];for(const r of rows){if(!r||!markets.has(r.market)||!contracts.has(r.c)||!digit(r.b)||!digit(r.d)||!sources.has(r.source)||typeof r.session!=='string'||r.session.length>100||!Number.isSafeInteger(r.tick)||r.tick<0||typeof r.win!=='boolean'){invalid++;continue}const key=JSON.stringify([r.session,r.source,r.market,r.tick]);if(seen.has(key)){duplicates++;continue}seen.add(key);const win=evaluate(r.d,r.c,r.b);if(win!==r.win)mismatch++;out.push({session:r.session,source:r.source,market:r.market,c:r.c,b:r.b,d:r.d,tick:r.tick,win,previous:digit(r.previous)?r.previous:null})}return {total:rows.length,invalid,duplicates,mismatch,rows:out}}
+function cohorts(rows){const groups=new Map();for(const r of rows){const k=[r.source,r.market,r.c,r.b].join(' / ');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}return [...groups].map(([key,a])=>{const known=a.filter(r=>r.previous!==null);return{key,missing:a.length-known.length,low:AtlasStats.outcomes(known.filter(r=>r.previous<2)),rest:AtlasStats.outcomes(known.filter(r=>r.previous>=2))}})}
+return{parse,cohorts,evaluate};
+})();

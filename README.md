@@ -1,14 +1,9 @@
 # ATLAS — Synthetic Intelligence System
-
-V0.1.0 — terminal independente de pesquisa e simulação local.
-
-Referência funcional: documentação T01–T12 do estudo Bear Bot Pro, Ultra 7.7.9, Ultra 10.0 e Differ IA 3.5. Identidade original ATLAS: #010504, #20e7a0, #69dce8, #52756f, #e8fff5. Não há dependência do Bear Bot nem do PROBEAR em execução.
-
-Abra index.html em um navegador moderno. Sem instalação ou credenciais. O feed é aleatório local, não Deriv. Cada entrada manual é resolvida pelo próximo tick do mercado selecionado. Resultados WIN/LOSS são classificações virtuais, sem saldo real ou payout. Histórico e CSV apenas nesta sessão. Frequências e desvios são descritivos, não sinais de compra.
-
-## Escopo
-- Terminal, Ultra, Cross-Market, Differ, Laboratório, Histórico, Proteções e Sistema.
-- Sete mercados ilustrativos, janela 10/25/50/300, OVER/UNDER/DIFFER/MATCH, distribuição, sequência, taxa teórica uniforme e desvio.
-- Pausa, cancelamento de amostra pendente, emergência, limite de amostras e histórico.
-- Indicadores proprietários (score, pressão, A→B, loss virtual e sintonia) explicitamente não reproduzidos. Combo, Copy Trade, martingale e automação financeira não implementados.
-- Feed Deriv, autenticação, persistência, validação independente, testes de navegador e publicação hospedada pendentes.
+Versão 0.3.0 — construção inicial, sem homologação.
+Abra index.html com a pasta src/ no mesmo diretório (por servidor estático local, ou navegador compatível). Versão original preservada em archive/v0.1.html.
+Identidade: #010504, #20e7a0, #69dce8, #52756f, #e8fff5.
+Módulos: Terminal, Ultra, Cross-Market, Differ, Laboratório, Histórico, Proteções, Replay/Arquivo, Revisão offline, Auditoria, Sistema.
+Fonte padrão local aleatória. Fonte pública Deriv opcional, sem credenciais, apenas dados. Amostras virtuais não são ordens DEMO nem reais; classificação pelo próximo tick válido recebido. Frequências, entropia, qui-quadrado descritivo e intervalos não são sinais.
+Arquivo local opcional, exportações CSV e JSON; revisão offline e coortes fixas. Nenhuma integração com Bear Bot ou PROBEAR necessária.
+Documentação: docs/BUILD_020.md, docs/CHECKPOINT_030.md. Referência API: https://developers.deriv.com/docs/options/ws-public/
+Testes e homologação adiados pelo responsável. Nenhuma vantagem preditiva comprovada. Nenhuma execução financeira.
