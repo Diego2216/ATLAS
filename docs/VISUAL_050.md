@@ -1,0 +1,4 @@
+# ATLAS 0.5.0 — Immersive Intelligence Experience
+Escopo exclusivamente visual. Novos arquivos src/immersive.css e src/immersive.js. Preservados scripts de analytics, public-feed, deriv-config, archive, replay, preferences, quality e toda lógica inline original. Nenhuma credencial.
+Componentes: partículas Canvas com conexões ao cursor, pausa em aba oculta e redução de movimento; spotlight nos cards; três temas de apresentação; glow e velocidade; modo alto desempenho; menu retrátil; navegação Ctrl+K em dialog nativo; tela cheia; medidores SVG de observado/teórico e preenchimento da janela; feedback de estado de feed; transições curtas; preferências locais. Estados de risco sem alteração semântica. O medidor observado é histórico descritivo, não previsão.
+A versão estática não depende de npm. O build avançado anterior continua opcional e não foi validado. Testes de navegador e feed continuam pendentes.
