@@ -1,0 +1,11 @@
+/* Coach marks: no overlay blocks existing controls or emergency. */
+.guide-launch{border-color:#20e7a0;color:#20e7a0;font-weight:650;white-space:nowrap;background:#0b281b;font-size:12px}
+#guideCoach[hidden],#guideHalo[hidden]{display:none!important}
+#guideCoach{position:fixed;z-index:100;right:18px;bottom:18px;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:17px;background:#071711;border:1px solid #20e7a0;border-radius:12px;color:#e8fff5;box-shadow:0 16px 60px #000b,0 0 26px #20e7a022;font:14px system-ui,sans-serif}
+.guide-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.guide-head h2{font:650 18px system-ui,sans-serif;color:#e8fff5;letter-spacing:-.02em;margin:5px 0 10px}.guide-head span{font:11px var(--atlas-mono);color:#20e7a0;letter-spacing:.08em}#guideClose{font-size:20px;padding:0 8px;line-height:28px}
+.guide-progress{height:4px;border-radius:3px;background:#214238;margin-bottom:12px;overflow:hidden}#guideProgress{height:100%;background:#20e7a0;transition:width .2s}
+#guideText{font:14px/1.5 system-ui,sans-serif;color:#e8fff5;white-space:pre-line}#guideStatus{font:12px/1.5 system-ui,sans-serif;color:#69dce8;margin:9px 0;white-space:pre-line}#guideCoach small{display:block;font:11px system-ui,sans-serif;margin-top:12px;color:#a0c4b3}
+.guide-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.guide-controls button{font-size:12px;padding:8px 10px}.guide-controls #guideNext{flex:1}
+#guideHalo{position:fixed;z-index:99;border:2px solid #20e7a0;border-radius:8px;pointer-events:none;box-shadow:0 0 0 4px #20e7a026,0 0 20px #20e7a077;animation:guidePulse 1.8s ease-in-out infinite}
+@keyframes guidePulse{50%{box-shadow:0 0 0 7px #20e7a016,0 0 27px #20e7a099}}
+html.no-motion #guideHalo,html.ui-eco #guideHalo{animation:none}@media(prefers-reduced-motion:reduce){#guideHalo{animation:none}#guideProgress{transition:none}}@media(max-width:700px){#guideCoach{padding:12px;width:calc(100vw - 24px);right:12px;bottom:12px}.guide-launch{font-size:11px}.guide-head h2{font-size:16px}}

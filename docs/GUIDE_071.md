@@ -1,0 +1,4 @@
+# ATLAS V0.7.1 — Guided Experience
+Tutorial interativo opcional, aberto automaticamente na primeira visita ou pelo parâmetro ?guide=1; reabrir pelo botão Guia passo a passo.
+12 etapas: fonte, conexão, Ultra, mercado, contrato, barreira, Intelligence/Paper, quantidade, prontidão, início manual, monitoramento, exportação. Destaque não bloqueante, botões de voltar/fechar e localizar controle. Avança automaticamente quando estados observados permitem, exige confirmação nas escolhas. Não clica em controles de operação, não modifica parâmetros, não contorna bloqueios, não retoma pesquisa. Dados do guia são lidos da UI e do evento atlas:visual existente. Sem credenciais, conta DEMO oficial ou Action. Código operacional inline e módulos existentes preservados.
+Publicação estática, sem dependências adicionais. Verificação estática de IDs e preservação do script inline; homologação no Opera GX pendente.
