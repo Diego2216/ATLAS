@@ -1,0 +1,21 @@
+{
+  "name": "atlas-synthetic-intelligence",
+  "version": "0.4.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lightweight-charts": "^5.0.0",
+    "echarts": "^5.6.0",
+    "lucide": "npm:lucide@^0.468.0",
+    "@fontsource-variable/geist": "^5.2.0",
+    "@fontsource-variable/geist-mono": "^5.2.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.0"
+  }
+}
