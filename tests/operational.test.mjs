@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import '../src/operational.js';
+const A=globalThis.AtlasOperational,ctx={source:'public',market:'R_100',c:'OVER',b:2,session:'test',generation:1};
+const good={context:ctx,running:true,locked:false,age:100,n:100,pending:false,hidden:false,remaining:10};
+const start=(r,limit=2)=>r.start({context:ctx,limit,now:1000,epoch:10,readiness:A.readiness(good)});
+const tick=(r,over={})=>r.receive({context:ctx,symbol:'R_100',d:5,epoch:11,at:2000,why:null,...over});
+test('uniform baseline is not empirical',()=>{const s=A.describe([0,1,2,3],'OVER',2);assert.equal(s.baseline,.7);assert.equal(s.observed,.25)});
+test('insufficient conditional data withheld',()=>assert.equal(A.describe([1,2,1,3],'OVER',2).conditional,null));
+test('readiness rejects stale, hidden, locked, local, pending and low coverage',()=>{for(const patch of [{age:15001},{hidden:true},{locked:true},{context:{...ctx,source:'local'}},{pending:true},{n:99},{remaining:0},{running:false}])assert.ok(A.readiness({...good,...patch}));assert.equal(A.readiness(good),null)});
+test('explicit start and no other-market result',()=>{const r=new A.Research();assert.equal(tick(r),null);assert.ok(start(r));assert.equal(tick(r,{symbol:'R_75'}),null);assert.equal(r.rows.length,0);assert.equal(tick(r).win,true)});
+test('fixed context and capped collection',()=>{const r=new A.Research();assert.ok(start(r));tick(r);tick(r,{epoch:12,at:3000,d:0});assert.equal(r.rows.length,2);assert.equal(r.active,false);assert.equal(r.reason,'Coleta concluída');assert.equal(tick(r,{epoch:13,at:4000}),null)});
+test('context changes stop before resolving',()=>{const r=new A.Research();start(r);assert.equal(tick(r,{context:{...ctx,b:3}}),null);assert.equal(r.active,false);assert.equal(r.rows.length,0)});
+test('duplicate tick terminates',()=>{const r=new A.Research();start(r);tick(r,{epoch:10});assert.equal(r.active,false);assert.equal(r.rows.length,0)});
+test('feed gap terminates',()=>{const r=new A.Research();start(r);tick(r,{at:17000});assert.equal(r.active,false);assert.equal(r.rows.length,0)});
+test('emergency no automatic resume',()=>{const r=new A.Research();start(r);r.stop('Emergência',1200);tick(r);assert.equal(r.rows.length,0)});
+test('reject invalid limits and source',()=>{const r=new A.Research();assert.equal(start(r,51),false);assert.equal(r.start({context:{...ctx,source:'local'},limit:2,now:1000,epoch:10,readiness:null}),false)});
