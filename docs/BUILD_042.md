@@ -1,0 +1,6 @@
+# ATLAS 0.4.2 — Deriv-first / Visual Experience 2.0 (etapa 1)
+Abertura inicia conexão direta ao endpoint público oficial da Deriv. Sem App ID no handshake público, sem PAT, sem token, sem conta, sem OTP. O identificador anteriormente usado no PROBEAR pertence àquele aplicativo e não é necessário para esta conexão.
+Configuração em src/deriv-config.js. Catálogo, ticks por símbolo, watchdog, validação e desligamento explícito. Falha não aciona gerador local: simulação é escolha explícita. Cotação só aparece quando o mercado selecionado tem tick recente; estado de emergência prioritário. Não são ordens DEMO/reais.
+Front: central de inteligência com núcleo SVG próprio, motion CSS, grid técnico, tipografia e telemetria por mercado, status, cotação e idade de recepção. Preserva a camada de pesquisa; GSAP/ECharts/Lightweight Charts continuam no build opcional anterior. Não foram adicionados assets remotos.
+Fonte: https://developers.deriv.com/docs/workflows/ e https://developers.deriv.com/docs/intro/api-overview/
+Não executados testes, build npm ou conexão real em navegador. Homologação posterior conforme orientação. As telas continuam acessíveis sem feed.
