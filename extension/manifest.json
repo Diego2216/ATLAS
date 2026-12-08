@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "ATLAS Observation Capture",
+  "version": "0.6.0",
+  "description": "Registro manual de observações visíveis do Bear Bot. Sem leitura automática, credenciais ou ordens.",
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

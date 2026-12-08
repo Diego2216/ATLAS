@@ -1,11 +1,12 @@
 {
   "name": "atlas-synthetic-intelligence",
-  "version": "0.4.2",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "gsap": "^3.13.0",
