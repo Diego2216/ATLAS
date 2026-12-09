@@ -17,3 +17,5 @@ GET /healthz é público e não expõe dados. GET /v1/status, /v1/events e /v1/m
 A retenção é por data de origem (ticks) ou registro (eventos). Backups precisam ser feitos de modo consistente com WAL (por exemplo, SQLite .backup com ferramenta administrativa, ou volume com serviço parado); restauração ainda deve ser homologada. Serviço gratuito Render pode suspender após inatividade e perde disco local; não satisfaz o requisito 24/7 persistente. Escolha e autorização de infraestrutura com armazenamento durável são pendências. Nenhum recurso pago criado. Testes e execução real do servidor adiados conforme pedido.
 
 Referências: https://developers.deriv.com/docs/options/ws-public/ ; https://render.com/docs/free
+
+Administração privada opcional e cofre de credenciais: ADMIN.md. Com a configuração administrativa, o serviço ganha rotas restritas de administração e integrações somente leitura/diagnóstico, nunca ordens.

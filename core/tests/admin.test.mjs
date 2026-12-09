@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {randomBytes} from 'node:crypto';import {seal,unseal,passwordHash,verifyPassword} from '../admin.mjs';
+test('encrypted vault is domain-bound and fails wrong key',()=>{const key=randomBytes(32),v=seal(key,'deriv','pat_test_only_not_real');assert.equal(unseal(key,'deriv',v),'pat_test_only_not_real');assert.throws(()=>unseal(key,'github',v));assert.throws(()=>unseal(randomBytes(32),'deriv',v));assert.ok(!v.includes('pat_test_only_not_real'))});
+test('scrypt password verifier',async()=>{const hash=await passwordHash('example-test-password');assert.equal(await verifyPassword('example-test-password',hash),true);assert.equal(await verifyPassword('another-test-password',hash),false)});

@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { randomUUID,createHash,timingSafeEqual } from 'node:crypto';
 import { openStore,MARKETS } from './store.mjs';
+import { createAdmin } from './admin.mjs';
 import '../src/deriv-config.js';
 import '../src/public-feed.js';
 const env=process.env,dir=env.ATLAS_DATA_DIR,secret=env.ATLAS_CORE_READ_KEY,port=Number(env.PORT??8080),host=env.HOST??'127.0.0.1',retention=Number(env.ATLAS_RETENTION_DAYS??7);
@@ -19,12 +20,14 @@ const feed=new globalThis.AtlasPublicFeed(MARKETS,{onStatus(label){
 }});
 function allowed(req){const a=req.headers.authorization;if(typeof a!=='string'||a.length>1024||!a.startsWith('Bearer '))return false;return timingSafeEqual(digest(a.slice(7)),expected)}
 function json(res,code,body){const data=JSON.stringify(body);res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"});res.end(data)}
-const server=createServer((req,res)=>{
- try{if(req.method!=='GET'){res.setHeader('Allow','GET');json(res,405,{error:'read_only'});return}const u=new URL(req.url,'http://localhost');
+function snapshot(){const markets=store.status();return{phase:feed.phase,rtt:feed.rtt,ready:!fault&&markets.every(m=>m.quality==='fresh'),markets,execution:'disabled',storage:'sqlite',retention}}
+const admin=createAdmin({dir,env,snapshot});
+const server=createServer(async(req,res)=>{
+ try{const url=new URL(req.url,'http://localhost');if(admin&&await admin.handle(req,res,url))return;if(req.method!=='GET'){res.setHeader('Allow','GET');json(res,405,{error:'read_only'});return}const u=new URL(req.url,'http://localhost');
  if(u.pathname==='/healthz'){json(res,fault?503:200,{service:'atlas-core',version:'0.6.0-preview',healthy:!fault,execution:'disabled'});return}
  if(!allowed(req)){json(res,401,{error:'unauthorized'});return}
  if(fault){json(res,503,{error:'storage_fault'});return}
- if(u.pathname==='/v1/status'){const markets=store.status();json(res,200,{session,phase:feed.phase,rtt:feed.rtt,ready:markets.every(m=>m.quality==='fresh'),markets,execution:'disabled',storage:'sqlite',retention});return}
+ if(u.pathname==='/v1/status'){json(res,200,{session,...snapshot()});return}
  if(u.pathname==='/v1/events'){json(res,200,{events:store.events(100)});return}
  const path=u.pathname.match(/^\/v1\/markets\/([A-Z0-9_]+)$/);
  if(path&&MARKETS.includes(path[1])){const n=Number(u.searchParams.get('limit')??300);if(!Number.isInteger(n)||n<1||n>10000){json(res,400,{error:'invalid_limit'});return}json(res,200,{market:path[1],rows:store.history(path[1],n),source:'public'});return}
@@ -32,7 +35,7 @@ const server=createServer((req,res)=>{
  }catch{json(res,500,{error:'internal_error'})}
 });
 server.requestTimeout=10000;server.headersTimeout=10000;server.keepAliveTimeout=5000;server.maxHeadersCount=40;
-const timer=setInterval(()=>{if(closing||fault)return;try{const now=Date.now();if(now-lastPrune>=86400000){store.prune(retention);lastPrune=now}if(feed.phase==='idle'&&!feed.wanted&&now>=retryAt)feed.connect()}catch{fail()}},5000);
-function shutdown(){if(closing)return;closing=true;clearInterval(timer);feed.stop();server.close(()=>{try{store.end(session);store.close()}finally{process.exit(0)}});setTimeout(()=>process.exit(1),10000).unref()}
+const timer=setInterval(()=>{if(closing||fault)return;try{admin?.tick().catch(()=>{});const now=Date.now();if(now-lastPrune>=86400000){store.prune(retention);lastPrune=now}if(feed.phase==='idle'&&!feed.wanted&&now>=retryAt)feed.connect()}catch{fail()}},5000);
+function shutdown(){if(closing)return;closing=true;clearInterval(timer);feed.stop();server.close(()=>{try{admin?.close();store.end(session);store.close()}finally{process.exit(0)}});setTimeout(()=>process.exit(1),10000).unref()}
 process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);server.on('error',()=>{console.error('ATLAS HTTP startup failed');shutdown()});
 server.listen(port,host,()=>{console.log('ATLAS Core read-only collector listening');feed.connect()});
