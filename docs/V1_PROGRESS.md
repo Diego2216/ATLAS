@@ -50,3 +50,6 @@ Regressão parcial 18/18 repetida; 5/5 novos testes HTTP locais de autenticaçã
 
 ## Ciclo 29–33 — 09/12/2026
 70 casos síncronos aprovados em runtime JavaScript isolado: 67 existentes e 3 novos, sem execução Node integral. Relatório docs/V1_REGRESSION_29_33.md explicita adaptação de imports/asserts e cobertura. Tarefa 039 iniciada com auditoria temporal somente leitura; comparação de desempenho fora da amostra não demonstrada. CI run 48376241920 falhou sem steps, log 404; download local por Git bloqueado por DNS. Main preservada, candidata bloqueada, nenhum deploy ou ordem, nenhuma contratação. Meta 14/12 permanece condicionada.
+
+## Ciclo 34–38 — 09/12/2026
+Corrigida prontidão durante reconexão (Core, monitor e auditoria). 4 testes Node 22.16.0 e 3 verificações JS isoladas aprovados. Roteiro visual revisto, não executado em navegador. CI e suíte integral pendentes; publicação bloqueada. Evidências em docs/V1_CYCLE_34_38.md. Sem deploy, ordens ou contratação.

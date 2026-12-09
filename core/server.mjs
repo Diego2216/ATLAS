@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { normalizeResources } from './resource.mjs';
+import { feedReady } from './readiness.mjs';
 import '../src/deriv-config.js';
 import '../src/public-feed.js';
 const env=process.env,preview=env.ATLAS_EPHEMERAL_PREVIEW==='1',dir=env.ATLAS_DATA_DIR,secret=env.ATLAS_CORE_READ_KEY||(preview?randomBytes(32).toString('hex'):undefined),port=Number(env.PORT??8080),host=env.HOST??'127.0.0.1',retention=Number(env.ATLAS_RETENTION_DAYS??7);
@@ -26,11 +27,11 @@ const feed=new globalThis.AtlasPublicFeed(MARKETS,{onStatus(label){
 function allowed(req){const a=req.headers.authorization;if(typeof a!=='string'||a.length>1024||!a.startsWith('Bearer '))return false;return timingSafeEqual(digest(a.slice(7)),expected)}
 function json(res,code,body){const data=JSON.stringify(body);res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"});res.end(data)}
 function resourceSnapshot(){const memory=process.memoryUsage(),files={};for(const [key,name] of [['database','atlas.sqlite'],['wal','atlas.sqlite-wal'],['shm','atlas.sqlite-shm']]){try{files[key]=statSync(join(dir,name)).size}catch(e){files[key]=e?.code==='ENOENT'&&key!=='database'?0:null}}return normalizeResources({rss:memory.rss,heapUsed:memory.heapUsed,uptimeSeconds:Math.floor(process.uptime()),files})}
-function snapshot(){const markets=store.status();return{phase:feed.phase,rtt:feed.rtt,ready:!fault&&markets.every(m=>m.quality==='fresh'),markets,execution:'disabled',storage:'sqlite',retention,resources:resourceSnapshot()}}
+function snapshot(){const markets=store.status();return{phase:feed.phase,rtt:feed.rtt,ready:feedReady({healthy:!fault,phase:feed.phase,markets}),markets,execution:'disabled',storage:'sqlite',retention,resources:resourceSnapshot()}}
 const admin=preview?null:createAdmin({dir,env,snapshot});
 const login=createLogin(env,fileURLToPath(new URL('../',import.meta.url)));
 const FRONT_ORIGIN='https://atlas-synthetic-intelligence.onrender.com';
-function publicHealth(){const markets=preview?store.status():[];return{service:'atlas-core',version:'0.6.1-preview',healthy:!fault,execution:'disabled',storage:preview?'ephemeral':'configured',checkedAt:Date.now(),...(preview?{phase:feed.phase,ready:!fault&&markets.every(m=>m.quality==='fresh'),markets:markets.map(m=>({market:m.market,count:m.count,quality:m.quality,gaps:m.gaps,age:m.age}))}:{})}}
+function publicHealth(){const markets=preview?store.status():[];return{service:'atlas-core',version:'0.6.1-preview',healthy:!fault,execution:'disabled',storage:preview?'ephemeral':'configured',checkedAt:Date.now(),...(preview?{phase:feed.phase,ready:feedReady({healthy:!fault,phase:feed.phase,markets}),markets:markets.map(m=>({market:m.market,count:m.count,quality:m.quality,gaps:m.gaps,age:m.age}))}:{})}}
 const server=createServer(async(req,res)=>{
  try{const url=new URL(req.url,'http://localhost');if(login&&await login.handle(req,res,url))return;if(admin&&await admin.handle(req,res,url))return;if(req.method!=='GET'){res.setHeader('Allow','GET');json(res,405,{error:'read_only'});return}const u=new URL(req.url,'http://localhost');
  if(u.pathname==='/healthz'){res.setHeader('Vary','Origin');if(preview&&req.headers.origin===FRONT_ORIGIN)res.setHeader('Access-Control-Allow-Origin',FRONT_ORIGIN);json(res,fault?503:200,publicHealth());return}

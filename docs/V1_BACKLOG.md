@@ -21,9 +21,9 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 
 | ID | Tarefa | Estado | Evidência / próxima verificação |
 |---|---|---|---|
-| 011 | Consolidar ATLAS Core | P | Revisar código existente e comprovar critérios de aceitação. |
+| 011 | Consolidar ATLAS Core | P | Prontidão exige feed live e sete mercados válidos; quatro testes Node aprovados, integração pendente. |
 | 012 | Validar comunicação frontend/backend | V | Core 7/7 e 1036 ticks na consulta do operador. |
-| 013 | Monitorar disponibilidade | P | Revisar código existente e comprovar critérios de aceitação. |
+| 013 | Monitorar disponibilidade | P | Indicadores Core/diagnóstico corrigidos para downgrade de leitura em reconexão; três casos JS aprovados. |
 | 014 | Monitorar consumo de recursos | P | Telemetria privada de RAM, uptime e SQLite preparada; funções testadas em JS isolado, integração Node pendente. |
 | 015 | Otimizar armazenamento | P | Contadores incrementais em branch de estabilização; 4 testes locais aprovados; deploy/regressão pendentes. |
 | 016 | Implementar política de retenção | P | Limpeza atualiza resumo e último tick; teste offline aprovado; regressão pendente. |
@@ -133,7 +133,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 085 | Registrar falhas de conexão | P | Revisar código existente e comprovar critérios de aceitação. |
 | 086 | Registrar interrupções | P | Revisar código existente e comprovar critérios de aceitação. |
 | 087 | Identificar divergências financeiras | P | Comparador somente leitura de contrato explícito e valores em centavos testado com fixtures; histórico oficial pendente. |
-| 088 | Registrar métricas Core | P | Auditoria rejeita métricas Core incompatíveis; JS isolado aprovado. |
+| 088 | Registrar métricas Core | P | Auditoria não sinaliza pronto em retry; teste isolado aprovado. |
 | 089 | Proteger dados sensíveis | P | Destino privado e seis relatórios consultados, sem padrões pesquisados de segredos; auditoria abrangente pendente. |
 | 090 | Consolidar relatórios técnicos | P | Seis relatórios privados consultados; sem diagnóstico atual da 0.6.3. |
 
@@ -165,7 +165,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 107 | Simular interrupções de rede | P | tests/feed-watchdog.test.mjs: seis casos locais aprovados; regressão completa pendente. |
 | 108 | Simular falhas de autenticação | P | Cinco testes HTTP locais adicionais aprovados, fonte login.mjs com hash conferido. |
 | 109 | Testar proteções operacionais | P | Proteções Paper e validações DEMO testadas isoladamente; máquina de estados integral pendente. |
-| 110 | Preparar testes de regressão | P | 70 casos síncronos executados nesta rodada, 67 existentes e 3 novos; Node integral pendente. |
+| 110 | Preparar testes de regressão | P | Quatro casos Node locais adicionais e três verificações JS aprovados; suíte integral pendente. |
 
 ## 12. Entrega V1.0
 
@@ -176,7 +176,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 113 | Documentar configuração | P | Revisar código existente e comprovar critérios de aceitação. |
 | 114 | Documentar regras de segurança | P | Revisar código existente e comprovar critérios de aceitação. |
 | 115 | Revisar dependências | P | Inventário estático em docs/V1_DEPENDENCIES.md; lockfile e auditoria de versões resolvidas pendentes. |
-| 116 | Preparar versão candidata | P | Candidata bloqueada; evidências em docs/V1_REGRESSION_29_33.md. |
+| 116 | Preparar versão candidata | P | Candidata bloqueada; revisão de prontidão em docs/V1_CYCLE_34_38.md. |
 | 117 | Preparar critérios de aceitação | P | Critérios de aceitação em docs/V1_ACCEPTANCE.md preparados; execução pendente. |
 | 118 | Preparar roteiro de homologação | P | Roteiro de publicação e homologação preparado; execução pendente. |
 | 119 | Documentar recuperação de falhas | P | Procedimento de recuperação documentado; teste de rollback pendente. |

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import '../src/beta-core061.js';import '../src/beta-validator062.js';const M=globalThis.AtlasCoreRules,V=globalThis.AtlasValidatorRules;
+const markets=['R_100','R_75','R_50','R_25','R_10','RDBEAR','RDBULL'].map(market=>({market,count:10,gaps:0,age:100,quality:'fresh'}));
+const state={service:'atlas-core',version:'0.6.1-preview',healthy:true,execution:'disabled',storage:'ephemeral',checkedAt:Date.now(),phase:'live',ready:true,markets};
+test('legacy reconnecting response is downgraded and corrected response is accepted',()=>{assert.equal(M.normalize({...state,phase:'retry'}).ready,false);assert.equal(M.normalize({...state,phase:'retry',ready:false}).ready,false);assert.equal(M.normalize(state).ready,true)});
+test('invalid claimed freshness does not pass validation',()=>{assert.throws(()=>M.normalize({...state,markets:markets.map((m,i)=>i?m:{...m,age:6000})}));assert.throws(()=>M.normalize({...state,markets:markets.map((m,i)=>i?m:{...m,count:0})}))});
+test('audit marks retained data in retry as not ready',()=>{const x=V.cleanCore({state:'ok',receivedAt:state.checkedAt,snapshot:{...state,phase:'retry'}});assert.equal(x.readyAtRead,false)});

@@ -14,3 +14,6 @@ Base publicada observada: d5562c8f115857620d1528ac2135f6e10e156b54 (Beta 0.6.3).
 
 ## Atualização 29–33
 Regressão parcial de 70 verificações síncronas aprovada (67 existentes, 3 novos); detalhes em V1_REGRESSION_29_33.md. CI sem steps e logs indisponíveis; execução completa em Node e navegador não realizada. Publicação segue bloqueada. Partição temporal não equivale a comparação de desempenho independente.
+
+## Atualização 34–38
+Validar no navegador a distinção entre Core online e feed pronto durante reconexão; helper de prontidão 4/4 Node, monitor/auditoria 3/3 JS isolado. Sem homologação integral. Consulte V1_CYCLE_34_38.md.
