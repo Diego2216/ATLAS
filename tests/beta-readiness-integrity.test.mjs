@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {feedReady} from '../core/readiness.mjs';
+const markets=['R_100','R_75','R_50','R_25','R_10','RDBEAR','RDBULL'].map(market=>({market,count:100,gaps:0,age:100,quality:'fresh'}));
+const health={healthy:true,phase:'live',markets};
+const patch=p=>({...health,markets:[{...markets[0],...p},...markets.slice(1)]});
+test('valid fresh catalog is ready',()=>assert.equal(feedReady(health),true));
+test('invalid gap counts are never ready',()=>{for(const gaps of [-1,101,0.5,'0',null,undefined])assert.equal(feedReady(patch({gaps})),false,String(gaps))});
+test('gap count boundaries agree with frontend validation',()=>{for(const gaps of [0,100])assert.equal(feedReady(patch({gaps})),true)});
+test('missing and malformed snapshot returns false without throwing',()=>{for(const x of [undefined,null,{},[],false,42,'invalid'])assert.equal(feedReady(x),false)});
+test('age boundary and duplicate market rules preserved',()=>{assert.equal(feedReady(patch({age:5000})),true);assert.equal(feedReady(patch({age:5001})),false);assert.equal(feedReady(patch({market:'R_75'})),false);assert.equal(feedReady({...health,phase:'retry'}),false)});
