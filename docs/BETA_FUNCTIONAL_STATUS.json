@@ -4,7 +4,7 @@
   "rounds": {
     "executed": 30,
     "total": 30,
-    "addressed": 70
+    "addressed": 75
   },
   "release": "blocked",
   "sectors": [
@@ -75,8 +75,8 @@
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "161/161 na última suíte; operador confirmou checklist local 7/7. Ajustes de interface e histórico versionados com três novos testes ainda não executados.",
-      "pending": "Regressão 164 casos prevista, visual mobile e integração somente leitura; autorização de deploy. CI bloqueado por faturamento."
+      "evidence": "Última suíte do operador: 161/161. Executor local com inventário Git blob SHA1 verificado em dois cenários sintéticos (aprovação e reprovação); commit 3cc005b. Inventário previsto: 111 arquivos de código/configuração e 37 arquivos de teste.",
+      "pending": "Executar regressão prevista de 164 casos na revisão 3cc005b e conferir inventário; homologação visual e integrada e autorização de deploy pendentes. CI bloqueado por faturamento."
     }
   ]
 }
