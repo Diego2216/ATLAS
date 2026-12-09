@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';
+const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8'),exists=p=>existsSync(new URL(p,root));
+test('terminal local script and stylesheet references exist',()=>{const assets=[...read('core/terminal.html').matchAll(/(?:src|href)="(src\/[^"]+\.(?:js|css))"/g)].map(x=>x[1]);assert.ok(assets.length>0);for(const p of assets)assert.ok(exists(p),p)});
+test('Dockerfile referenced Core sources exist and includes source directory',()=>{const docker=read('core/Dockerfile'),paths=[...docker.matchAll(/core\/[a-z-]+\.(?:mjs|js|html)/g)].map(x=>x[0]);assert.ok(paths.length>0);for(const p of paths)assert.ok(exists(p),p);assert.ok(docker.includes('src/ ./src/'))});

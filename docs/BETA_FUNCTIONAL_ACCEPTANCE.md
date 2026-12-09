@@ -34,3 +34,6 @@ HTTP local 4/4 (módulo e testes com hashes Git conferidos, terminal/cliente sin
 
 ## Ciclo 9
 26/26 verificações isoladas aprovadas; relatórios não aceitam datas ou totais inconsistentes, arquivos locais rejeitam metadados inválidos. CI ainda sem etapas e regressão integral/navegador pendentes. 45 rodadas abordadas; plano inicial 30/30; referências 75%/50% mantidas.
+
+## Ciclo 10
+2/2 novos testes Node SQLite, verificação estática de referências de interface e empacotamento. 50 rodadas abordadas; 30/30 planejamento inicial; 75%/50% referências históricas. 3/8 portões de entrega atendidos. Próximos avanços dependem de novas evidências de CI, suíte integral e navegador.

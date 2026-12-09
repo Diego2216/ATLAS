@@ -29,3 +29,6 @@ Versão anterior continua em https://atlas-core-preview.onrender.com/. /progress
 - 26 verificações JS isoladas aprovadas; seis novos casos de integridade de relatórios e armazenamento.
 - CI 48398831774 / 148642584922 failure, steps=null, 404 BlobNotFound. Nenhuma nova evidência de homologação em navegador ou regressão Node integral.
 - Não publicar até aprovação dos portões. Nenhuma operação financeira.
+
+## Ciclo 10 — consolidação
+3/8 portões atendidos, 5 pendentes. Dois novos testes reais SQLite aprovados, 36 referências de interface e arquivos Docker conferidos estaticamente. CI 48399885827 / 148646359645 failure, steps=null, log 404 BlobNotFound. Consultar BETA_FUNCTIONAL_HANDOFF.md para evidências e próximos passos. Publicação bloqueada.

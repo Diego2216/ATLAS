@@ -74,8 +74,8 @@
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "Regressão parcial de relatórios e armazenamento: 26 verificações neste ciclo.",
-      "pending": "CI sem etapas, clone DNS e navegador pendentes."
+      "evidence": "Dois testes SQLite adicionais aprovados em Node; 36 referências de interface e Docker conferidas.",
+      "pending": "CI sem etapas, suíte integral e homologação de navegador; 5 de 8 portões pendentes."
     }
   ]
 }
