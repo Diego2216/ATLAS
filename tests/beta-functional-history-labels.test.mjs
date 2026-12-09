@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import '../src/beta-demo055.js';const D=globalThis.AtlasBetaDemo04;
+const row={transaction_id:1,buy_price:1,sell_price:0,sell_time:1796854500};
+test('active history module marks missing or malformed metadata as unknown',()=>{for(const v of [undefined,null,'','   ',{},123,'x'.repeat(81)]){const x=D.normalize({...row,underlying_symbol:v,contract_type:v});assert.equal(x.market,'Mercado não informado');assert.equal(x.contract,'Tipo não informado');assert.equal(x.profit,-1)}});
+test('active history module preserves explicit broker metadata and result',()=>{const x=D.normalize({...row,underlying_symbol:'R_100',contract_type:'DIGITOVER'});assert.equal(x.market,'R_100');assert.equal(x.contract,'DIGITOVER');assert.equal(x.profit,-1)});
