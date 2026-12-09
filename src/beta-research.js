@@ -10,10 +10,12 @@ function discontinuity(previousEpoch,previousAt,epoch,at){
  if(elapsed>15000||Math.abs(elapsed-seconds*1000)>5000)return 'Intervalo ou atraso de recepção incompatível';
  return null;
 }
-function createArchive(storage){let signature=null;return{
- save(session,payload){const key=prefix+session;try{const serialized=JSON.stringify(payload);if(signature===serialized)return true;storage.setItem(key,serialized);signature=serialized;return true}catch{return false}},
- list(){const out=[];try{for(let i=0;i<storage.length;i++){const k=storage.key(i);if(!k?.startsWith(prefix))continue;try{const a=JSON.parse(storage.getItem(k));if(a?.schema==='atlas.operational.research.v1'&&typeof a.session==='string'&&Array.isArray(a.rows))out.push(a)}catch{}}}catch{}return out.sort((a,b)=>(b.savedAt??0)-(a.savedAt??0))},
- read(session){try{const a=JSON.parse(storage.getItem(prefix+session));return a?.schema==='atlas.operational.research.v1'&&a.session===session?a:null}catch{return null}}
+function validSession(s){return typeof s==='string'&&s.length>0&&s.length<=128&&/^[A-Za-z0-9_-]+$/.test(s)}
+function validArchive(a,s){return validSession(s)&&a?.schema==='atlas.operational.research.v1'&&a.session===s&&Array.isArray(a.rows)&&a.rows.length<=1000}
+function createArchive(storage){return{
+ save(session,payload){const key=prefix+session;try{if(!validArchive(payload,session))return false;const serialized=JSON.stringify(payload);if(storage.getItem(key)===serialized)return true;storage.setItem(key,serialized);return true}catch{return false}},
+ list(){const out=[];try{for(let i=0;i<storage.length;i++){const k=storage.key(i);if(!k?.startsWith(prefix))continue;try{const a=JSON.parse(storage.getItem(k));if(validArchive(a,k.slice(prefix.length)))out.push(a)}catch{}}}catch{}return out.sort((a,b)=>(b.savedAt??0)-(a.savedAt??0))},
+ read(session){try{const a=JSON.parse(storage.getItem(prefix+session));return validArchive(a,session)?a:null}catch{return null}}
 }}
 root.AtlasBetaResearch=Object.freeze({discontinuity,createArchive});
 })(globalThis);

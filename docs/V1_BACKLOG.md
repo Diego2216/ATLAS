@@ -44,7 +44,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 026 | Validar Bear Market | P | Revisar código existente e comprovar critérios de aceitação. |
 | 027 | Validar Bull Market | P | Revisar código existente e comprovar critérios de aceitação. |
 | 028 | Detectar ticks duplicados | P | Revisar código existente e comprovar critérios de aceitação. |
-| 029 | Detectar lacunas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 029 | Detectar lacunas | P | Paper rejeita lacunas e atrasos internamente; integração real pendente. |
 | 030 | Validar reconexão e integridade | P | Watchdog por mercado, catálogo completo e seis testes simulados aprovados; integração real pendente. |
 
 ## 4. ATLAS Intelligence
@@ -72,24 +72,24 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 044 | Validar DIFFER | P | Revisar código existente e comprovar critérios de aceitação. |
 | 045 | Consolidar amostras por mercado | P | Revisar código existente e comprovar critérios de aceitação. |
 | 046 | Separar amostras manuais e automáticas | P | Revisar código existente e comprovar critérios de aceitação. |
-| 047 | Validar classificação WIN/LOSS | P | Revisar código existente e comprovar critérios de aceitação. |
-| 048 | Registrar contexto da pesquisa | P | Revisar código existente e comprovar critérios de aceitação. |
+| 047 | Validar classificação WIN/LOSS | P | Validação descritiva de classificação e exclusão manual testadas com fixtures. |
+| 048 | Registrar contexto da pesquisa | P | Contextos e gerações inválidos rejeitados; teste offline. |
 | 049 | Implementar comparação de protocolos | A | Implementar e testar. |
-| 050 | Consolidar histórico de simulações | P | Revisar código existente e comprovar critérios de aceitação. |
+| 050 | Consolidar histórico de simulações | P | Arquivo local valida identidade e limite; gravação restaurada após remoção. |
 
 ## 6. Motor operacional DEMO
 
 | ID | Tarefa | Estado | Evidência / próxima verificação |
 |---|---|---|---|
 | 051 | Revisar máquina de estados | P | Revisar código existente e comprovar critérios de aceitação. |
-| 052 | Validar contratos permitidos | P | Revisar código existente e comprovar critérios de aceitação. |
+| 052 | Validar contratos permitidos | P | Validação de parâmetros existentes testada sem ordens. |
 | 053 | Validar preço oficial | P | Revisar código existente e comprovar critérios de aceitação. |
 | 054 | Validar confirmação de compra | P | Revisar código existente e comprovar critérios de aceitação. |
-| 055 | Validar liquidação | P | Revisar código existente e comprovar critérios de aceitação. |
+| 055 | Validar liquidação | P | Respostas simuladas de liquidação incompatível testadas; confirmação real pendente. |
 | 056 | Impedir compras duplicadas | P | Revisar código existente e comprovar critérios de aceitação. |
 | 057 | Tratar solicitações expiradas | P | Revisar código existente e comprovar critérios de aceitação. |
 | 058 | Implementar parada segura | P | Revisar código existente e comprovar critérios de aceitação. |
-| 059 | Simular falhas de comunicação | A | Implementar e testar. |
+| 059 | Simular falhas de comunicação | P | Fixtures de erros de liquidação e interrupção Paper; integração completa pendente. |
 | 060 | Preparar arquitetura de execução supervisionada | P | Revisar código existente e comprovar critérios de aceitação. |
 
 ## 7. Gerenciamento de risco
@@ -119,7 +119,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 076 | Calcular ROI | P | Revisar código existente e comprovar critérios de aceitação. |
 | 077 | Calcular profit factor | P | Revisar código existente e comprovar critérios de aceitação. |
 | 078 | Calcular drawdown | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
-| 079 | Reconciliar contratos pendentes conhecidos | P | Revisar código existente e comprovar critérios de aceitação. |
+| 079 | Reconciliar contratos pendentes conhecidos | P | Idempotência do livro e rejeição de divergência testadas; reconciliação oficial pendente. |
 | 080 | Separar resultados ATLAS de operações externas | P | Isolamento de contas DEMO testado localmente; histórico externo ainda não reconciliado. |
 
 ## 9. Auditoria automática
@@ -160,11 +160,11 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 102 | Corrigir pipeline de testes | A | Implementar e testar. |
 | 103 | Validar funções estatísticas | P | Revisar código existente e comprovar critérios de aceitação. |
 | 104 | Validar cálculos financeiros | P | 18 testes de lotes anteriores repetidos, cinco novos de armazenamento aprovados; integração pendente. |
-| 105 | Validar integridade dos dados | P | Testes locais SQLite: 4/4 aprovados; suíte completa e feed real pendentes. |
+| 105 | Validar integridade dos dados | P | Amostras não numéricas e início ambíguo excluídos da avaliação; teste offline. |
 | 106 | Simular respostas da Deriv | A | Implementar e testar. |
 | 107 | Simular interrupções de rede | P | tests/feed-watchdog.test.mjs: seis casos locais aprovados; regressão completa pendente. |
 | 108 | Simular falhas de autenticação | P | Cinco testes HTTP locais adicionais aprovados, fonte login.mjs com hash conferido. |
-| 109 | Testar proteções operacionais | P | Revisar código existente e comprovar critérios de aceitação. |
+| 109 | Testar proteções operacionais | P | Proteções Paper e validações DEMO testadas isoladamente; máquina de estados integral pendente. |
 | 110 | Preparar testes de regressão | P | Regressão parcial de 28 testes aprovada; suíte completa pendente. |
 
 ## 12. Entrega V1.0
