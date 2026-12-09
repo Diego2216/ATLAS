@@ -22,3 +22,6 @@ Manter estimativas anteriores (75% desenvolvimento e 50% validação inicial de 
 
 ## Ciclo 5
 25/30 rodadas executadas (83,3%). 75% desenvolvimento estimado e 50% validação inicial estimada, referências históricas. 25 verificações offline aprovadas; não implica validação completa. O progresso em rodadas não equivale a tarefas homologadas.
+
+## Ciclo 6 — revisão de entrega
+30/30 rodadas executadas (100% do roteiro, não 100% de desenvolvimento). 75% desenvolvimento estimado e 50% validação inicial histórica. 19 verificações isoladas aprovadas. Painel exclusivo e CSS preparados, mas CI integral e navegador impedem publicação; consultar BETA_FUNCTIONAL_RELEASE.md. Não declarar pronta.
