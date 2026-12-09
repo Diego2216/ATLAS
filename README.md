@@ -1,8 +1,10 @@
 # ATLAS — Synthetic Intelligence System
 
-## Versão ativa: Beta 0.5
+## Versão ativa: Beta 0.5.1
 Acesse https://atlas-synthetic-intelligence.onrender.com/ ou https://atlas-synthetic-intelligence.onrender.com/archive/beta.html. O endereço raiz e o endereço histórico V0.1 redirecionam à Beta. A versão completa foi desativada e seu código permanece recuperável no histórico Git, commit fa78d459c1dde10151560d55e295f6f6e5896f61. Não há link de acesso às versões antigas na Beta.
 
 Operação e Analítico: pesquisa Paper, feed público Deriv, consulta autenticada de saldo DEMO e histórico financeiro. Piloto de contratos DEMO com autorização explícita, limites e conta REAL bloqueada.
 
 Publicação estática: copie index.html, src/ e archive/ para public/. Documentação: docs/BETA_04.md e docs/BETA_ONLY.md.
+
+Validador local e envio privado opcional: docs/VALIDATOR_051.md.
