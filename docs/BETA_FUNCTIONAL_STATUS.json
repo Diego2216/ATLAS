@@ -75,8 +75,8 @@
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "Última suíte do operador: 161/161. Executor local com inventário Git blob SHA1 verificado em dois cenários sintéticos (aprovação e reprovação); commit 3cc005b. Inventário previsto: 111 arquivos de código/configuração e 37 arquivos de teste.",
-      "pending": "Executar regressão prevista de 164 casos na revisão 3cc005b e conferir inventário; homologação visual e integrada e autorização de deploy pendentes. CI bloqueado por faturamento."
+      "evidence": "Regressão local do operador em 09/12: 164/164, 37 arquivos de teste, Node v26.15.0 informado, saída 0, 10,44s; inventário de 112 caminhos/hash Git blob coincide com revisão 3cc005b por comparação agregada FNV-1a 64 e contagem.",
+      "pending": "Homologação visual restante, integração somente leitura da candidata e autorização/configuração de deploy. CI bloqueado por faturamento; 4/8 portões originais."
     }
   ]
 }
