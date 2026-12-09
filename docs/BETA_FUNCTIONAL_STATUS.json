@@ -4,7 +4,7 @@
   "rounds": {
     "executed": 30,
     "total": 30,
-    "addressed": 65
+    "addressed": 70
   },
   "release": "blocked",
   "sectors": [
@@ -12,8 +12,8 @@
       "id": 1,
       "title": "Login",
       "initial": true,
-      "evidence": "Beta publicada 0.6.3: terminal acessado em outro computador, telas de 09/12; regressão offline do cliente 9/9 anterior.",
-      "pending": "Sessão e terminal no navegador da candidata."
+      "evidence": "Beta publicada 0.6.3: terminal acessado em outro computador, telas de 09/12; regressão offline do cliente 9/9 anterior. Operador marcou 7/7 verificações de navegação e sessão local.",
+      "pending": "Confirmar sessão na candidata integrada, fora do preview isolado."
     },
     {
       "id": 2,
@@ -62,21 +62,21 @@
       "title": "Financeiro",
       "initial": true,
       "evidence": "Beta publicada: saldo, resultado próprio separado e histórico exibidos; liquidação de um contrato coerente com auditoria. Conciliação integral pendente.",
-      "pending": "Conciliação integral do histórico; metadados de contratos incompletos."
+      "pending": "Metadados ausentes agora explicitados sem inferência; conciliação integral ainda pendente."
     },
     {
       "id": 9,
       "title": "Proteções",
       "initial": true,
-      "evidence": "Confirmação inicial: bloqueio de configuração inválida na Beta publicada; candidata local autenticada e interface do cofre aberta; suíte 161/161 inclui isolamento da origem local e proteções de sessão.",
-      "pending": "Confirmar logout, F5, bloqueio após saída e cofre integrado; não usar PATs reais no preview."
+      "evidence": "Suite local 161/161; operador marcou 7/7 verificações locais, incluindo F5, logout e novo login. Limite de quantidade explicitado na interface.",
+      "pending": "Revalidar cofre e proteções na candidata integrada; regressão dos novos ajustes."
     },
     {
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "Operador apresentou captura de 161/161 testes aprovados, 0 falhas, 5862,6226 ms, após checkpoint 52df7b4; servidor local e terminal carregados.",
-      "pending": "Homologação visual restante, integração da candidata somente leitura, autorização de deploy; CI bloqueado por faturamento; 4/8 portões originais."
+      "evidence": "161/161 na última suíte; operador confirmou checklist local 7/7. Ajustes de interface e histórico versionados com três novos testes ainda não executados.",
+      "pending": "Regressão 164 casos prevista, visual mobile e integração somente leitura; autorização de deploy. CI bloqueado por faturamento."
     }
   ]
 }
