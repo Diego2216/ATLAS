@@ -20,3 +20,6 @@ Login, cofre local, reconexão Deriv/GitHub, consulta Core e recebimento de rela
 
 ## Checkpoint 0.6.2
 Backlog congelado em docs/V1_BACKLOG.md; validações iniciais registradas individualmente. CI run 48349249473, job 148464871490: failure, sem steps; logs 404 BlobNotFound. Versão 0.6.1 confirmada live; 0.6.2 reforça whitelist de auditoria e exportação, testes escritos. Não executou contratos.
+
+## Checkpoint 0.6.3
+Segurança de sessão, fallback POST e testes offline de autenticação. Backlog 002, 008, 010, 108 atualizado; sem marcar validação antes da execução. CI 48351973265 continua failure; nenhum contrato executado.

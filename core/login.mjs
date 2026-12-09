@@ -12,12 +12,12 @@ function send(res,code,body,type='application/json; charset=utf-8',csp="default-
 async function body(req){if(!/^application\/json(?:\s*;.*)?$/i.test(req.headers['content-type']??''))throw Error('JSON required');const parts=[];let n=0;for await(const x of req){n+=x.length;if(n>4096){req.destroy();throw Error('Request too large')}parts.push(x)}return JSON.parse(Buffer.concat(parts).toString('utf8'))}
 const shellCSP="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'";
 const terminalCSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data: https:; connect-src 'self' https://api.derivws.com wss://api.derivws.com https://api.github.com https://atlas-core-preview.onrender.com; frame-ancestors 'self'; object-src 'none'; form-action 'self'; base-uri 'self'";
-export function createLogin(env,root){
+export function createLogin(env,root,{now=Date.now}={}){
  if(!env.ATLAS_LOGIN_EMAIL&&!env.ATLAS_LOGIN_PASSWORD_HASH)return null;
  if(typeof env.ATLAS_LOGIN_EMAIL!=='string'||!/^\S+@\S+\.\S+$/.test(env.ATLAS_LOGIN_EMAIL)||env.ATLAS_LOGIN_EMAIL.length>254)throw Error('Invalid ATLAS login email');
  const ph=parse(env.ATLAS_LOGIN_PASSWORD_HASH),email=env.ATLAS_LOGIN_EMAIL.toLowerCase(),sessions=new Map();let attempts=[],busy=false;
  const shell=readFileSync(join(root,'core/login.html')),script=readFileSync(join(root,'core/login-client.js')),terminal=readFileSync(join(root,'core/terminal.html'));
- function clean(){const now=Date.now();for(const [k,v] of sessions)if(v<=now)sessions.delete(k);attempts=attempts.filter(t=>now-t<15*60000)}
+ function clean(){const t=now();for(const [k,v] of sessions)if(v<=t)sessions.delete(k);attempts=attempts.filter(a=>t-a<15*60000)}
  function auth(req){clean();const t=token(req);return /^[a-f0-9]{64}$/.test(t)?sessions.get(hash(t))??null:null}
  async function handle(req,res,u){
  const p=u.pathname,m=req.method;
@@ -26,11 +26,11 @@ export function createLogin(env,root){
  if(m==='GET'&&(p==='/'||p==='/login')){send(res,200,shell,'text/html; charset=utf-8',shellCSP);return true}
  if(m==='GET'&&p==='/login-client.js'){send(res,200,script,'application/javascript; charset=utf-8');return true}
  if(m==='POST'&&p==='/auth/login'){
-  if(req.headers.origin!==origin){send(res,403,{error:'origin'});return true}clean();if(busy||attempts.length>=5){send(res,429,{error:'limited'});return true}busy=true;attempts.push(Date.now());try{const x=await body(req);const ok=await verify(x?.password,ph);if(!ok||typeof x?.email!=='string'||x.email.trim().toLowerCase()!==email){send(res,401,{error:'login'});return true}const old=token(req);if(old)sessions.delete(hash(old));const raw=randomBytes(32).toString('hex'),expires=Date.now()+TTL;sessions.set(hash(raw),expires);while(sessions.size>16)sessions.delete(sessions.keys().next().value);attempts=[];setCookie(res,raw,TTL/1000);send(res,200,{ok:true,expires});return true}finally{busy=false}
+  if(req.headers.origin!==origin){send(res,403,{error:'origin'});return true}clean();if(busy||attempts.length>=5){send(res,429,{error:'limited'});return true}busy=true;attempts.push(now());try{const x=await body(req);const ok=await verify(x?.password,ph);if(!ok||typeof x?.email!=='string'||x.email.trim().toLowerCase()!==email){send(res,401,{error:'login'});return true}const old=token(req);if(old)sessions.delete(hash(old));const raw=randomBytes(32).toString('hex'),expires=now()+TTL;sessions.set(hash(raw),expires);while(sessions.size>16)sessions.delete(sessions.keys().next().value);attempts=[];setCookie(res,raw,TTL/1000);send(res,200,{ok:true,expires});return true}finally{busy=false}
  }
  if(m==='POST'&&p==='/auth/logout'){if(req.headers.origin!==origin){send(res,403,{error:'origin'});return true}const t=token(req);if(t)sessions.delete(hash(t));setCookie(res,'',0);send(res,200,{ok:true});return true}
  const expires=auth(req);
- if(!expires){send(res,401,{error:'login_required'});return true}
+ if(!expires){if(token(req))setCookie(res,'',0);send(res,401,{error:'login_required'});return true}
  if(m==='GET'&&p==='/auth/status'){send(res,200,{ok:true,expires});return true}
  if(m==='GET'&&p==='/terminal'){send(res,200,terminal,'text/html; charset=utf-8',terminalCSP);return true}
  if(m==='GET'&&/^\/src\/[a-zA-Z0-9_-]+\.(?:js|css)$/.test(p)){

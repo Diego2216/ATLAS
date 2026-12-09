@@ -7,15 +7,15 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | ID | Tarefa | Estado | Evidência / próxima verificação |
 |---|---|---|---|
 | 001 | Aprimorar login privado | V | Login privado utilizado em 09/12; capturas do operador e checkpoint 0.6.0. |
-| 002 | Validar expiração de sessão | P | Revisar código existente e comprovar critérios de aceitação. |
+| 002 | Validar expiração de sessão | P | Beta 0.6.3: revalidação ao retornar à aba e teste offline de expiração escrito. |
 | 003 | Automatizar desbloqueio do cofre | V | Operador confirmou recuperação local após F5 em 09/12. |
 | 004 | Eliminar pop-ups desnecessários | P | Revisar código existente e comprovar critérios de aceitação. |
 | 005 | Validar reconexão Deriv | V | DERIV ON após novo login; operador confirmou. |
 | 006 | Validar reconexão GitHub | V | GITHUB ON após F5; Issues privadas #6–#8. |
 | 007 | Implementar alertas de credenciais expiradas | P | Revisar código existente e comprovar critérios de aceitação. |
-| 008 | Proteger rotas privadas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 008 | Proteger rotas privadas | P | Beta 0.6.3: teste de bloqueio de rotas privadas sem sessão escrito. |
 | 009 | Revisar permissões | P | Revisar código existente e comprovar critérios de aceitação. |
-| 010 | Validar encerramento seguro da sessão | P | Revisar código existente e comprovar critérios de aceitação. |
+| 010 | Validar encerramento seguro da sessão | P | Beta 0.6.3: revogação, timeout e bloqueio local; testes escritos. |
 
 ## 2. Infraestrutura
 
@@ -163,7 +163,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 105 | Validar integridade dos dados | P | Revisar código existente e comprovar critérios de aceitação. |
 | 106 | Simular respostas da Deriv | A | Implementar e testar. |
 | 107 | Simular interrupções de rede | A | Implementar e testar. |
-| 108 | Simular falhas de autenticação | A | Implementar e testar. |
+| 108 | Simular falhas de autenticação | P | Suíte offline criada em tests/login-session063.test.mjs; execução pendente. |
 | 109 | Testar proteções operacionais | P | Revisar código existente e comprovar critérios de aceitação. |
 | 110 | Preparar testes de regressão | P | Revisar código existente e comprovar critérios de aceitação. |
 
