@@ -12,71 +12,71 @@
       "id": 1,
       "title": "Login",
       "initial": true,
-      "evidence": "HTTP local anterior 4/4; regressão Node do cliente de sessão 9/9 com mocks e fonte conferida.",
+      "evidence": "Beta publicada 0.6.3: terminal acessado em outro computador, telas de 09/12; regressão offline do cliente 9/9 anterior.",
       "pending": "Sessão e terminal no navegador da candidata."
     },
     {
       "id": 2,
       "title": "Deriv",
       "initial": true,
-      "evidence": "Conexão anterior confirmada; feed público testado em mocks.",
+      "evidence": "Beta publicada: DERIV ON, feed público e saldo DEMO exibidos em outro computador.",
       "pending": "Conexão autenticada somente leitura."
     },
     {
       "id": 3,
       "title": "GitHub",
       "initial": true,
-      "evidence": "Relatórios privados anteriores; sanitização de totais, datas e eventos validada offline.",
+      "evidence": "Beta publicada: envio privado confirmado por consulta à Issue #10, atualizada às 19:17:23 BRT em 09/12.",
       "pending": "Sincronização real autorizada."
     },
     {
       "id": 4,
       "title": "Feed",
       "initial": true,
-      "evidence": "Ciclo 12: gate Core corrigido; 5 testes de integridade e 2 testes SQLite de sete mercados, persistência e duplicatas aprovados offline.",
+      "evidence": "Beta publicada: Core 7/7, 483 ticks, zero descontinuidades na consulta anterior; candidato com 7/7 testes locais no ciclo 12.",
       "pending": "Integração simultânea dos sete mercados."
     },
     {
       "id": 5,
       "title": "Indicadores",
-      "initial": false,
-      "evidence": "Normalizadores e contadores descritivos testados offline.",
-      "pending": "Visualização e atualização no navegador."
+      "initial": true,
+      "evidence": "Beta publicada: contadores Paper 50/34/16 e 68% conferidos com JSON; visualização observada.",
+      "pending": "Revalidar indicadores e interface da candidata."
     },
     {
       "id": 6,
       "title": "Pesquisa Paper",
-      "initial": false,
-      "evidence": "Validação offline de arquivos locais, amostras e metadados; regressões aprovadas.",
-      "pending": "Persistência e regressão visual."
+      "initial": true,
+      "evidence": "Beta publicada: JSON de 50 amostras, 34 WIN, 16 LOSS; 50/50 classificações coerentes, 49 intervalos de 2s, sem epochs duplicados.",
+      "pending": "Revalidar persistência e regressão visual da candidata."
     },
     {
       "id": 7,
       "title": "DEMO",
-      "initial": false,
-      "evidence": "Identificação de contas e rejeição de URL REAL testadas offline.",
-      "pending": "Acesso de leitura; nenhuma ordem."
+      "initial": true,
+      "evidence": "Beta publicada: operador executou um contrato virtual; cinco eventos de início, compra solicitada, compra confirmada, liquidação e parada; prejuízo virtual de USD 0,35. Nenhuma ordem executada pelo assistente.",
+      "pending": "Candidata: conexão somente leitura e regressão por mocks; nenhuma nova ordem."
     },
     {
       "id": 8,
       "title": "Financeiro",
       "initial": true,
-      "evidence": "Saldo anterior confirmado; aritmética e auditoria offline.",
-      "pending": "Comparação autorizada com extrato; cobertura não verificada."
+      "evidence": "Beta publicada: saldo, resultado próprio separado e histórico exibidos; liquidação de um contrato coerente com auditoria. Conciliação integral pendente.",
+      "pending": "Conciliação integral do histórico; metadados de contratos incompletos."
     },
     {
       "id": 9,
       "title": "Proteções",
       "initial": false,
-      "evidence": "Módulo completo do cofre: WebCrypto 3/3 em Node com hashes conferidos; sessão em mocks 9/9.",
-      "pending": "Módulo completo, cofre e passkey no navegador."
+      "evidence": "Beta publicada: bloqueio de configuração fora dos limites exibido; cofre WebCrypto 3/3 e sessão 9/9 offline anteriores. Não valida todas as proteções.",
+      "pending": "Sessão, F5, logout, cofre, passkey e limites na candidata."
     },
     {
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "Ciclo 12: 7/7 novos testes Node 22.16.0, incluindo SQLite real; fonte e testes conferidos por hash Git; CI e suíte integral pendentes.",
-      "pending": "CI sem etapas, suíte integral e homologação de navegador; 5 de 8 portões pendentes."
+      "evidence": "60 rodadas abordadas; versão publicada observada em outro PC. Candidata ainda depende de CI, suíte integral e homologação.",
+      "pending": "CI, suíte integral e homologação da candidata; 5/8 portões pendentes."
     }
   ]
 }
