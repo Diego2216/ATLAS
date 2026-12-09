@@ -1,0 +1,6 @@
+# Inventário de dependências e publicação — 09/12/2026
+- Core publicado: imagem node:22-bookworm-slim, módulos nativos HTTP, crypto, fs, path e SQLite experimental. Sem npm install no Dockerfile. A imagem usa tag móvel; digest ainda não fixado.
+- Build estático: Vite ^6.3.0, GSAP ^3.13.0, lightweight-charts ^5.0.0, ECharts ^5.6.0, Lucide ^0.468.0, Geist e Geist Mono ^5.2.0. Versões declaradas no package.json, não resolvidas. Nenhum lockfile encontrado na árvore examinada. Não é possível afirmar a versão instalada nem ausência de vulnerabilidades. Não instalar, atualizar ou publicar neste lote.
+- O HTML atual do Core referencia scripts locais; não foi detectado link/script HTTP(S) direto nas tags examinadas. Isso não prova ausência de todas as dependências externas ou chamadas de rede.
+- Pipeline: package.json e workflow passam a incluir testes tests/ e core/tests/ via npm test, sem instalação de dependências. Histórico de falha antes de steps não tem causa demonstrada. Não declarar CI reparado antes de execução verde.
+- Antes da versão candidata: executar suíte completa, verificar dependências resolvidas e origem/digest da imagem; revisar compatibilidade Node, gerar lockfile em ambiente controlado se build estático for necessário. Não contratar serviços.

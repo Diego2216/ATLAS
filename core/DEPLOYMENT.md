@@ -21,3 +21,6 @@ Restauração: com serviço parado, verificar manifest, preservar cópia do volu
 
 ## Bloqueadores
 Nenhuma infraestrutura persistente foi contratada ou ativada. A versão estática existente não executa Node/SQLite; o plano gratuito Render tem suspensão e disco efêmero. A seleção do servidor persistente e provisionamento dos segredos exigem autorização. O Core não está integrado à interface operacional, não possui motor de execução DEMO no servidor e não permite REAL. Testes unitários, segurança, backup e recuperação foram preparados para a etapa final, ainda não realizados.
+
+## Verificação offline de cópias (lote 19–23)
+O módulo core/verify-backup.mjs exporta verifyBackup(dir): verifica manifesto, nomes permitidos, tamanho, SHA-256 em streaming, ausência de journal adjacente e quick_check somente leitura. Executar somente sobre cópia privada, isolada e sem alterações concorrentes; um checksum não autentica a origem do manifesto. Cinco testes Node 22.16.0 aprovados com SQLite real e fixture sintética: leitura do banco copiado, corrupção, manifesto inválido, links/journal e banco obrigatório. Não foi feita restauração do volume de produção, nem testada coerência entre os dois bancos. Render Free continua efêmero.
