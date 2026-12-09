@@ -1,0 +1,10 @@
+FROM node:22-bookworm-slim
+WORKDIR /app
+COPY --chown=node:node core/store.mjs core/server.mjs ./core/
+COPY --chown=node:node src/deriv-config.js src/public-feed.js ./src/
+RUN mkdir -p /data && chown node:node /data
+USER node
+ENV HOST=0.0.0.0 PORT=8080 ATLAS_DATA_DIR=/data ATLAS_RETENTION_DAYS=7
+EXPOSE 8080
+VOLUME ["/data"]
+CMD ["node","--experimental-sqlite","core/server.mjs"]

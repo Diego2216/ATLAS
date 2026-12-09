@@ -18,3 +18,5 @@ Login unificado Deriv/GitHub via cofre local. docs/BETA_054.md.
 Login unificado em uma tela e indicadores independentes. docs/BETA_055.md.
 
 Livro financeiro local e proteções DEMO: docs/BETA_056.md.
+
+ATLAS Core 0.6 preview (backend de dados públicos independente): core/README.md. Não implantado; frontend Beta 0.5.6 segue ativo.
