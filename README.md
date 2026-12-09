@@ -19,3 +19,5 @@ Conexão pública resiliente: ping/pong, reconexão limitada e progresso da jane
 Beta 0.2: continuidade virtual condicionada à integridade, arquivo local e interface reduzida. docs/BETA_02.md.
 
 Beta 0.3 — consulta autenticada DEMO somente leitura. docs/BETA_03_DEMO.md.
+
+Beta 0.4 — saldo DEMO via WebSocket, histórico financeiro e visões Operação/Analítico. docs/BETA_04.md.
