@@ -75,8 +75,8 @@
       "id": 10,
       "title": "Estabilidade",
       "initial": true,
-      "evidence": "Deploy manual confirmado pelo Render: 3cc005b, dep-dccu2n2vcj2c739rvu50, live às 20:17:05 BRT em 09/12/2026, Docker build concluído, plano Free, autoDeploy off. Evidências locais anteriores preservadas.",
-      "pending": "Captura pós-deploy confirma terminal, três indicadores ON, sete mercados e saldo. Restam histórico detalhado, painel de progresso, sessão F5/logout e demais áreas visuais; CI bloqueado por faturamento."
+      "evidence": "Deploy 3cc005b live às 20:17 BRT; captura 20:20 confirma três indicadores ON e sete mercados; painel Beta consultado às 20:22:45 BRT, exibindo 10/10 setores com confirmação inicial e 75 rodadas abordadas.",
+      "pending": "Histórico detalhado, F5/logout em produção e demais áreas visuais. Painel ainda informa publicação bloqueada apesar do deploy live; ajuste textual residual. CI bloqueado por faturamento."
     }
   ]
 }
