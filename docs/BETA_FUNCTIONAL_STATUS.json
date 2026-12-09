@@ -13,35 +13,35 @@
       "title": "Login",
       "initial": true,
       "evidence": "Candidata 3cc005b: validação HTTP independente real confirma login, rejeição de senha errada, sessão, revogação e nova autenticação; navegador local anteriormente observado pelo operador.",
-      "pending": "Confirmar sessão no ambiente integrado da candidata."
+      "pending": "Sessão autenticada em produção observada; F5/logout na revisão publicada ainda não demonstrados."
     },
     {
       "id": 2,
       "title": "Deriv",
       "initial": true,
-      "evidence": "Beta publicada: DERIV ON, feed público e saldo DEMO exibidos em outro computador.",
-      "pending": "Conexão autenticada somente leitura."
+      "evidence": "Captura após deploy 3cc005b, 09/12/2026 às 20:20 BRT: DERIV ON, feed público recebendo ticks, conta DEMO conectada e saldo exibido.",
+      "pending": "Sem nova ordem; verificar histórico detalhado em consulta."
     },
     {
       "id": 3,
       "title": "GitHub",
       "initial": true,
-      "evidence": "Beta publicada: envio privado confirmado por consulta à Issue #10, atualizada às 19:17:23 BRT em 09/12.",
-      "pending": "Sincronização real autorizada."
+      "evidence": "Beta publicada: envio privado confirmado por consulta à Issue #10, atualizada às 19:17:23 BRT em 09/12. Na candidata publicada 3cc005b, indicador GITHUB ON visível.",
+      "pending": "Novo envio privado não demonstrado; não forçar sincronização."
     },
     {
       "id": 4,
       "title": "Feed",
       "initial": true,
-      "evidence": "Beta publicada: Core 7/7, 483 ticks, zero descontinuidades na consulta anterior; candidato com 7/7 testes locais no ciclo 12.",
-      "pending": "Integração simultânea dos sete mercados."
+      "evidence": "Beta publicada: Core 7/7, 483 ticks, zero descontinuidades na consulta anterior; candidato com 7/7 testes locais no ciclo 12. Candidata publicada: sete cartões com dados, CORE ON e feed recebendo ticks.",
+      "pending": "Conferir painel de qualidade Core e continuidade, sem iniciar operações."
     },
     {
       "id": 5,
       "title": "Indicadores",
       "initial": true,
       "evidence": "Beta publicada: contadores Paper 50/34/16 e 68% conferidos com JSON; visualização observada.",
-      "pending": "Revalidar indicadores e interface da candidata."
+      "pending": "Indicadores dos sete mercados observados na candidata; janela Paper ainda em preparação 5/100."
     },
     {
       "id": 6,
@@ -61,22 +61,22 @@
       "id": 8,
       "title": "Financeiro",
       "initial": true,
-      "evidence": "Beta publicada: saldo, resultado próprio separado e histórico exibidos; liquidação de um contrato coerente com auditoria. Conciliação integral pendente.",
-      "pending": "Metadados ausentes agora explicitados sem inferência; conciliação integral ainda pendente."
+      "evidence": "Beta publicada: saldo, resultado próprio separado e histórico exibidos; liquidação de um contrato coerente com auditoria. Conciliação integral pendente. Candidata publicada exibe saldo DEMO US$ 10.004,09, hoje -0,33 e semana/mês +4,09, coerentes com tela anterior.",
+      "pending": "Conferir lista de histórico e metadados; conciliação integral não demonstrada."
     },
     {
       "id": 9,
       "title": "Proteções",
       "initial": true,
       "evidence": "164/164 testes Node 22; validação HTTP adicional 58/58, incluindo CSP isolada, cookies Secure/HttpOnly/SameSite, acesso anônimo bloqueado e revogação de sessão. Sem credenciais reais.",
-      "pending": "Homologação visual final e cofre/integracões da candidata em modo somente leitura."
+      "pending": "Cofre conectado por indicadores; verificar logout/F5 em produção."
     },
     {
       "id": 10,
       "title": "Estabilidade",
       "initial": true,
       "evidence": "Deploy manual confirmado pelo Render: 3cc005b, dep-dccu2n2vcj2c739rvu50, live às 20:17:05 BRT em 09/12/2026, Docker build concluído, plano Free, autoDeploy off. Evidências locais anteriores preservadas.",
-      "pending": "Homologação integrada externa e demais áreas visuais; CI bloqueado por faturamento. 5/8 portões originais. Publicado para homologação, não aceite final."
+      "pending": "Captura pós-deploy confirma terminal, três indicadores ON, sete mercados e saldo. Restam histórico detalhado, painel de progresso, sessão F5/logout e demais áreas visuais; CI bloqueado por faturamento."
     }
   ]
 }
