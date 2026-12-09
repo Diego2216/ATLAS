@@ -13,7 +13,7 @@
       "title": "Login",
       "initial": true,
       "evidence": "Candidata 3cc005b: validação HTTP independente real confirma login, rejeição de senha errada, sessão, revogação e nova autenticação; navegador local anteriormente observado pelo operador.",
-      "pending": "Confirmar sessão no navegador da revisão atual e na candidata integrada."
+      "pending": "Confirmar sessão no ambiente integrado da candidata."
     },
     {
       "id": 2,
@@ -75,8 +75,8 @@
       "id": 10,
       "title": "Estabilidade",
       "initial": true,
-      "evidence": "164/164 Node 22 e Windows; 58/58 HTTP local; 30/30 smoke checks no core/server.mjs real com layout Docker e WebSocket sintético, sete mercados persistidos, desconexão, login e encerramento seguro. Confirmação inicial, não homologação externa.",
-      "pending": "Build Docker, integração externa somente leitura, visual da revisão atual e autorização de deploy; CI bloqueado por faturamento."
+      "evidence": "164/164 Node 22 e Windows; 58/58 HTTP local; 30/30 Core isolado; captura desktop da candidata em 09/12 às 20:09 mostra terminal Operação e rótulo PROGRESSO BETA corrigido.",
+      "pending": "Visual mobile e demais áreas da revisão atual, build Docker, integração externa somente leitura e autorização de deploy; CI bloqueado por faturamento."
     }
   ]
 }
