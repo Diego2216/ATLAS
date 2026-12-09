@@ -59,7 +59,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 036 | Avaliar independência das amostras | P | Auditoria de sobreposição de identidades observadas implementada; independência estatística não demonstrada. |
 | 037 | Identificar vieses de seleção | P | Revisar código existente e comprovar critérios de aceitação. |
 | 038 | Validar hipóteses prospectivas | P | Revisar código existente e comprovar critérios de aceitação. |
-| 039 | Comparar resultados fora da amostra | A | Implementar e testar. |
+| 039 | Comparar resultados fora da amostra | P | Partição cronológica e qualidade de identidades implementadas; avaliação fora da amostra ainda não estabelecida. |
 | 040 | Documentar evidências e limitações | P | Hipóteses e limites de evidência explicitados no relatório. |
 
 ## 5. Pesquisa Paper
@@ -156,16 +156,16 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 
 | ID | Tarefa | Estado | Evidência / próxima verificação |
 |---|---|---|---|
-| 101 | Diagnosticar falhas GitHub Actions | P | Cinco runs recentes da branch falharam; causa e logs não confirmados. |
-| 102 | Corrigir pipeline de testes | P | Workflow inclui suíte Core via npm test; execução CI e falha anterior ainda não resolvidas. |
-| 103 | Validar funções estatísticas | P | 8 casos adicionais JS isolado e 13 regressões aprovados; Node integral pendente. |
+| 101 | Diagnosticar falhas GitHub Actions | P | Run 48376241920, job 148561624101, steps nulos e log 404 BlobNotFound; causa não comprovada. |
+| 102 | Corrigir pipeline de testes | P | CI continua falhando; inclusão de Core no npm test ainda sem execução verde. |
+| 103 | Validar funções estatísticas | P | 14 regressões de protocolos/qualidade e 3 novos casos cronológicos em JavaScript isolado aprovados. |
 | 104 | Validar cálculos financeiros | P | 18 testes de lotes anteriores repetidos, cinco novos de armazenamento aprovados; integração pendente. |
 | 105 | Validar integridade dos dados | P | Amostras não numéricas e início ambíguo excluídos da avaliação; teste offline. |
 | 106 | Simular respostas da Deriv | P | Fixtures de contas, histórico e liquidação testadas em JS isolado; transporte WebSocket integral pendente. |
 | 107 | Simular interrupções de rede | P | tests/feed-watchdog.test.mjs: seis casos locais aprovados; regressão completa pendente. |
 | 108 | Simular falhas de autenticação | P | Cinco testes HTTP locais adicionais aprovados, fonte login.mjs com hash conferido. |
 | 109 | Testar proteções operacionais | P | Proteções Paper e validações DEMO testadas isoladamente; máquina de estados integral pendente. |
-| 110 | Preparar testes de regressão | P | Oito verificações síncronas adicionais; Node integral pendente. |
+| 110 | Preparar testes de regressão | P | 70 casos síncronos executados nesta rodada, 67 existentes e 3 novos; Node integral pendente. |
 
 ## 12. Entrega V1.0
 
@@ -176,7 +176,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 113 | Documentar configuração | P | Revisar código existente e comprovar critérios de aceitação. |
 | 114 | Documentar regras de segurança | P | Revisar código existente e comprovar critérios de aceitação. |
 | 115 | Revisar dependências | P | Inventário estático em docs/V1_DEPENDENCIES.md; lockfile e auditoria de versões resolvidas pendentes. |
-| 116 | Preparar versão candidata | P | Checklist de preparação em docs/V1_CANDIDATE.md; candidata bloqueada para publicação por regressão e homologação. |
+| 116 | Preparar versão candidata | P | Candidata bloqueada; evidências em docs/V1_REGRESSION_29_33.md. |
 | 117 | Preparar critérios de aceitação | P | Critérios de aceitação em docs/V1_ACCEPTANCE.md preparados; execução pendente. |
 | 118 | Preparar roteiro de homologação | P | Roteiro de publicação e homologação preparado; execução pendente. |
 | 119 | Documentar recuperação de falhas | P | Procedimento de recuperação documentado; teste de rollback pendente. |

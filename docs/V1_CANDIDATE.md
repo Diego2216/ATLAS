@@ -11,3 +11,6 @@ Base publicada observada: d5562c8f115857620d1528ac2135f6e10e156b54 (Beta 0.6.3).
 - Verificar regressão dos ajustes novos e a recuperação em dados sintéticos. Somente após evidências completas preparar promoção de revisão, sem force-push.
 ## Evidência do lote
 8 verificações síncronas JavaScript, incluindo 1 asserção estática CSS. Testes Node equivalentes escritos, sem executar suíte integral nesta rodada. Sem promoção, novo deploy ou contratação.
+
+## Atualização 29–33
+Regressão parcial de 70 verificações síncronas aprovada (67 existentes, 3 novos); detalhes em V1_REGRESSION_29_33.md. CI sem steps e logs indisponíveis; execução completa em Node e navegador não realizada. Publicação segue bloqueada. Partição temporal não equivale a comparação de desempenho independente.

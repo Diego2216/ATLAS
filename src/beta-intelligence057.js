@@ -63,7 +63,20 @@ function reviewSampleProvenance(a,b){
  const x=keys(a),y=keys(b);let overlap=0;for(const k of x.set)if(y.set.has(k))overlap++;
  return {firstUnique:x.set.size,secondUnique:y.set.size,firstDuplicates:x.duplicate,secondDuplicates:y.duplicate,sharedIdentities:overlap,observedDisjoint:x.set.size>0&&y.set.size>0?overlap===0:null,independence:'not_verified'};
 }
-root.AtlasResearchRules=Object.freeze({reviewSampleProvenance,validContext,baseline,wilson,collect,describe,makeProtocol,evaluate,protocolMetadata,reviewProtocols,createCollectionCache});
+// Fixed chronological partition for data provenance only.
+// Disjoint periods are not proof of independence or out-of-sample performance.
+function reviewChronologicalSplit(rows,cutoffEpoch){
+ if(!Array.isArray(rows)||rows.length>20000||!Number.isSafeInteger(cutoffEpoch)||cutoffEpoch<=0||cutoffEpoch>4102444800)throw Error('Invalid chronological review');
+ const before=new Map(),after=new Map();let duplicates=0,invalid=0;
+ for(const r of rows){
+  if(!MARKETS.includes(r?.market)||!Number.isSafeInteger(r.epoch)||r.epoch<=0||r.epoch>4102444800){invalid++;continue}
+  const group=r.epoch<cutoffEpoch?before:after,key=r.market+':'+r.epoch;
+  if(group.has(key)){duplicates++;continue}group.set(key,r.epoch);
+ }
+ const summarize=m=>{const epochs=[...m.values()];return{unique:m.size,first:epochs.length?Math.min(...epochs):null,last:epochs.length?Math.max(...epochs):null}};
+ return {cutoffEpoch,before:summarize(before),after:summarize(after),duplicates,invalid,independence:'not_verified',mode:'provenance_only',outOfSampleEvidence:'not_established'};
+}
+root.AtlasResearchRules=Object.freeze({reviewChronologicalSplit,reviewSampleProvenance,validContext,baseline,wilson,collect,describe,makeProtocol,evaluate,protocolMetadata,reviewProtocols,createCollectionCache});
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id);let latest=null,protocol=null;const cache=createCollectionCache();
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(protocolMetadata(x))return x}catch{}return null}

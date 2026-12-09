@@ -47,3 +47,6 @@ Regressão parcial 18/18 repetida; 5/5 novos testes HTTP locais de autenticaçã
 
 ## Ciclo 24–28 — 09/12/2026
 8 verificações JS isoladas aprovadas (incluindo presença estática de CSS); nenhum teste visual ou execução integral Node neste lote. Auditoria de identidades de amostras, comparador financeiro somente leitura com contractId explícito e fixtures de respostas existentes. Ajustes CSS para telas estreitas. Candidata ainda bloqueada, checklist em docs/V1_CANDIDATE.md. Cinco runs CI recentes concluídos com falha. Não executar ordens, não promover ou contratar. Comparação fora da amostra, independência estatística, histórico oficial e homologação continuam pendentes.
+
+## Ciclo 29–33 — 09/12/2026
+70 casos síncronos aprovados em runtime JavaScript isolado: 67 existentes e 3 novos, sem execução Node integral. Relatório docs/V1_REGRESSION_29_33.md explicita adaptação de imports/asserts e cobertura. Tarefa 039 iniciada com auditoria temporal somente leitura; comparação de desempenho fora da amostra não demonstrada. CI run 48376241920 falhou sem steps, log 404; download local por Git bloqueado por DNS. Main preservada, candidata bloqueada, nenhum deploy ou ordem, nenhuma contratação. Meta 14/12 permanece condicionada.
