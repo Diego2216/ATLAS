@@ -1,0 +1,3 @@
+# Beta 0.6.2 — auditoria de saída e backlog
+
+A auditoria de código encontrou que o envio de relatórios antigos em localStorage usava desestruturação aberta, sem reconstruir todos os campos no momento do envio. A correção aplica listas permitidas para envelope, snapshots, eventos, datas e razões também à exportação, preservando dados locais antigos e omitindo campos desconhecidos. Não altera o destino privado, o cofre, as ordens ou os limites DEMO. Casos de regressão adicionados. O CI anterior falhou sem steps; download dos logs retornou 404 BlobNotFound. Causa não demonstrada, nenhum teste declarado aprovado. Backlog de 120 tarefas congelado em V1_BACKLOG.md. Automação horária restrita à engenharia, mocks e pesquisa descritiva, sem transações.

@@ -1,0 +1,190 @@
+# ATLAS V1.0 — backlog congelado (120 tarefas)
+
+Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simulações locais e mocks somente. Estados: `V` = evidência inicial de validação, ainda sujeito à regressão; `P` = implementação parcial ou não homologada; `A` = a fazer. Somente V conta como validado nesta matriz, não como homologação final. Atualizar evidência por tarefa, SHA, resultado de teste e data. Proibido ampliar escopo, habilitar REAL, contratar serviços pagos ou expor segredos. Render Free não garante persistência ou 24/7.
+
+## 1. Autenticação e segurança
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 001 | Aprimorar login privado | V | Login privado utilizado em 09/12; capturas do operador e checkpoint 0.6.0. |
+| 002 | Validar expiração de sessão | P | Revisar código existente e comprovar critérios de aceitação. |
+| 003 | Automatizar desbloqueio do cofre | V | Operador confirmou recuperação local após F5 em 09/12. |
+| 004 | Eliminar pop-ups desnecessários | P | Revisar código existente e comprovar critérios de aceitação. |
+| 005 | Validar reconexão Deriv | V | DERIV ON após novo login; operador confirmou. |
+| 006 | Validar reconexão GitHub | V | GITHUB ON após F5; Issues privadas #6–#8. |
+| 007 | Implementar alertas de credenciais expiradas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 008 | Proteger rotas privadas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 009 | Revisar permissões | P | Revisar código existente e comprovar critérios de aceitação. |
+| 010 | Validar encerramento seguro da sessão | P | Revisar código existente e comprovar critérios de aceitação. |
+
+## 2. Infraestrutura
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 011 | Consolidar ATLAS Core | P | Revisar código existente e comprovar critérios de aceitação. |
+| 012 | Validar comunicação frontend/backend | V | Core 7/7 e 1036 ticks na consulta do operador. |
+| 013 | Monitorar disponibilidade | P | Revisar código existente e comprovar critérios de aceitação. |
+| 014 | Monitorar consumo de recursos | A | Implementar e testar. |
+| 015 | Otimizar armazenamento | P | Revisar código existente e comprovar critérios de aceitação. |
+| 016 | Implementar política de retenção | P | Revisar código existente e comprovar critérios de aceitação. |
+| 017 | Preparar backup automático | P | Revisar código existente e comprovar critérios de aceitação. |
+| 018 | Preparar restauração | P | Revisar código existente e comprovar critérios de aceitação. |
+| 019 | Preparar rollback de versões | P | Revisar código existente e comprovar critérios de aceitação. |
+| 020 | Documentar limites do Render Free | P | Revisar código existente e comprovar critérios de aceitação. |
+
+## 3. Feed de mercados
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 021 | Validar Volatility 100 | P | Revisar código existente e comprovar critérios de aceitação. |
+| 022 | Validar Volatility 75 | P | Revisar código existente e comprovar critérios de aceitação. |
+| 023 | Validar Volatility 50 | P | Revisar código existente e comprovar critérios de aceitação. |
+| 024 | Validar Volatility 25 | P | Revisar código existente e comprovar critérios de aceitação. |
+| 025 | Validar Volatility 10 | P | Revisar código existente e comprovar critérios de aceitação. |
+| 026 | Validar Bear Market | P | Revisar código existente e comprovar critérios de aceitação. |
+| 027 | Validar Bull Market | P | Revisar código existente e comprovar critérios de aceitação. |
+| 028 | Detectar ticks duplicados | P | Revisar código existente e comprovar critérios de aceitação. |
+| 029 | Detectar lacunas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 030 | Validar reconexão e integridade | P | Revisar código existente e comprovar critérios de aceitação. |
+
+## 4. ATLAS Intelligence
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 031 | Analisar frequência dos dígitos | P | Revisar código existente e comprovar critérios de aceitação. |
+| 032 | Analisar distribuição estatística | P | Revisar código existente e comprovar critérios de aceitação. |
+| 033 | Analisar sequências históricas | A | Implementar e testar. |
+| 034 | Medir desvios da referência teórica | P | Revisar código existente e comprovar critérios de aceitação. |
+| 035 | Calcular intervalos de confiança | P | Revisar código existente e comprovar critérios de aceitação. |
+| 036 | Avaliar independência das amostras | A | Implementar e testar. |
+| 037 | Identificar vieses de seleção | P | Revisar código existente e comprovar critérios de aceitação. |
+| 038 | Validar hipóteses prospectivas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 039 | Comparar resultados fora da amostra | A | Implementar e testar. |
+| 040 | Documentar evidências e limitações | P | Revisar código existente e comprovar critérios de aceitação. |
+
+## 5. Pesquisa Paper
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 041 | Validar OVER | P | Revisar código existente e comprovar critérios de aceitação. |
+| 042 | Validar UNDER | P | Revisar código existente e comprovar critérios de aceitação. |
+| 043 | Validar MATCH | P | Revisar código existente e comprovar critérios de aceitação. |
+| 044 | Validar DIFFER | P | Revisar código existente e comprovar critérios de aceitação. |
+| 045 | Consolidar amostras por mercado | P | Revisar código existente e comprovar critérios de aceitação. |
+| 046 | Separar amostras manuais e automáticas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 047 | Validar classificação WIN/LOSS | P | Revisar código existente e comprovar critérios de aceitação. |
+| 048 | Registrar contexto da pesquisa | P | Revisar código existente e comprovar critérios de aceitação. |
+| 049 | Implementar comparação de protocolos | A | Implementar e testar. |
+| 050 | Consolidar histórico de simulações | P | Revisar código existente e comprovar critérios de aceitação. |
+
+## 6. Motor operacional DEMO
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 051 | Revisar máquina de estados | P | Revisar código existente e comprovar critérios de aceitação. |
+| 052 | Validar contratos permitidos | P | Revisar código existente e comprovar critérios de aceitação. |
+| 053 | Validar preço oficial | P | Revisar código existente e comprovar critérios de aceitação. |
+| 054 | Validar confirmação de compra | P | Revisar código existente e comprovar critérios de aceitação. |
+| 055 | Validar liquidação | P | Revisar código existente e comprovar critérios de aceitação. |
+| 056 | Impedir compras duplicadas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 057 | Tratar solicitações expiradas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 058 | Implementar parada segura | P | Revisar código existente e comprovar critérios de aceitação. |
+| 059 | Simular falhas de comunicação | A | Implementar e testar. |
+| 060 | Preparar arquitetura de execução supervisionada | P | Revisar código existente e comprovar critérios de aceitação. |
+
+## 7. Gerenciamento de risco
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 061 | Validar limites por contrato | P | Revisar código existente e comprovar critérios de aceitação. |
+| 062 | Validar limite por sessão | P | Revisar código existente e comprovar critérios de aceitação. |
+| 063 | Validar limite diário | P | Revisar código existente e comprovar critérios de aceitação. |
+| 064 | Validar limite semanal | P | Revisar código existente e comprovar critérios de aceitação. |
+| 065 | Validar limite mensal | P | Revisar código existente e comprovar critérios de aceitação. |
+| 066 | Validar drawdown | P | Revisar código existente e comprovar critérios de aceitação. |
+| 067 | Bloquear exposição excessiva | P | Revisar código existente e comprovar critérios de aceitação. |
+| 068 | Bloquear operações simultâneas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 069 | Validar botão de emergência | P | Revisar código existente e comprovar critérios de aceitação. |
+| 070 | Simular cenários críticos de perda | A | Implementar e testar. |
+
+## 8. Financeiro e reconciliação
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 071 | Validar consulta de saldo DEMO | V | Saldo DEMO exibido e validado pelo operador em 09/12. |
+| 072 | Validar histórico oficial | P | Revisar código existente e comprovar critérios de aceitação. |
+| 073 | Calcular resultado diário | P | Revisar código existente e comprovar critérios de aceitação. |
+| 074 | Calcular resultado semanal | P | Revisar código existente e comprovar critérios de aceitação. |
+| 075 | Calcular resultado mensal | P | Revisar código existente e comprovar critérios de aceitação. |
+| 076 | Calcular ROI | P | Revisar código existente e comprovar critérios de aceitação. |
+| 077 | Calcular profit factor | P | Revisar código existente e comprovar critérios de aceitação. |
+| 078 | Calcular drawdown | P | Revisar código existente e comprovar critérios de aceitação. |
+| 079 | Reconciliar contratos pendentes conhecidos | P | Revisar código existente e comprovar critérios de aceitação. |
+| 080 | Separar resultados ATLAS de operações externas | P | Revisar código existente e comprovar critérios de aceitação. |
+
+## 9. Auditoria automática
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 081 | Validar relatórios GitHub | V | Issues privadas #5–#8 recebidas. |
+| 082 | Priorizar sessão atual | P | Revisar código existente e comprovar critérios de aceitação. |
+| 083 | Sincronizar sessões anteriores | P | Revisar código existente e comprovar critérios de aceitação. |
+| 084 | Registrar eventos de segurança | P | Revisar código existente e comprovar critérios de aceitação. |
+| 085 | Registrar falhas de conexão | P | Revisar código existente e comprovar critérios de aceitação. |
+| 086 | Registrar interrupções | P | Revisar código existente e comprovar critérios de aceitação. |
+| 087 | Identificar divergências financeiras | A | Implementar e testar. |
+| 088 | Registrar métricas Core | P | Revisar código existente e comprovar critérios de aceitação. |
+| 089 | Proteger dados sensíveis | P | Revisar código existente e comprovar critérios de aceitação. |
+| 090 | Consolidar relatórios técnicos | P | Revisar código existente e comprovar critérios de aceitação. |
+
+## 10. Interface definitiva
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 091 | Consolidar menu Operação | P | Revisar código existente e comprovar critérios de aceitação. |
+| 092 | Consolidar menu Analítico | P | Revisar código existente e comprovar critérios de aceitação. |
+| 093 | Otimizar cabeçalho | P | Revisar código existente e comprovar critérios de aceitação. |
+| 094 | Padronizar indicadores | P | Revisar código existente e comprovar critérios de aceitação. |
+| 095 | Melhorar experiência de login | P | Revisar código existente e comprovar critérios de aceitação. |
+| 096 | Organizar informações financeiras | P | Revisar código existente e comprovar critérios de aceitação. |
+| 097 | Melhorar apresentação estatística | P | Revisar código existente e comprovar critérios de aceitação. |
+| 098 | Otimizar desempenho visual | P | Revisar código existente e comprovar critérios de aceitação. |
+| 099 | Validar responsividade | A | Implementar e testar. |
+| 100 | Padronizar mensagens de erro | P | Revisar código existente e comprovar critérios de aceitação. |
+
+## 11. Testes automatizados
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 101 | Diagnosticar falhas GitHub Actions | P | Revisar código existente e comprovar critérios de aceitação. |
+| 102 | Corrigir pipeline de testes | A | Implementar e testar. |
+| 103 | Validar funções estatísticas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 104 | Validar cálculos financeiros | P | Revisar código existente e comprovar critérios de aceitação. |
+| 105 | Validar integridade dos dados | P | Revisar código existente e comprovar critérios de aceitação. |
+| 106 | Simular respostas da Deriv | A | Implementar e testar. |
+| 107 | Simular interrupções de rede | A | Implementar e testar. |
+| 108 | Simular falhas de autenticação | A | Implementar e testar. |
+| 109 | Testar proteções operacionais | P | Revisar código existente e comprovar critérios de aceitação. |
+| 110 | Preparar testes de regressão | P | Revisar código existente e comprovar critérios de aceitação. |
+
+## 12. Entrega V1.0
+
+| ID | Tarefa | Estado | Evidência / próxima verificação |
+|---|---|---|---|
+| 111 | Consolidar documentação técnica | P | Revisar código existente e comprovar critérios de aceitação. |
+| 112 | Documentar arquitetura | P | Revisar código existente e comprovar critérios de aceitação. |
+| 113 | Documentar configuração | P | Revisar código existente e comprovar critérios de aceitação. |
+| 114 | Documentar regras de segurança | P | Revisar código existente e comprovar critérios de aceitação. |
+| 115 | Revisar dependências | A | Implementar e testar. |
+| 116 | Preparar versão candidata | A | Implementar e testar. |
+| 117 | Preparar critérios de aceitação | A | Implementar e testar. |
+| 118 | Preparar roteiro de homologação | A | Implementar e testar. |
+| 119 | Documentar recuperação de falhas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 120 | Registrar limitações e requisitos para eventual avaliação REAL | P | Revisar código existente e comprovar critérios de aceitação. |
+
+## Critérios de entrega
+- Regressões offline, integridade e segurança verificadas; CI demonstravelmente aprovado ou bloqueio registrado.
+- Nenhuma credencial em logs, código ou relatórios.
+- Sem transações nesta fase, REAL bloqueada; homologação manual DEMO separada.
+- Armazenamento descartável explicitamente identificado e limites de infraestrutura documentados.
+- Versão candidata e roteiro de aceitação entregues, sem afirmar rentabilidade.
