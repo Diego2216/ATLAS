@@ -4,7 +4,7 @@
   "rounds": {
     "executed": 30,
     "total": 30,
-    "addressed": 60
+    "addressed": 65
   },
   "release": "blocked",
   "sectors": [
@@ -67,16 +67,16 @@
     {
       "id": 9,
       "title": "Proteções",
-      "initial": false,
-      "evidence": "Suíte integral local do operador: 159/159, incluindo criptografia, sessão, bloqueio REAL e limites em testes; não equivale à homologação no navegador.",
-      "pending": "Sessão, F5, logout, cofre, passkey e limites na candidata."
+      "initial": true,
+      "evidence": "Confirmação inicial: bloqueio de configuração inválida na Beta publicada; candidata local autenticada e interface do cofre aberta; suíte 161/161 inclui isolamento da origem local e proteções de sessão.",
+      "pending": "Confirmar logout, F5, bloqueio após saída e cofre integrado; não usar PATs reais no preview."
     },
     {
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "Regressão integral local do operador: 159/159 em 6,653 s após correção do teste 4784bc7; CI bloqueado por faturamento.",
-      "pending": "CI bloqueado; homologação visual e integrada da candidata, autorização de deploy; 4/8 portões originais atendidos."
+      "evidence": "Operador apresentou captura de 161/161 testes aprovados, 0 falhas, 5862,6226 ms, após checkpoint 52df7b4; servidor local e terminal carregados.",
+      "pending": "Homologação visual restante, integração da candidata somente leitura, autorização de deploy; CI bloqueado por faturamento; 4/8 portões originais."
     }
   ]
 }
