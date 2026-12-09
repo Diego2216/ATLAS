@@ -4,7 +4,7 @@
   "rounds": {
     "executed": 30,
     "total": 30,
-    "addressed": 55
+    "addressed": 60
   },
   "release": "blocked",
   "sectors": [
@@ -33,7 +33,7 @@
       "id": 4,
       "title": "Feed",
       "initial": true,
-      "evidence": "Sete mercados em leitura anterior; watchdog e prontidão testados.",
+      "evidence": "Ciclo 12: gate Core corrigido; 5 testes de integridade e 2 testes SQLite de sete mercados, persistência e duplicatas aprovados offline.",
       "pending": "Integração simultânea dos sete mercados."
     },
     {
@@ -75,7 +75,7 @@
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "Ciclo 11: regressão Node parcial 26/26 (6 casos novos); hashes dos arquivos alterados conferidos.",
+      "evidence": "Ciclo 12: 7/7 novos testes Node 22.16.0, incluindo SQLite real; fonte e testes conferidos por hash Git; CI e suíte integral pendentes.",
       "pending": "CI sem etapas, suíte integral e homologação de navegador; 5 de 8 portões pendentes."
     }
   ]
