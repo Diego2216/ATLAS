@@ -11,8 +11,8 @@
       "id": 1,
       "title": "Login",
       "initial": true,
-      "evidence": "Login e F5 confirmados na versão anterior; sessão testada com mocks.",
-      "pending": "Homologação HTTP e navegador da candidata."
+      "evidence": "HTTP local 4/4 em Node; login anterior confirmado, terminal/cliente simulados.",
+      "pending": "Sessão e terminal no navegador da candidata."
     },
     {
       "id": 2,
@@ -67,15 +67,15 @@
       "id": 9,
       "title": "Proteções",
       "initial": false,
-      "evidence": "Sessão, bloqueio local e limpeza de credenciais testados com mocks.",
-      "pending": "Autenticação e cofre integrados."
+      "evidence": "Sessão em mocks; WebCrypto 3/3 sobre funções extraídas da candidata.",
+      "pending": "Módulo completo, cofre e passkey no navegador."
     },
     {
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "Reconexões, sessão e regressões parciais; SQLite 3/3 em Node real após correção da retenção.",
-      "pending": "CI sem logs, suíte Node integral e navegador bloqueados."
+      "evidence": "HTTP, WebCrypto e SQLite: 10 verificações Node neste ciclo.",
+      "pending": "CI sem etapas, clone DNS e navegador pendentes."
     }
   ]
 }

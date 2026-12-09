@@ -28,3 +28,6 @@ Manter estimativas anteriores (75% desenvolvimento e 50% validação inicial de 
 
 ## Ciclo 7
 Suíte real parcial SQLite 3/3 em Node 22.16.0; correção de retenção verificada. CI indisponível, navegação local bloqueada, suíte integral pendente. Não alterar as estimativas históricas 75%/50%. Roteiro inicial 30/30. As rodadas 31–35 foram abordadas, com pendências explícitas.
+
+## Ciclo 8
+HTTP local 4/4 (módulo e testes com hashes Git conferidos, terminal/cliente sintéticos); WebCrypto 3/3 sobre extrato conferido do cofre 060; SQLite 3/3 repetidos. Não representa autenticação, passkey ou terminal reais; CI e regressão integral pendentes. Estimativas históricas 75%/50% mantidas. 40 rodadas abordadas, roteiro inicial 30/30.
