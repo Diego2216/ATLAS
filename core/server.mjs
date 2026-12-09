@@ -1,10 +1,10 @@
 import { createServer } from 'node:http';
-import { randomUUID,createHash,timingSafeEqual } from 'node:crypto';
+import { randomUUID,randomBytes,createHash,timingSafeEqual } from 'node:crypto';
 import { openStore,MARKETS } from './store.mjs';
 import { createAdmin } from './admin.mjs';
 import '../src/deriv-config.js';
 import '../src/public-feed.js';
-const env=process.env,dir=env.ATLAS_DATA_DIR,secret=env.ATLAS_CORE_READ_KEY,port=Number(env.PORT??8080),host=env.HOST??'127.0.0.1',retention=Number(env.ATLAS_RETENTION_DAYS??7);
+const env=process.env,preview=env.ATLAS_EPHEMERAL_PREVIEW==='1',dir=env.ATLAS_DATA_DIR,secret=env.ATLAS_CORE_READ_KEY||(preview?randomBytes(32).toString('hex'):undefined),port=Number(env.PORT??8080),host=env.HOST??'127.0.0.1',retention=Number(env.ATLAS_RETENTION_DAYS??7);
 if(!dir||typeof secret!=='string'||secret.length<32||secret.length>512||!Number.isInteger(port)||port<1||port>65535||!Number.isInteger(retention)||retention<1||retention>90)throw Error('ATLAS_DATA_DIR, ATLAS_CORE_READ_KEY and valid runtime configuration required');
 const digest=s=>createHash('sha256').update(s).digest(),expected=digest(secret),session=randomUUID(),store=openStore(dir);
 store.begin(session);let closing=false,fault=false,retryAt=0,lastPhase=null,lastLabel=null,lastPrune=0,lastRejectedLog=0;
@@ -21,10 +21,10 @@ const feed=new globalThis.AtlasPublicFeed(MARKETS,{onStatus(label){
 function allowed(req){const a=req.headers.authorization;if(typeof a!=='string'||a.length>1024||!a.startsWith('Bearer '))return false;return timingSafeEqual(digest(a.slice(7)),expected)}
 function json(res,code,body){const data=JSON.stringify(body);res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"});res.end(data)}
 function snapshot(){const markets=store.status();return{phase:feed.phase,rtt:feed.rtt,ready:!fault&&markets.every(m=>m.quality==='fresh'),markets,execution:'disabled',storage:'sqlite',retention}}
-const admin=createAdmin({dir,env,snapshot});
+const admin=preview?null:createAdmin({dir,env,snapshot});
 const server=createServer(async(req,res)=>{
  try{const url=new URL(req.url,'http://localhost');if(admin&&await admin.handle(req,res,url))return;if(req.method!=='GET'){res.setHeader('Allow','GET');json(res,405,{error:'read_only'});return}const u=new URL(req.url,'http://localhost');
- if(u.pathname==='/healthz'){json(res,fault?503:200,{service:'atlas-core',version:'0.6.0-preview',healthy:!fault,execution:'disabled'});return}
+ if(u.pathname==='/healthz'){json(res,fault?503:200,{service:'atlas-core',version:'0.6.0-preview',healthy:!fault,execution:'disabled',storage:preview?'ephemeral':'configured',...(preview?{phase:feed.phase,ready:!fault&&store.status().every(m=>m.quality==='fresh'),markets:store.status().map(m=>({market:m.market,count:m.count,quality:m.quality}))}:{})});return}
  if(!allowed(req)){json(res,401,{error:'unauthorized'});return}
  if(fault){json(res,503,{error:'storage_fault'});return}
  if(u.pathname==='/v1/status'){json(res,200,{session,...snapshot()});return}

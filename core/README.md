@@ -21,3 +21,6 @@ Referências: https://developers.deriv.com/docs/options/ws-public/ ; https://ren
 Administração privada opcional e cofre de credenciais: ADMIN.md. Com a configuração administrativa, o serviço ganha rotas restritas de administração e integrações somente leitura/diagnóstico, nunca ordens.
 
 Implantação e backup preparados: DEPLOYMENT.md.
+
+## Render Free — preview descartável
+Configuração ATLAS_EPHEMERAL_PREVIEW=1, ATLAS_DATA_DIR=/tmp/atlas-preview, ATLAS_RETENTION_DAYS=1. Sem administração ou credenciais Deriv/GitHub no servidor. Chave de leitura aleatória por processo se não configurada. /healthz mostra somente métricas agregadas de feed público; demais rotas continuam protegidas. Armazenamento descartável, não homologar persistência, operação contínua ou execução de contratos neste ambiente. Não usar monitoramento artificial para impedir suspensão. Plano gratuito sujeito a cotas compartilhadas; não contratar recursos pagos.
