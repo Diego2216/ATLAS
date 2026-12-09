@@ -25,8 +25,8 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 012 | Validar comunicação frontend/backend | V | Core 7/7 e 1036 ticks na consulta do operador. |
 | 013 | Monitorar disponibilidade | P | Revisar código existente e comprovar critérios de aceitação. |
 | 014 | Monitorar consumo de recursos | A | Implementar e testar. |
-| 015 | Otimizar armazenamento | P | Revisar código existente e comprovar critérios de aceitação. |
-| 016 | Implementar política de retenção | P | Revisar código existente e comprovar critérios de aceitação. |
+| 015 | Otimizar armazenamento | P | Contadores incrementais em branch de estabilização; 4 testes locais aprovados; deploy/regressão pendentes. |
+| 016 | Implementar política de retenção | P | Limpeza atualiza resumo e último tick; teste offline aprovado; regressão pendente. |
 | 017 | Preparar backup automático | P | Revisar código existente e comprovar critérios de aceitação. |
 | 018 | Preparar restauração | P | Revisar código existente e comprovar critérios de aceitação. |
 | 019 | Preparar rollback de versões | P | Revisar código existente e comprovar critérios de aceitação. |
@@ -160,7 +160,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 102 | Corrigir pipeline de testes | A | Implementar e testar. |
 | 103 | Validar funções estatísticas | P | Revisar código existente e comprovar critérios de aceitação. |
 | 104 | Validar cálculos financeiros | P | Revisar código existente e comprovar critérios de aceitação. |
-| 105 | Validar integridade dos dados | P | Revisar código existente e comprovar critérios de aceitação. |
+| 105 | Validar integridade dos dados | P | Testes locais SQLite: 4/4 aprovados; suíte completa e feed real pendentes. |
 | 106 | Simular respostas da Deriv | A | Implementar e testar. |
 | 107 | Simular interrupções de rede | A | Implementar e testar. |
 | 108 | Simular falhas de autenticação | P | Suíte offline criada em tests/login-session063.test.mjs; execução pendente. |

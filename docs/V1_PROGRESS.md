@@ -23,3 +23,6 @@ Backlog congelado em docs/V1_BACKLOG.md; validações iniciais registradas indiv
 
 ## Checkpoint 0.6.3
 Segurança de sessão, fallback POST e testes offline de autenticação. Backlog 002, 008, 010, 108 atualizado; sem marcar validação antes da execução. CI 48351973265 continua failure; nenhum contrato executado.
+
+## Lote de estabilização — 09/12/2026
+Branch atlas/v1-stabilization: resumo SQLite atualizado a cada gravação confirmada, reconstituição na abertura e após retenção. Corrige estado de mercado vazio após limpeza. Testes locais Node 22.16.0: 4/4 aprovados. Não houve alteração de schema nem transações financeiras. Publicação agrupada, sem novo build Render nesta rodada. CI geral ainda falha antes dos steps, sem causa confirmada. Meta de planejamento V1.0 DEMO: 21/12/2026, condicionada à homologação.
