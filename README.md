@@ -12,3 +12,6 @@ Operational Intelligence: coleta prospectiva virtual automática, com contexto f
 Guia interativo: botão Guia passo a passo ou https://atlas-synthetic-intelligence.onrender.com/?guide=1. Veja docs/GUIDE_071.md.
 
 Conexão pública resiliente: ping/pong, reconexão limitada e progresso da janela. Pesquisa não retoma automaticamente. docs/FEED_072.md.
+
+## Beta unificada
+[ATLAS Beta](https://atlas-synthetic-intelligence.onrender.com/archive/beta.html?guide=1). Tela única, dois menus, versão completa preservada.
