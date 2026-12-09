@@ -1,9 +1,9 @@
 'use strict';
 (function(root){
 const LIMITS=Object.freeze({sessionGrossLoss:300,dayGrossLoss:500,weekGrossLoss:1000,monthGrossLoss:2000,drawdown:2500,dayCount:20,maxEntries:20000});
-const ZONE='America/Sao_Paulo';
+const ZONE='America/Sao_Paulo',DAY_FORMAT=new Intl.DateTimeFormat('en-CA',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'});
 function cents(v){if(typeof v!=='number'||!Number.isFinite(v)||Math.abs(v*100-Math.round(v*100))>1e-6||Math.abs(v)>1000000)throw Error('Valor monetário inválido');return Math.round(v*100)}
-function day(epoch){if(!Number.isSafeInteger(epoch)||epoch<=0||epoch>4102444800000)throw Error('Data inválida');const p=new Intl.DateTimeFormat('en-CA',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(epoch));return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')}
+function day(epoch){if(!Number.isSafeInteger(epoch)||epoch<=0||epoch>4102444800000)throw Error('Data inválida');const p=DAY_FORMAT.formatToParts(new Date(epoch));return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')}
 function bounds(now){const today=day(now),d=new Date(today+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return{today,week:d.toISOString().slice(0,10),month:today.slice(0,7)+'-01'}}
 function validRow(x){return !!x&&Number.isSafeInteger(x.id)&&x.id>0&&Number.isSafeInteger(x.at)&&x.at>0&&x.at<=4102444800000&&Number.isInteger(x.cost)&&x.cost>0&&x.cost<=100&&Number.isInteger(x.profit)&&x.profit>=-x.cost&&x.profit<=100000000&&typeof x.run==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(x.run)}
 function normalize(x){if(!validRow(x))throw Error('Registro financeiro inválido');return{id:x.id,at:x.at,cost:x.cost,profit:x.profit,run:x.run}}

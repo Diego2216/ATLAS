@@ -14,3 +14,6 @@ Escopo de referência: 120 requisitos, dois menus, Operação e Analítico. Stat
 | Testes | Casos adicionais escritos | Executar e corrigir todos os testes na homologação final |
 
 Não contabilizar itens parcialmente desenvolvidos como completos. Não interpretar lucro de um contrato DEMO como vantagem estatística. Nenhuma credencial real ou segredo incluído nos commits. Não existe operação autônoma 24/7 homologada nesta revisão.
+
+## Checkpoint Beta 0.6.0 / 0.6.1
+Login, cofre local, reconexão Deriv/GitHub, consulta Core e recebimento de relatórios confirmados pelo operador e Issues privadas #6/#7. Nova auditoria e consulta inicial única em 0.6.1; homologação dessa versão pendente. Core gratuito descartável, CI falhando, sem execução no servidor.
