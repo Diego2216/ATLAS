@@ -37,3 +37,6 @@ HTTP local 4/4 (módulo e testes com hashes Git conferidos, terminal/cliente sin
 
 ## Ciclo 10
 2/2 novos testes Node SQLite, verificação estática de referências de interface e empacotamento. 50 rodadas abordadas; 30/30 planejamento inicial; 75%/50% referências históricas. 3/8 portões de entrega atendidos. Próximos avanços dependem de novas evidências de CI, suíte integral e navegador.
+
+## Ciclo 11
+Regressão Node 26/26 com seis casos novos, módulo completo do cofre testado e cliente de sessão com mocks. Painel distingue 55 rodadas abordadas e 30/30 roteiro inicial. 75%/50% históricos mantidos; 3/8 portões. Sem homologação de navegador ou integração real.
