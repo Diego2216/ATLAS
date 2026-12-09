@@ -24,3 +24,5 @@ ATLAS Core 0.6 preview (backend de dados públicos independente): core/README.md
 Pesquisa Paper consolidada e protocolo prospectivo: docs/BETA_057.md.
 
 ATLAS Core: administração privada, cofre do servidor e integração de diagnóstico em preview. core/ADMIN.md. Não implantado.
+
+Checkpoint do escopo V1.0: docs/V1_PROGRESS.md. Implantação do Core: core/DEPLOYMENT.md.

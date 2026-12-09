@@ -19,3 +19,5 @@ A retenção é por data de origem (ticks) ou registro (eventos). Backups precis
 Referências: https://developers.deriv.com/docs/options/ws-public/ ; https://render.com/docs/free
 
 Administração privada opcional e cofre de credenciais: ADMIN.md. Com a configuração administrativa, o serviço ganha rotas restritas de administração e integrações somente leitura/diagnóstico, nunca ordens.
+
+Implantação e backup preparados: DEPLOYMENT.md.

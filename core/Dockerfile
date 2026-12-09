@@ -1,6 +1,6 @@
 FROM node:22-bookworm-slim
 WORKDIR /app
-COPY --chown=node:node core/store.mjs core/server.mjs core/admin.mjs core/setup.mjs ./core/
+COPY --chown=node:node core/store.mjs core/server.mjs core/admin.mjs core/setup.mjs core/backup.mjs ./core/
 COPY --chown=node:node src/deriv-config.js src/public-feed.js ./src/
 RUN mkdir -p /data && chown node:node /data
 USER node

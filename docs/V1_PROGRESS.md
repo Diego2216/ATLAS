@@ -1,0 +1,16 @@
+# ATLAS V1.0 — checkpoint de desenvolvimento (09/12/2026)
+Escopo de referência: 120 requisitos, dois menus, Operação e Analítico. Status é de código, não homologação.
+
+| Área | Avanço nesta etapa | Restante |
+|---|---|---|
+| Login | Beta 0.5.5: cofre unificado em uma tela, indicadores independentes | Desbloqueio real no navegador, recuperação/rotação e homologação |
+| Financeiro/risco | Beta 0.5.6: livro local idempotente, limites de perda bruta, consulta de pendência conhecida | Reconciliação independente, migração de dados e controle durável centralizado |
+| Inteligência | Beta 0.5.7: consolidação por contexto, integridade, Wilson e protocolo prospectivo | Coleta extensa, validação independente, hipótese preditiva comprovada se houver |
+| Infraestrutura | Core preview: coletor público, SQLite WAL, API de leitura, administração privada e cofre AES-GCM | Hospedagem, integração frontend e servidor, controle de sessões completo e segurança |
+| Diagnóstico | Core preview: sincronização de métricas públicas ao destino privado autorizado | Implantação, validação da sincronização, alertas e auditoria |
+| Implantação | Compose, healthcheck, configuração exemplo, backup e instruções | Servidor persistente, segredos, restauração e operação 24/7 homologadas |
+| Execução DEMO | Piloto de navegador permanece; limites locais adicionados | Homologação sequencial, falhas, reconciliação, backend de execução e risco centralizado |
+| REAL | Consulta apenas no frontend, sem execução | Bloqueada por critérios técnicos, estatísticos e avaliação regulatória |
+| Testes | Casos adicionais escritos | Executar e corrigir todos os testes na homologação final |
+
+Não contabilizar itens parcialmente desenvolvidos como completos. Não interpretar lucro de um contrato DEMO como vantagem estatística. Nenhuma credencial real ou segredo incluído nos commits. Não existe operação autônoma 24/7 homologada nesta revisão.

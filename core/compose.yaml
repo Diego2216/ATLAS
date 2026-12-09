@@ -1,0 +1,36 @@
+services:
+  atlas-core:
+    build:
+      context: ..
+      dockerfile: core/Dockerfile
+    image: atlas-core:preview
+    restart: unless-stopped
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8080"
+      ATLAS_DATA_DIR: "/data"
+      ATLAS_RETENTION_DAYS: "${ATLAS_RETENTION_DAYS:-7}"
+      ATLAS_CORE_READ_KEY: "${ATLAS_CORE_READ_KEY:?configure a read key}"
+      ATLAS_ADMIN_ORIGIN: "${ATLAS_ADMIN_ORIGIN:-}"
+      ATLAS_ADMIN_PASSWORD_HASH: "${ATLAS_ADMIN_PASSWORD_HASH:-}"
+      ATLAS_VAULT_MASTER_KEY: "${ATLAS_VAULT_MASTER_KEY:-}"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - atlas-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    stop_grace_period: 15s
+volumes:
+  atlas-data:
