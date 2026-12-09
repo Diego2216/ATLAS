@@ -22,9 +22,11 @@ function allowed(req){const a=req.headers.authorization;if(typeof a!=='string'||
 function json(res,code,body){const data=JSON.stringify(body);res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"});res.end(data)}
 function snapshot(){const markets=store.status();return{phase:feed.phase,rtt:feed.rtt,ready:!fault&&markets.every(m=>m.quality==='fresh'),markets,execution:'disabled',storage:'sqlite',retention}}
 const admin=preview?null:createAdmin({dir,env,snapshot});
+const FRONT_ORIGIN='https://atlas-synthetic-intelligence.onrender.com';
+function publicHealth(){const markets=preview?store.status():[];return{service:'atlas-core',version:'0.6.1-preview',healthy:!fault,execution:'disabled',storage:preview?'ephemeral':'configured',checkedAt:Date.now(),...(preview?{phase:feed.phase,ready:!fault&&markets.every(m=>m.quality==='fresh'),markets:markets.map(m=>({market:m.market,count:m.count,quality:m.quality,gaps:m.gaps,age:m.age}))}:{})}}
 const server=createServer(async(req,res)=>{
  try{const url=new URL(req.url,'http://localhost');if(admin&&await admin.handle(req,res,url))return;if(req.method!=='GET'){res.setHeader('Allow','GET');json(res,405,{error:'read_only'});return}const u=new URL(req.url,'http://localhost');
- if(u.pathname==='/healthz'){json(res,fault?503:200,{service:'atlas-core',version:'0.6.0-preview',healthy:!fault,execution:'disabled',storage:preview?'ephemeral':'configured',...(preview?{phase:feed.phase,ready:!fault&&store.status().every(m=>m.quality==='fresh'),markets:store.status().map(m=>({market:m.market,count:m.count,quality:m.quality}))}:{})});return}
+ if(u.pathname==='/healthz'){res.setHeader('Vary','Origin');if(preview&&req.headers.origin===FRONT_ORIGIN)res.setHeader('Access-Control-Allow-Origin',FRONT_ORIGIN);json(res,fault?503:200,publicHealth());return}
  if(!allowed(req)){json(res,401,{error:'unauthorized'});return}
  if(fault){json(res,503,{error:'storage_fault'});return}
  if(u.pathname==='/v1/status'){json(res,200,{session,...snapshot()});return}
