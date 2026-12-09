@@ -10,8 +10,8 @@ Escopo reduzido, sem prazo fixo, sem ampliação de funcionalidades. Validação
 | Paper | Não validado integralmente | Validação inicial offline: início/fim, classificação, contadores, arquivo, integridade; 24 casos síncronos aprovados | Navegador, persistência real e regressão integrada |
 | DEMO | Não validado integralmente | Dois testes offline de identificação e URL REAL | Navegador e conexão somente leitura, nenhuma ordem |
 | Financeiro | Saldo anteriormente confirmado | Cálculos, fuso, isolamento de armazenamento e divergências testados offline | Comparação com extrato real autorizado; cobertura não verificada |
-| Proteções | Não validado integralmente | Auditoria de prontidão, dados incoerentes | Segurança de sessão e parada em mock |
-| Estabilidade | Não validado integralmente | Gate consistente, 10 verificações JS | Node integral, CI e navegador |
+| Proteções | Não validado integralmente | Auditoria de prontidão, limpeza de senha e sessão, parada local em mock | Navegador, autenticação HTTP e cofre integrado |
+| Estabilidade | Não validado integralmente | Gate consistente, regressões de feed e recuperação de sessão | Node integral, CI e navegador |
 Não promover a candidata enquanto os portões de regressão e publicação não forem atendidos. Não realizar transações, inclusive DEMO; sem credenciais nos relatórios. Referências de 75%/50% anteriores são estimativas por setor, não um resultado novo.
 
 ## Indicadores de acompanhamento — ciclo 3
@@ -19,3 +19,6 @@ Manter estimativas anteriores (75% desenvolvimento e 50% validação inicial de 
 
 ## Ciclo 4
 20/30 rodadas executadas (66,7%). Desenvolvimento estimado 75%; validação inicial estimada 50% (referência anterior). 17/17 verificações deste ciclo, sem homologação integrada. Comparação de registros locais e referências sintéticas não confirma saldo externo ou cobertura.
+
+## Ciclo 5
+25/30 rodadas executadas (83,3%). 75% desenvolvimento estimado e 50% validação inicial estimada, referências históricas. 25 verificações offline aprovadas; não implica validação completa. O progresso em rodadas não equivale a tarefas homologadas.
