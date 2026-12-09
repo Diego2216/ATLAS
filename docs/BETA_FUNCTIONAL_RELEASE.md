@@ -13,3 +13,9 @@
 Verificar primeiro o login, ausência de credenciais nos logs e sessão expirada; depois leitura dos sete mercados, indicação de feed antigo, consistência de contadores e histórico local. Usar dados sintéticos para cenários financeiros e de falha; não efetuar compras, vendas ou contratos, inclusive DEMO. Conferir comportamento de layout, navegação e recuperação de erro. Não promover branch sem regressão e autorização.
 ## Publicação
 Versão anterior continua em https://atlas-core-preview.onrender.com/. /progresso atualmente aponta para V1.0; a mudança exclusiva da Beta está na candidata. Não houve deploy nem novos serviços. Falha DNS no ambiente local impediu clonar o repo mesmo com Node 22.16.0 disponível. Não atribuir conclusão ou validação integral.
+
+## Revisão adicional — ciclo 7
+- Node real SQLite: 3/3 aprovados, dois casos originais e um novo caso de retenção. Defeito reproduzido antes da correção. Não equivale a suíte integral.
+- CI segue bloqueado: 48397428797 / 148637564811, steps=null, log 404. Workflow agora inclui testes Core; não há confirmação de execução verde.
+- Navegador local bloqueou file:// por política administrativa. Não houve homologação visual ou integrada.
+- Não publicar até regressão integral e homologação autorizada; nenhuma operação financeira.

@@ -25,3 +25,6 @@ Manter estimativas anteriores (75% desenvolvimento e 50% validação inicial de 
 
 ## Ciclo 6 — revisão de entrega
 30/30 rodadas executadas (100% do roteiro, não 100% de desenvolvimento). 75% desenvolvimento estimado e 50% validação inicial histórica. 19 verificações isoladas aprovadas. Painel exclusivo e CSS preparados, mas CI integral e navegador impedem publicação; consultar BETA_FUNCTIONAL_RELEASE.md. Não declarar pronta.
+
+## Ciclo 7
+Suíte real parcial SQLite 3/3 em Node 22.16.0; correção de retenção verificada. CI indisponível, navegação local bloqueada, suíte integral pendente. Não alterar as estimativas históricas 75%/50%. Roteiro inicial 30/30. As rodadas 31–35 foram abordadas, com pendências explícitas.

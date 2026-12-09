@@ -74,8 +74,8 @@
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "Reconexões e regressões parciais aprovadas; CSS revisado.",
-      "pending": "CI, Node integral e navegador."
+      "evidence": "Reconexões, sessão e regressões parciais; SQLite 3/3 em Node real após correção da retenção.",
+      "pending": "CI sem logs, suíte Node integral e navegador bloqueados."
     }
   ]
 }
