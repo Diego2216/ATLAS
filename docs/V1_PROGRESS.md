@@ -26,3 +26,6 @@ Segurança de sessão, fallback POST e testes offline de autenticação. Backlog
 
 ## Lote de estabilização — 09/12/2026
 Branch atlas/v1-stabilization: resumo SQLite atualizado a cada gravação confirmada, reconstituição na abertura e após retenção. Corrige estado de mercado vazio após limpeza. Testes locais Node 22.16.0: 4/4 aprovados. Não houve alteração de schema nem transações financeiras. Publicação agrupada, sem novo build Render nesta rodada. CI geral ainda falha antes dos steps, sem causa confirmada. Meta de planejamento V1.0 DEMO: 21/12/2026, condicionada à homologação.
+
+## Lote feed — 09/12/2026
+Watchdog individual por mercado (20s, limite preexistente), catálogo completo, primeiro tick de todos antes de live, descarte de respostas inválidas e reconexão limitada. Testes WebSocket simulado Node 22.16.0: 6/6 aprovados, hashes locais conferidos com blobs Git. Teste real e regressão integral pendentes. Sem publicação nesta rodada, sem transações e sem aumento de custos. Backlog 030 e 107 atualizado.

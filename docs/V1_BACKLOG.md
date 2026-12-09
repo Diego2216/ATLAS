@@ -45,7 +45,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 027 | Validar Bull Market | P | Revisar código existente e comprovar critérios de aceitação. |
 | 028 | Detectar ticks duplicados | P | Revisar código existente e comprovar critérios de aceitação. |
 | 029 | Detectar lacunas | P | Revisar código existente e comprovar critérios de aceitação. |
-| 030 | Validar reconexão e integridade | P | Revisar código existente e comprovar critérios de aceitação. |
+| 030 | Validar reconexão e integridade | P | Watchdog por mercado, catálogo completo e seis testes simulados aprovados; integração real pendente. |
 
 ## 4. ATLAS Intelligence
 
@@ -162,7 +162,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 104 | Validar cálculos financeiros | P | Revisar código existente e comprovar critérios de aceitação. |
 | 105 | Validar integridade dos dados | P | Testes locais SQLite: 4/4 aprovados; suíte completa e feed real pendentes. |
 | 106 | Simular respostas da Deriv | A | Implementar e testar. |
-| 107 | Simular interrupções de rede | A | Implementar e testar. |
+| 107 | Simular interrupções de rede | P | tests/feed-watchdog.test.mjs: seis casos locais aprovados; regressão completa pendente. |
 | 108 | Simular falhas de autenticação | P | Suíte offline criada em tests/login-session063.test.mjs; execução pendente. |
 | 109 | Testar proteções operacionais | P | Revisar código existente e comprovar critérios de aceitação. |
 | 110 | Preparar testes de regressão | P | Revisar código existente e comprovar critérios de aceitação. |
