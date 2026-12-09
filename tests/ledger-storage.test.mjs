@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import '../src/demo-ledger.js';
+const L=globalThis.AtlasDemoLedger,at=Date.parse('2026-12-09T12:00:00Z'),row={id:1,at,cost:35,profit:12,run:'fixture'},key='atlas.demo.ledger.v1.DOT1';
+function fixture(){const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}}
+test('separate DEMO accounts never share records',()=>{const s=fixture(),b=L.make(s);b.add('DOT1',row);assert.deepEqual(b.read('DOT2'),[]);assert.throws(()=>b.read('CR1'));assert.deepEqual(b.read('DOT1'),[row])});
+test('reopen and duplicate settlement preserve a single record',()=>{const s=fixture();L.make(s).add('DOT1',row);const b=L.make(s);assert.equal(b.add('DOT1',row),false);assert.deepEqual(b.read('DOT1'),[row]);assert.throws(()=>b.add('DOT1',{...row,profit:-35}),/conflitante/)});
+test('corrupt or unsupported stored records never become an empty book',()=>{const s=fixture(),b=L.make(s);for(const raw of ['{',JSON.stringify({schema:2,rows:[]}),JSON.stringify({schema:1,rows:[row,row]}),JSON.stringify({schema:1,rows:[{...row,cost:-1}]})]){s.setItem(key,raw);assert.throws(()=>b.read('DOT1'));assert.throws(()=>b.add('DOT1',row))}});
+test('write failure propagates without reporting success',()=>{const s=fixture(),b=L.make({getItem:s.getItem,setItem:()=>{throw Error('fixture quota')}});assert.throws(()=>b.add('DOT1',row),/quota/);assert.deepEqual(b.read('DOT1'),[])});
+test('unknown fields are excluded from persisted financial rows',()=>{const s=fixture(),b=L.make(s);b.add('DOT1',{...row,extra:'synthetic_marker'});assert.deepEqual(b.read('DOT1'),[row]);assert.ok(!s.getItem(key).includes('synthetic_marker'))});
