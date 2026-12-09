@@ -74,9 +74,9 @@
     {
       "id": 10,
       "title": "Estabilidade",
-      "initial": false,
-      "evidence": "164/164 em Windows e Linux Node 22; inventário 112 arquivos. Servidor local real: 58/58 verificações HTTP, 36/36 assets com bytes idênticos ao ZIP e 22/22 verificações adicionais.",
-      "pending": "Build Docker não executado; homologação visual e integração externa somente leitura da candidata e autorização de deploy pendentes. CI bloqueado por faturamento."
+      "initial": true,
+      "evidence": "164/164 Node 22 e Windows; 58/58 HTTP local; 30/30 smoke checks no core/server.mjs real com layout Docker e WebSocket sintético, sete mercados persistidos, desconexão, login e encerramento seguro. Confirmação inicial, não homologação externa.",
+      "pending": "Build Docker, integração externa somente leitura, visual da revisão atual e autorização de deploy; CI bloqueado por faturamento."
     }
   ]
 }
