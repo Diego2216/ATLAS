@@ -96,16 +96,16 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 
 | ID | Tarefa | Estado | Evidência / próxima verificação |
 |---|---|---|---|
-| 061 | Validar limites por contrato | P | Revisar código existente e comprovar critérios de aceitação. |
-| 062 | Validar limite por sessão | P | Revisar código existente e comprovar critérios de aceitação. |
-| 063 | Validar limite diário | P | Revisar código existente e comprovar critérios de aceitação. |
-| 064 | Validar limite semanal | P | Revisar código existente e comprovar critérios de aceitação. |
-| 065 | Validar limite mensal | P | Revisar código existente e comprovar critérios de aceitação. |
-| 066 | Validar drawdown | P | Revisar código existente e comprovar critérios de aceitação. |
-| 067 | Bloquear exposição excessiva | P | Revisar código existente e comprovar critérios de aceitação. |
+| 061 | Validar limites por contrato | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
+| 062 | Validar limite por sessão | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
+| 063 | Validar limite diário | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
+| 064 | Validar limite semanal | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
+| 065 | Validar limite mensal | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
+| 066 | Validar drawdown | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
+| 067 | Bloquear exposição excessiva | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
 | 068 | Bloquear operações simultâneas | P | Revisar código existente e comprovar critérios de aceitação. |
 | 069 | Validar botão de emergência | P | Revisar código existente e comprovar critérios de aceitação. |
-| 070 | Simular cenários críticos de perda | A | Implementar e testar. |
+| 070 | Simular cenários críticos de perda | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
 
 ## 8. Financeiro e reconciliação
 
@@ -113,12 +113,12 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 |---|---|---|---|
 | 071 | Validar consulta de saldo DEMO | V | Saldo DEMO exibido e validado pelo operador em 09/12. |
 | 072 | Validar histórico oficial | P | Revisar código existente e comprovar critérios de aceitação. |
-| 073 | Calcular resultado diário | P | Revisar código existente e comprovar critérios de aceitação. |
-| 074 | Calcular resultado semanal | P | Revisar código existente e comprovar critérios de aceitação. |
-| 075 | Calcular resultado mensal | P | Revisar código existente e comprovar critérios de aceitação. |
+| 073 | Calcular resultado diário | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
+| 074 | Calcular resultado semanal | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
+| 075 | Calcular resultado mensal | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
 | 076 | Calcular ROI | P | Revisar código existente e comprovar critérios de aceitação. |
 | 077 | Calcular profit factor | P | Revisar código existente e comprovar critérios de aceitação. |
-| 078 | Calcular drawdown | P | Revisar código existente e comprovar critérios de aceitação. |
+| 078 | Calcular drawdown | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
 | 079 | Reconciliar contratos pendentes conhecidos | P | Revisar código existente e comprovar critérios de aceitação. |
 | 080 | Separar resultados ATLAS de operações externas | P | Revisar código existente e comprovar critérios de aceitação. |
 
@@ -159,7 +159,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 101 | Diagnosticar falhas GitHub Actions | P | Revisar código existente e comprovar critérios de aceitação. |
 | 102 | Corrigir pipeline de testes | A | Implementar e testar. |
 | 103 | Validar funções estatísticas | P | Revisar código existente e comprovar critérios de aceitação. |
-| 104 | Validar cálculos financeiros | P | Revisar código existente e comprovar critérios de aceitação. |
+| 104 | Validar cálculos financeiros | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
 | 105 | Validar integridade dos dados | P | Testes locais SQLite: 4/4 aprovados; suíte completa e feed real pendentes. |
 | 106 | Simular respostas da Deriv | A | Implementar e testar. |
 | 107 | Simular interrupções de rede | P | tests/feed-watchdog.test.mjs: seis casos locais aprovados; regressão completa pendente. |

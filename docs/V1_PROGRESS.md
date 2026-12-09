@@ -29,3 +29,6 @@ Branch atlas/v1-stabilization: resumo SQLite atualizado a cada gravação confir
 
 ## Lote feed — 09/12/2026
 Watchdog individual por mercado (20s, limite preexistente), catálogo completo, primeiro tick de todos antes de live, descarte de respostas inválidas e reconexão limitada. Testes WebSocket simulado Node 22.16.0: 6/6 aprovados, hashes locais conferidos com blobs Git. Teste real e regressão integral pendentes. Sem publicação nesta rodada, sem transações e sem aumento de custos. Backlog 030 e 107 atualizado.
+
+## Lote integridade financeira — 09/12/2026
+Livro DEMO: rejeita duplicatas também em stats, datas futuras e exposição acima do teto existente de 100 centavos. Sem alteração de limites de perdas, sem ordens, sem ampliação da execução. Oito testes locais Node 22.16.0 aprovados (aritmética, fuso BRT, limites, dados inválidos). Hashes verificados antes de atualizar a branch. Total cumulativo dos três lotes: 18 testes locais adicionais aprovados. Homologação integrada e CI permanecem pendentes; resultados são de dados sintéticos, não de transações. Não resolve divergência de relógio/horário oficial de liquidação; revisão futura necessária. Sem deploy nesta rodada.
