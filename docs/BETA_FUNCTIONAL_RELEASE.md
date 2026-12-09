@@ -32,3 +32,6 @@ Versão anterior continua em https://atlas-core-preview.onrender.com/. /progress
 
 ## Ciclo 10 — consolidação
 3/8 portões atendidos, 5 pendentes. Dois novos testes reais SQLite aprovados, 36 referências de interface e arquivos Docker conferidos estaticamente. CI 48399885827 / 148646359645 failure, steps=null, log 404 BlobNotFound. Consultar BETA_FUNCTIONAL_HANDOFF.md para evidências e próximos passos. Publicação bloqueada.
+
+## Ciclo 11 — regressão parcial em Node
+26/26 casos aprovados em sessão, criptografia e progresso (6 novos). Módulo completo do cofre importado, sem DOM/passkey física. Código e testes alterados conferidos com hashes Git. CI 48404048661 / 148661327707 failure, steps=null, 404 BlobNotFound; causa não confirmada. Portões continuam 3/8, sem deploy.
