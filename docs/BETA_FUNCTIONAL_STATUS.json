@@ -75,8 +75,8 @@
       "id": 10,
       "title": "Estabilidade",
       "initial": true,
-      "evidence": "164/164 Node 22 e Windows; 58/58 HTTP; 30/30 Core isolado; capturas desktop e mobile em 09/12 mostram terminal Operação responsivo e PROGRESSO BETA. Confirmação visual limitada às áreas exibidas.",
-      "pending": "Demais áreas e navegação mobile, build Docker, integração externa somente leitura e autorização de deploy. CI bloqueado por faturamento."
+      "evidence": "Deploy manual confirmado pelo Render: 3cc005b, dep-dccu2n2vcj2c739rvu50, live às 20:17:05 BRT em 09/12/2026, Docker build concluído, plano Free, autoDeploy off. Evidências locais anteriores preservadas.",
+      "pending": "Homologação integrada externa e demais áreas visuais; CI bloqueado por faturamento. 5/8 portões originais. Publicado para homologação, não aceite final."
     }
   ]
 }
