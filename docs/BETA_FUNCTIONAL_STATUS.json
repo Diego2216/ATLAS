@@ -75,8 +75,8 @@
       "id": 10,
       "title": "Estabilidade",
       "initial": true,
-      "evidence": "164/164 Node 22 e Windows; 58/58 HTTP local; 30/30 Core isolado; captura desktop da candidata em 09/12 às 20:09 mostra terminal Operação e rótulo PROGRESSO BETA corrigido.",
-      "pending": "Visual mobile e demais áreas da revisão atual, build Docker, integração externa somente leitura e autorização de deploy; CI bloqueado por faturamento."
+      "evidence": "164/164 Node 22 e Windows; 58/58 HTTP; 30/30 Core isolado; capturas desktop e mobile em 09/12 mostram terminal Operação responsivo e PROGRESSO BETA. Confirmação visual limitada às áreas exibidas.",
+      "pending": "Demais áreas e navegação mobile, build Docker, integração externa somente leitura e autorização de deploy. CI bloqueado por faturamento."
     }
   ]
 }
