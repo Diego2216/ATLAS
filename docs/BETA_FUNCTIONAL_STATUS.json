@@ -12,8 +12,8 @@
       "id": 1,
       "title": "Login",
       "initial": true,
-      "evidence": "Beta publicada 0.6.3: terminal acessado em outro computador, telas de 09/12; regressão offline do cliente 9/9 anterior. Operador marcou 7/7 verificações de navegação e sessão local.",
-      "pending": "Confirmar sessão na candidata integrada, fora do preview isolado."
+      "evidence": "Candidata 3cc005b: validação HTTP independente real confirma login, rejeição de senha errada, sessão, revogação e nova autenticação; navegador local anteriormente observado pelo operador.",
+      "pending": "Confirmar sessão no navegador da revisão atual e na candidata integrada."
     },
     {
       "id": 2,
@@ -68,15 +68,15 @@
       "id": 9,
       "title": "Proteções",
       "initial": true,
-      "evidence": "Suite local 161/161; operador marcou 7/7 verificações locais, incluindo F5, logout e novo login. Limite de quantidade explicitado na interface.",
-      "pending": "Revalidar cofre e proteções na candidata integrada; regressão dos novos ajustes."
+      "evidence": "164/164 testes Node 22; validação HTTP adicional 58/58, incluindo CSP isolada, cookies Secure/HttpOnly/SameSite, acesso anônimo bloqueado e revogação de sessão. Sem credenciais reais.",
+      "pending": "Homologação visual final e cofre/integracões da candidata em modo somente leitura."
     },
     {
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "Revisão 3cc005b: 164/164 no Windows (Node 26 informado) e 164/164 em execução independente Node 22.16.0 Linux (2,039 s, código 0); 112 arquivos no inventário, agregado coincidente; sem alterações durante teste.",
-      "pending": "Docker Render ainda não executado nesta revisão; navegador local independente bloqueado por política administrativa. Homologação visual final, integração somente leitura e autorização de deploy pendentes; CI bloqueado por faturamento."
+      "evidence": "164/164 em Windows e Linux Node 22; inventário 112 arquivos. Servidor local real: 58/58 verificações HTTP, 36/36 assets com bytes idênticos ao ZIP e 22/22 verificações adicionais.",
+      "pending": "Build Docker não executado; homologação visual e integração externa somente leitura da candidata e autorização de deploy pendentes. CI bloqueado por faturamento."
     }
   ]
 }
