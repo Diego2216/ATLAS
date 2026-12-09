@@ -28,3 +28,5 @@ ATLAS Core: administração privada, cofre do servidor e integração de diagnó
 Checkpoint do escopo V1.0: docs/V1_PROGRESS.md. Implantação do Core: core/DEPLOYMENT.md.
 
 Monitor Core 0.6.1 / Beta 0.5.8: docs/BETA_058.md.
+
+Beta 0.5.9: acesso privado no Core, docs/BETA_059.md. Redirecionamento do endereço antigo após confirmação de deploy.
