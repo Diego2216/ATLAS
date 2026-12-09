@@ -15,3 +15,5 @@ Conexão pública resiliente: ping/pong, reconexão limitada e progresso da jane
 
 ## Beta unificada
 [ATLAS Beta](https://atlas-synthetic-intelligence.onrender.com/archive/beta.html?guide=1). Tela única, dois menus, versão completa preservada.
+
+Beta 0.2: continuidade virtual condicionada à integridade, arquivo local e interface reduzida. docs/BETA_02.md.
