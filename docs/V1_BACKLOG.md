@@ -7,15 +7,15 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | ID | Tarefa | Estado | Evidência / próxima verificação |
 |---|---|---|---|
 | 001 | Aprimorar login privado | V | Login privado utilizado em 09/12; capturas do operador e checkpoint 0.6.0. |
-| 002 | Validar expiração de sessão | P | Beta 0.6.3: revalidação ao retornar à aba e teste offline de expiração escrito. |
+| 002 | Validar expiração de sessão | P | Teste offline de expiração aprovado; retorno à aba em navegador pendente. |
 | 003 | Automatizar desbloqueio do cofre | V | Operador confirmou recuperação local após F5 em 09/12. |
 | 004 | Eliminar pop-ups desnecessários | P | Revisar código existente e comprovar critérios de aceitação. |
 | 005 | Validar reconexão Deriv | V | DERIV ON após novo login; operador confirmou. |
 | 006 | Validar reconexão GitHub | V | GITHUB ON após F5; Issues privadas #6–#8. |
 | 007 | Implementar alertas de credenciais expiradas | P | Revisar código existente e comprovar critérios de aceitação. |
-| 008 | Proteger rotas privadas | P | Beta 0.6.3: teste de bloqueio de rotas privadas sem sessão escrito. |
+| 008 | Proteger rotas privadas | P | Teste offline de acesso anônimo negado aprovado; navegador pendente. |
 | 009 | Revisar permissões | P | Revisar código existente e comprovar critérios de aceitação. |
-| 010 | Validar encerramento seguro da sessão | P | Beta 0.6.3: revogação, timeout e bloqueio local; testes escritos. |
+| 010 | Validar encerramento seguro da sessão | P | Revogação, renovação e origem de logout testadas localmente; navegador pendente. |
 
 ## 2. Infraestrutura
 
@@ -120,7 +120,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 077 | Calcular profit factor | P | Revisar código existente e comprovar critérios de aceitação. |
 | 078 | Calcular drawdown | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
 | 079 | Reconciliar contratos pendentes conhecidos | P | Revisar código existente e comprovar critérios de aceitação. |
-| 080 | Separar resultados ATLAS de operações externas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 080 | Separar resultados ATLAS de operações externas | P | Isolamento de contas DEMO testado localmente; histórico externo ainda não reconciliado. |
 
 ## 9. Auditoria automática
 
@@ -134,7 +134,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 086 | Registrar interrupções | P | Revisar código existente e comprovar critérios de aceitação. |
 | 087 | Identificar divergências financeiras | A | Implementar e testar. |
 | 088 | Registrar métricas Core | P | Revisar código existente e comprovar critérios de aceitação. |
-| 089 | Proteger dados sensíveis | P | Revisar código existente e comprovar critérios de aceitação. |
+| 089 | Proteger dados sensíveis | P | Destino privado e seis relatórios consultados, sem padrões pesquisados de segredos; auditoria abrangente pendente. |
 | 090 | Consolidar relatórios técnicos | P | Revisar código existente e comprovar critérios de aceitação. |
 
 ## 10. Interface definitiva
@@ -159,13 +159,13 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 101 | Diagnosticar falhas GitHub Actions | P | Revisar código existente e comprovar critérios de aceitação. |
 | 102 | Corrigir pipeline de testes | A | Implementar e testar. |
 | 103 | Validar funções estatísticas | P | Revisar código existente e comprovar critérios de aceitação. |
-| 104 | Validar cálculos financeiros | P | Testes offline de integridade/limites existentes aprovados em ledger-integrity.test.mjs; integração pendente. |
+| 104 | Validar cálculos financeiros | P | 18 testes de lotes anteriores repetidos, cinco novos de armazenamento aprovados; integração pendente. |
 | 105 | Validar integridade dos dados | P | Testes locais SQLite: 4/4 aprovados; suíte completa e feed real pendentes. |
 | 106 | Simular respostas da Deriv | A | Implementar e testar. |
 | 107 | Simular interrupções de rede | P | tests/feed-watchdog.test.mjs: seis casos locais aprovados; regressão completa pendente. |
-| 108 | Simular falhas de autenticação | P | Suíte offline criada em tests/login-session063.test.mjs; execução pendente. |
+| 108 | Simular falhas de autenticação | P | Cinco testes HTTP locais adicionais aprovados, fonte login.mjs com hash conferido. |
 | 109 | Testar proteções operacionais | P | Revisar código existente e comprovar critérios de aceitação. |
-| 110 | Preparar testes de regressão | P | Revisar código existente e comprovar critérios de aceitação. |
+| 110 | Preparar testes de regressão | P | Regressão parcial de 28 testes aprovada; suíte completa pendente. |
 
 ## 12. Entrega V1.0
 
@@ -177,9 +177,9 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 114 | Documentar regras de segurança | P | Revisar código existente e comprovar critérios de aceitação. |
 | 115 | Revisar dependências | A | Implementar e testar. |
 | 116 | Preparar versão candidata | A | Implementar e testar. |
-| 117 | Preparar critérios de aceitação | A | Implementar e testar. |
-| 118 | Preparar roteiro de homologação | A | Implementar e testar. |
-| 119 | Documentar recuperação de falhas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 117 | Preparar critérios de aceitação | P | Critérios de aceitação em docs/V1_ACCEPTANCE.md preparados; execução pendente. |
+| 118 | Preparar roteiro de homologação | P | Roteiro de publicação e homologação preparado; execução pendente. |
+| 119 | Documentar recuperação de falhas | P | Procedimento de recuperação documentado; teste de rollback pendente. |
 | 120 | Registrar limitações e requisitos para eventual avaliação REAL | P | Revisar código existente e comprovar critérios de aceitação. |
 
 ## Critérios de entrega
