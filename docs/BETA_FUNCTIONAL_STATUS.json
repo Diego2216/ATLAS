@@ -3,7 +3,8 @@
   "scope": "beta-functional",
   "rounds": {
     "executed": 30,
-    "total": 30
+    "total": 30,
+    "addressed": 55
   },
   "release": "blocked",
   "sectors": [
@@ -11,7 +12,7 @@
       "id": 1,
       "title": "Login",
       "initial": true,
-      "evidence": "HTTP local 4/4 em Node; login anterior confirmado, terminal/cliente simulados.",
+      "evidence": "HTTP local anterior 4/4; regressão Node do cliente de sessão 9/9 com mocks e fonte conferida.",
       "pending": "Sessão e terminal no navegador da candidata."
     },
     {
@@ -67,14 +68,14 @@
       "id": 9,
       "title": "Proteções",
       "initial": false,
-      "evidence": "Sessão em mocks; WebCrypto 3/3 sobre funções extraídas da candidata.",
+      "evidence": "Módulo completo do cofre: WebCrypto 3/3 em Node com hashes conferidos; sessão em mocks 9/9.",
       "pending": "Módulo completo, cofre e passkey no navegador."
     },
     {
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "Dois testes SQLite adicionais aprovados em Node; 36 referências de interface e Docker conferidas.",
+      "evidence": "Ciclo 11: regressão Node parcial 26/26 (6 casos novos); hashes dos arquivos alterados conferidos.",
       "pending": "CI sem etapas, suíte integral e homologação de navegador; 5 de 8 portões pendentes."
     }
   ]
