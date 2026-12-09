@@ -68,15 +68,15 @@
       "id": 9,
       "title": "Proteções",
       "initial": false,
-      "evidence": "Beta publicada: bloqueio de configuração fora dos limites exibido; cofre WebCrypto 3/3 e sessão 9/9 offline anteriores. Não valida todas as proteções.",
+      "evidence": "Suíte integral local do operador: 159/159, incluindo criptografia, sessão, bloqueio REAL e limites em testes; não equivale à homologação no navegador.",
       "pending": "Sessão, F5, logout, cofre, passkey e limites na candidata."
     },
     {
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "60 rodadas abordadas; versão publicada observada em outro PC. Candidata ainda depende de CI, suíte integral e homologação.",
-      "pending": "CI, suíte integral e homologação da candidata; 5/8 portões pendentes."
+      "evidence": "Regressão integral local do operador: 159/159 em 6,653 s após correção do teste 4784bc7; CI bloqueado por faturamento.",
+      "pending": "CI bloqueado; homologação visual e integrada da candidata, autorização de deploy; 4/8 portões originais atendidos."
     }
   ]
 }
