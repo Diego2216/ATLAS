@@ -21,8 +21,10 @@ export function createLogin(env,root,{now=Date.now}={}){
  function auth(req){clean();const t=token(req);return /^[a-f0-9]{64}$/.test(t)?sessions.get(hash(t))??null:null}
  async function handle(req,res,u){
  const p=u.pathname,m=req.method;
- if(!['/','/login','/login-client.js','/terminal','/auth/login','/auth/logout','/auth/status'].includes(p)&&!p.startsWith('/src/'))return false;
+ if(!['/','/login','/login-client.js','/terminal','/auth/login','/auth/logout','/auth/status','/progresso','/progress.js'].includes(p)&&!p.startsWith('/src/'))return false;
  try{
+ if(m==='GET'&&p==='/progresso'){send(res,200,readFileSync(join(root,'core/progress.html')),'text/html; charset=utf-8',"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.github.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");return true}
+ if(m==='GET'&&p==='/progress.js'){send(res,200,readFileSync(join(root,'core/progress.js')),'application/javascript; charset=utf-8');return true}
  if(m==='GET'&&(p==='/'||p==='/login')){send(res,200,shell,'text/html; charset=utf-8',shellCSP);return true}
  if(m==='GET'&&p==='/login-client.js'){send(res,200,script,'application/javascript; charset=utf-8');return true}
  if(m==='POST'&&p==='/auth/login'){
