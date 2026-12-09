@@ -24,3 +24,8 @@ Versão anterior continua em https://atlas-core-preview.onrender.com/. /progress
 - 10/10 casos Node 22.16.0: 4 HTTP, 3 criptográficos e 3 SQLite (regressão repetida). HTTP usa terminal/cliente sintéticos; criptografia usa extrato conferido, não módulo integral. Não são testes de produção.
 - CI 48398136940 / 148640124135 failure, steps=null, 404 BlobNotFound. DNS ainda impede clone.
 - Não publicar; pendentes suíte integral, CI e homologação real. Nenhuma operação financeira.
+
+## Revisão adicional — ciclo 9
+- 26 verificações JS isoladas aprovadas; seis novos casos de integridade de relatórios e armazenamento.
+- CI 48398831774 / 148642584922 failure, steps=null, 404 BlobNotFound. Nenhuma nova evidência de homologação em navegador ou regressão Node integral.
+- Não publicar até aprovação dos portões. Nenhuma operação financeira.

@@ -25,7 +25,7 @@
       "id": 3,
       "title": "GitHub",
       "initial": true,
-      "evidence": "Relatórios privados anteriores e sanitização offline.",
+      "evidence": "Relatórios privados anteriores; sanitização de totais, datas e eventos validada offline.",
       "pending": "Sincronização real autorizada."
     },
     {
@@ -46,7 +46,7 @@
       "id": 6,
       "title": "Pesquisa Paper",
       "initial": false,
-      "evidence": "Integridade, arquivos e classificações verificados em fixtures.",
+      "evidence": "Validação offline de arquivos locais, amostras e metadados; regressões aprovadas.",
       "pending": "Persistência e regressão visual."
     },
     {
@@ -74,7 +74,7 @@
       "id": 10,
       "title": "Estabilidade",
       "initial": false,
-      "evidence": "HTTP, WebCrypto e SQLite: 10 verificações Node neste ciclo.",
+      "evidence": "Regressão parcial de relatórios e armazenamento: 26 verificações neste ciclo.",
       "pending": "CI sem etapas, clone DNS e navegador pendentes."
     }
   ]

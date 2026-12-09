@@ -17,17 +17,17 @@ function cleanEvent(type,x){const t=pick(type,['start','stop','stop_requested','
 
 const REASONS=['none','hidden','completed','emergency','websocket_error','timeout','disconnected','feed_gap','invalid_data','context_changed','limit','manual_stop','broker_rejected','page_closed','normal','other'];
 const safeReason=x=>REASONS.includes(x)?x:'other';
-const safeTime=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))?x:null;
+const safeTime=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x?x:null;
 const validSession=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 function storedFeed(x){return {phase:pick(x?.phase,PHASES),source:pick(x?.source,['public','local']),market:pick(x?.market,MARKETS),contract:pick(x?.contract,CONTRACTS),barrier:int(x?.barrier,0,9),generation:int(x?.generation,0,1e9),running:x?.running===true,locked:x?.locked===true,window:int(x?.window,0,300),age:x?.phase==='live'?pick(x?.age,['fresh','delayed','stale','unknown']):'unknown',rtt:finite(x?.rtt,0,60000),lastClose:safeReason(x?.lastClose)}}
 function storedDemo(x){return {phase:pick(x?.phase,PHASES),done:int(x?.done,0,5),target:int(x?.target,0,5),profit:finite(x?.profit,-5,100000)}}
 function storedPaper(x){return {active:x?.active===true,count:int(x?.count,0,1000),reason:safeReason(x?.reason)}}
-function storedCounts(x){return Object.fromEntries(['samples','win','loss','invalid','wrong','duplicates','gaps'].map(k=>[k,int(x?.[k],0,1000000)]))}
+function storedCounts(x){const keys=['samples','win','loss','invalid','wrong','duplicates','gaps'],out=Object.fromEntries(keys.map(k=>[k,int(x?.[k],0,1000000)]));if(keys.some(k=>out[k]===null)||out.win+out.loss+out.invalid!==out.samples||out.wrong>out.samples-out.invalid||out.duplicates>out.samples-out.invalid||out.gaps>out.samples-out.invalid)return Object.fromEntries(keys.map(k=>[k,null]));return out}
 function storedCore(x){return cleanCore({state:x?.state,receivedAt:x?.receivedAt,snapshot:{healthy:x?.healthy,ready:x?.readyAtRead,phase:x?.phase,markets:x?.markets}})}
 function sanitizeReport(a){
- if(a?.schema!=='atlas.validator.v1'||!validSession(a.session)||typeof a.version!=='string'||!/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(a.version)||!safeTime(a.started)||!safeTime(a.updated)||int(a.revision,0,1e9)===null||!Array.isArray(a.events))throw Error('Relatório local incompatível');
+ if(a?.schema!=='atlas.validator.v1'||!validSession(a.session)||typeof a.version!=='string'||!/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(a.version)||!safeTime(a.started)||!safeTime(a.updated)||a.updated<a.started||int(a.revision,0,1e9)===null||!Array.isArray(a.events))throw Error('Relatório local incompatível');
  const x=a.snapshot,p=x?.paper,events=[];
- for(const e of a.events.slice(-120)){const at=safeTime(e?.at);if(!at)continue;if(e.type==='state')events.push({at,type:'state',feed:storedFeed(e.feed),paper:storedPaper(e.paper),demo:storedDemo(e.demo)});else if(e.type==='demo'){const item=cleanEvent(e.event?.type,e.event);if(item)events.push({at,type:'demo',event:{...item,reason:safeReason(e.event.reason)}})}}
+ for(const e of a.events.slice(-120)){const at=safeTime(e?.at);if(!at||at<a.started||at>a.updated)continue;if(e.type==='state')events.push({at,type:'state',feed:storedFeed(e.feed),paper:storedPaper(e.paper),demo:storedDemo(e.demo)});else if(e.type==='demo'){const item=cleanEvent(e.event?.type,e.event);if(item)events.push({at,type:'demo',event:{...item,reason:safeReason(e.event.reason)}})}}
  return {schema:'atlas.validator.v1',version:a.version,session:a.session,started:a.started,updated:a.updated,revision:a.revision,snapshot:x?{core:storedCore(x.core),feed:storedFeed(x.feed),paper:{...storedPaper(p),target:int(p?.target,0,1000),automatic:storedCounts(p?.automatic),manual:storedCounts(p?.manual)},demo:storedDemo(x.demo)}:null,events,dropped:int(a.dropped,0,1e9)??0};
 }
 

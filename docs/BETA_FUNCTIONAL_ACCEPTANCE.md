@@ -31,3 +31,6 @@ Suíte real parcial SQLite 3/3 em Node 22.16.0; correção de retenção verific
 
 ## Ciclo 8
 HTTP local 4/4 (módulo e testes com hashes Git conferidos, terminal/cliente sintéticos); WebCrypto 3/3 sobre extrato conferido do cofre 060; SQLite 3/3 repetidos. Não representa autenticação, passkey ou terminal reais; CI e regressão integral pendentes. Estimativas históricas 75%/50% mantidas. 40 rodadas abordadas, roteiro inicial 30/30.
+
+## Ciclo 9
+26/26 verificações isoladas aprovadas; relatórios não aceitam datas ou totais inconsistentes, arquivos locais rejeitam metadados inválidos. CI ainda sem etapas e regressão integral/navegador pendentes. 45 rodadas abordadas; plano inicial 30/30; referências 75%/50% mantidas.

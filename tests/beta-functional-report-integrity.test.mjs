@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import '../src/beta-validator062.js';import '../src/beta-research.js';const V=globalThis.AtlasValidatorRules,B=globalThis.AtlasBetaResearch;
+const at='2026-12-09T12:00:00.000Z',after='2026-12-09T12:01:00.000Z',report={schema:'atlas.validator.v1',version:'0.6.2',session:'12345678-1234-1234-1234-123456789abc',started:at,updated:after,revision:1,events:[]};
+const validCounts={samples:10,win:5,loss:3,invalid:2,wrong:1,duplicates:1,gaps:0};
+const snapshot=automatic=>({...report,snapshot:{paper:{automatic}}});
+test('41 valid descriptive totals preserved',()=>{const x=V.sanitizeReport(snapshot(validCounts)).snapshot.paper.automatic;for(const k of Object.keys(validCounts))assert.equal(x[k],validCounts[k])});
+test('41 inconsistent or incomplete counts marked unknown rather than zero',()=>{for(const p of [{...validCounts,loss:7},{...validCounts,wrong:9},{...validCounts,duplicates:10},{samples:10}]){const x=V.sanitizeReport(snapshot(p)).snapshot.paper.automatic;assert.ok(Object.values(x).every(y=>y===null))}});
+test('42 impossible calendar and reverse interval rejected',()=>{assert.throws(()=>V.sanitizeReport({...report,started:'2026-02-30T00:00:00.000Z'}));assert.throws(()=>V.sanitizeReport({...report,updated:'2026-12-08T12:00:00.000Z'}))});
+test('42 report excludes invalid or out-of-window event timestamps',()=>{const x=V.sanitizeReport({...report,events:[{type:'state',at:'2026-02-30T00:00:00.000Z'},{type:'state',at:'2026-12-09T11:59:00.000Z'},{type:'state',at:'2026-12-09T12:02:00.000Z'},{type:'state',at}]});assert.equal(x.events.length,1);assert.equal(x.events[0].at,at)});
+const pack={schema:'atlas.operational.research.v1',session:'fixture',rows:[],savedAt:Date.parse(at)};
+function storage(){const m=new Map();return{get length(){return m.size},key:i=>[...m.keys()][i],getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}}
+test('43 archive rejects invalid time and metadata',()=>{const a=B.createArchive(storage());for(const p of [{savedAt:'fake'},{savedAt:-1},{savedAt:NaN},{active:'true'},{manualRows:'fake'},{events:Array(301).fill({})}])assert.equal(a.save('fixture',{...pack,...p}),false);assert.ok(a.save('fixture',pack))});
+test('43 corrupted metadata in existing archive cannot be rendered',()=>{const s=storage(),a=B.createArchive(s);s.setItem('atlas.beta.research.v2.fixture',JSON.stringify({...pack,savedAt:'invalid'}));assert.equal(a.read('fixture'),null);assert.equal(a.list().length,0)});
