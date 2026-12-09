@@ -18,5 +18,17 @@ for(const x of rows.slice().sort((a,b)=>a.at-b.at||a.id-b.id)){normalize(x);if(s
 if(d===b.today){out.today+=x.profit;out.dayLoss+=loss;out.dayCount++}if(d>=b.week&&d<=b.today){out.week+=x.profit;out.weekLoss+=loss}if(d>=b.month&&d<=b.today){out.month+=x.profit;out.monthLoss+=loss}if(run&&x.run===run)out.sessionLoss+=loss}
 return out}
 function deny(rows,now,run,exposure){if(!Number.isInteger(exposure)||exposure<1||exposure>100)throw Error('Exposição inválida');const x=stats(rows,now,run);if(rows.length>=LIMITS.maxEntries)return 'Livro financeiro cheio';if(x.sessionLoss+exposure>LIMITS.sessionGrossLoss)return 'Limite de perda bruta por teste';if(x.dayLoss+exposure>LIMITS.dayGrossLoss)return 'Limite de perda bruta diária';if(x.weekLoss+exposure>LIMITS.weekGrossLoss)return 'Limite de perda bruta semanal';if(x.monthLoss+exposure>LIMITS.monthGrossLoss)return 'Limite de perda bruta mensal';if(x.drawdown+exposure>LIMITS.drawdown)return 'Limite de drawdown histórico';if(x.dayCount>=LIMITS.dayCount)return 'Limite diário de contratos';return null}
-root.AtlasDemoLedger=Object.freeze({make,stats,deny,cents,LIMITS});
+// Audit only. Reference rows must contain explicit contract identifiers, not transaction IDs.
+// No automatic ledger modification, order execution or inference of missing settlements.
+function reviewReference(rows,reference){
+ if(!Array.isArray(rows)||rows.length>LIMITS.maxEntries||!Array.isArray(reference)||reference.length>LIMITS.maxEntries)throw Error('Invalid audit input');
+ const local=new Map(),official=new Map();
+ for(const raw of rows){const x=normalize(raw);if(local.has(x.id))throw Error('Duplicate local contract');local.set(x.id,x)}
+ for(const x of reference){if(!Number.isSafeInteger(x?.contractId)||x.contractId<=0||!Number.isSafeInteger(x.cost)||x.cost<0||!Number.isSafeInteger(x.profit)||x.profit< -x.cost||official.has(x.contractId))throw Error('Invalid reference record');official.set(x.contractId,{cost:x.cost,profit:x.profit})}
+ let matched=0,unmatchedLocal=0,unmatchedReference=0,amountMismatch=0;
+ for(const [id,x] of local){const y=official.get(id);if(!y){unmatchedLocal++;continue}if(x.cost!==y.cost||x.profit!==y.profit)amountMismatch++;else matched++}
+ for(const id of official.keys())if(!local.has(id))unmatchedReference++;
+ return {matched,unmatchedLocal,unmatchedReference,amountMismatch,coverageVerified:false,mode:'read_only'};
+}
+root.AtlasDemoLedger=Object.freeze({reviewReference,make,stats,deny,cents,LIMITS});
 })(globalThis);

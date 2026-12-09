@@ -56,7 +56,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 033 | Analisar sequências históricas | P | Sequências não atravessam sessões, gerações ou lacunas; validação descritiva offline. |
 | 034 | Medir desvios da referência teórica | P | Revisar código existente e comprovar critérios de aceitação. |
 | 035 | Calcular intervalos de confiança | P | IC nominal identificado; independência não comprovada; sem conclusões em amostras incompletas. |
-| 036 | Avaliar independência das amostras | A | Implementar e testar. |
+| 036 | Avaliar independência das amostras | P | Auditoria de sobreposição de identidades observadas implementada; independência estatística não demonstrada. |
 | 037 | Identificar vieses de seleção | P | Revisar código existente e comprovar critérios de aceitação. |
 | 038 | Validar hipóteses prospectivas | P | Revisar código existente e comprovar critérios de aceitação. |
 | 039 | Comparar resultados fora da amostra | A | Implementar e testar. |
@@ -132,7 +132,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 084 | Registrar eventos de segurança | P | Revisar código existente e comprovar critérios de aceitação. |
 | 085 | Registrar falhas de conexão | P | Revisar código existente e comprovar critérios de aceitação. |
 | 086 | Registrar interrupções | P | Revisar código existente e comprovar critérios de aceitação. |
-| 087 | Identificar divergências financeiras | A | Implementar e testar. |
+| 087 | Identificar divergências financeiras | P | Comparador somente leitura de contrato explícito e valores em centavos testado com fixtures; histórico oficial pendente. |
 | 088 | Registrar métricas Core | P | Auditoria rejeita métricas Core incompatíveis; JS isolado aprovado. |
 | 089 | Proteger dados sensíveis | P | Destino privado e seis relatórios consultados, sem padrões pesquisados de segredos; auditoria abrangente pendente. |
 | 090 | Consolidar relatórios técnicos | P | Seis relatórios privados consultados; sem diagnóstico atual da 0.6.3. |
@@ -149,23 +149,23 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 096 | Organizar informações financeiras | P | Revisar código existente e comprovar critérios de aceitação. |
 | 097 | Melhorar apresentação estatística | P | Revisar código existente e comprovar critérios de aceitação. |
 | 098 | Otimizar desempenho visual | P | Cache de consolidação e supressão de reconstrução DOM quando dados não mudam; benchmark/navegador pendentes. |
-| 099 | Validar responsividade | A | Implementar e testar. |
+| 099 | Validar responsividade | P | Ajustes CSS responsivos e teste estático; navegador/zoom ainda não validados. |
 | 100 | Padronizar mensagens de erro | P | Revisar código existente e comprovar critérios de aceitação. |
 
 ## 11. Testes automatizados
 
 | ID | Tarefa | Estado | Evidência / próxima verificação |
 |---|---|---|---|
-| 101 | Diagnosticar falhas GitHub Actions | P | Revisar código existente e comprovar critérios de aceitação. |
+| 101 | Diagnosticar falhas GitHub Actions | P | Cinco runs recentes da branch falharam; causa e logs não confirmados. |
 | 102 | Corrigir pipeline de testes | P | Workflow inclui suíte Core via npm test; execução CI e falha anterior ainda não resolvidas. |
 | 103 | Validar funções estatísticas | P | 8 casos adicionais JS isolado e 13 regressões aprovados; Node integral pendente. |
 | 104 | Validar cálculos financeiros | P | 18 testes de lotes anteriores repetidos, cinco novos de armazenamento aprovados; integração pendente. |
 | 105 | Validar integridade dos dados | P | Amostras não numéricas e início ambíguo excluídos da avaliação; teste offline. |
-| 106 | Simular respostas da Deriv | A | Implementar e testar. |
+| 106 | Simular respostas da Deriv | P | Fixtures de contas, histórico e liquidação testadas em JS isolado; transporte WebSocket integral pendente. |
 | 107 | Simular interrupções de rede | P | tests/feed-watchdog.test.mjs: seis casos locais aprovados; regressão completa pendente. |
 | 108 | Simular falhas de autenticação | P | Cinco testes HTTP locais adicionais aprovados, fonte login.mjs com hash conferido. |
 | 109 | Testar proteções operacionais | P | Proteções Paper e validações DEMO testadas isoladamente; máquina de estados integral pendente. |
-| 110 | Preparar testes de regressão | P | 5 testes Node SQLite e 6 verificações JS de metadados/cache aprovados; suíte integral pendente. |
+| 110 | Preparar testes de regressão | P | Oito verificações síncronas adicionais; Node integral pendente. |
 
 ## 12. Entrega V1.0
 
@@ -176,7 +176,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 113 | Documentar configuração | P | Revisar código existente e comprovar critérios de aceitação. |
 | 114 | Documentar regras de segurança | P | Revisar código existente e comprovar critérios de aceitação. |
 | 115 | Revisar dependências | P | Inventário estático em docs/V1_DEPENDENCIES.md; lockfile e auditoria de versões resolvidas pendentes. |
-| 116 | Preparar versão candidata | A | Implementar e testar. |
+| 116 | Preparar versão candidata | P | Checklist de preparação em docs/V1_CANDIDATE.md; candidata bloqueada para publicação por regressão e homologação. |
 | 117 | Preparar critérios de aceitação | P | Critérios de aceitação em docs/V1_ACCEPTANCE.md preparados; execução pendente. |
 | 118 | Preparar roteiro de homologação | P | Roteiro de publicação e homologação preparado; execução pendente. |
 | 119 | Documentar recuperação de falhas | P | Procedimento de recuperação documentado; teste de rollback pendente. |

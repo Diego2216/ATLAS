@@ -57,7 +57,13 @@ function createCollectionCache(){
  let signature=null,result=null;
  return Object.freeze({read(archives){const next=JSON.stringify(archives);if(result!==null&&signature===next)return result;const value=collect(archives);signature=next;result=value;return result},clear(){signature=null;result=null}})
 }
-root.AtlasResearchRules=Object.freeze({validContext,baseline,wilson,collect,describe,makeProtocol,evaluate,protocolMetadata,reviewProtocols,createCollectionCache});
+// Read-only provenance audit. Disjoint observed identities do not prove independence.
+function reviewSampleProvenance(a,b){
+ const keys=rows=>{if(!Array.isArray(rows)||rows.length>10000)throw Error('Invalid sample');const set=new Set();let duplicate=0;for(const x of rows){if(!MARKETS.includes(x?.market)||!Number.isSafeInteger(x.epoch)||x.epoch<=0)throw Error('Invalid sample identity');const k=x.market+':'+x.epoch;if(set.has(k))duplicate++;set.add(k)}return{set,duplicate}};
+ const x=keys(a),y=keys(b);let overlap=0;for(const k of x.set)if(y.set.has(k))overlap++;
+ return {firstUnique:x.set.size,secondUnique:y.set.size,firstDuplicates:x.duplicate,secondDuplicates:y.duplicate,sharedIdentities:overlap,observedDisjoint:x.set.size>0&&y.set.size>0?overlap===0:null,independence:'not_verified'};
+}
+root.AtlasResearchRules=Object.freeze({reviewSampleProvenance,validContext,baseline,wilson,collect,describe,makeProtocol,evaluate,protocolMetadata,reviewProtocols,createCollectionCache});
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id);let latest=null,protocol=null;const cache=createCollectionCache();
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(protocolMetadata(x))return x}catch{}return null}
