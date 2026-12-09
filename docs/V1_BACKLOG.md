@@ -24,7 +24,7 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 011 | Consolidar ATLAS Core | P | Revisar código existente e comprovar critérios de aceitação. |
 | 012 | Validar comunicação frontend/backend | V | Core 7/7 e 1036 ticks na consulta do operador. |
 | 013 | Monitorar disponibilidade | P | Revisar código existente e comprovar critérios de aceitação. |
-| 014 | Monitorar consumo de recursos | A | Implementar e testar. |
+| 014 | Monitorar consumo de recursos | P | Telemetria privada de RAM, uptime e SQLite preparada; funções testadas em JS isolado, integração Node pendente. |
 | 015 | Otimizar armazenamento | P | Contadores incrementais em branch de estabilização; 4 testes locais aprovados; deploy/regressão pendentes. |
 | 016 | Implementar política de retenção | P | Limpeza atualiza resumo e último tick; teste offline aprovado; regressão pendente. |
 | 017 | Preparar backup automático | P | Revisar código existente e comprovar critérios de aceitação. |
@@ -51,16 +51,16 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 
 | ID | Tarefa | Estado | Evidência / próxima verificação |
 |---|---|---|---|
-| 031 | Analisar frequência dos dígitos | P | Revisar código existente e comprovar critérios de aceitação. |
+| 031 | Analisar frequência dos dígitos | P | Contagem descritiva de dígitos e amostra vazia verificadas. |
 | 032 | Analisar distribuição estatística | P | Revisar código existente e comprovar critérios de aceitação. |
-| 033 | Analisar sequências históricas | A | Implementar e testar. |
+| 033 | Analisar sequências históricas | P | Sequências não atravessam sessões, gerações ou lacunas; validação descritiva offline. |
 | 034 | Medir desvios da referência teórica | P | Revisar código existente e comprovar critérios de aceitação. |
-| 035 | Calcular intervalos de confiança | P | Revisar código existente e comprovar critérios de aceitação. |
+| 035 | Calcular intervalos de confiança | P | IC nominal identificado; independência não comprovada; sem conclusões em amostras incompletas. |
 | 036 | Avaliar independência das amostras | A | Implementar e testar. |
 | 037 | Identificar vieses de seleção | P | Revisar código existente e comprovar critérios de aceitação. |
 | 038 | Validar hipóteses prospectivas | P | Revisar código existente e comprovar critérios de aceitação. |
 | 039 | Comparar resultados fora da amostra | A | Implementar e testar. |
-| 040 | Documentar evidências e limitações | P | Revisar código existente e comprovar critérios de aceitação. |
+| 040 | Documentar evidências e limitações | P | Hipóteses e limites de evidência explicitados no relatório. |
 
 ## 5. Pesquisa Paper
 
@@ -133,9 +133,9 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 | 085 | Registrar falhas de conexão | P | Revisar código existente e comprovar critérios de aceitação. |
 | 086 | Registrar interrupções | P | Revisar código existente e comprovar critérios de aceitação. |
 | 087 | Identificar divergências financeiras | A | Implementar e testar. |
-| 088 | Registrar métricas Core | P | Revisar código existente e comprovar critérios de aceitação. |
+| 088 | Registrar métricas Core | P | Auditoria rejeita métricas Core incompatíveis; JS isolado aprovado. |
 | 089 | Proteger dados sensíveis | P | Destino privado e seis relatórios consultados, sem padrões pesquisados de segredos; auditoria abrangente pendente. |
-| 090 | Consolidar relatórios técnicos | P | Revisar código existente e comprovar critérios de aceitação. |
+| 090 | Consolidar relatórios técnicos | P | Seis relatórios privados consultados; sem diagnóstico atual da 0.6.3. |
 
 ## 10. Interface definitiva
 
@@ -158,14 +158,14 @@ Escopo técnico DEMO, sem transações financeiras durante desenvolvimento. Simu
 |---|---|---|---|
 | 101 | Diagnosticar falhas GitHub Actions | P | Revisar código existente e comprovar critérios de aceitação. |
 | 102 | Corrigir pipeline de testes | A | Implementar e testar. |
-| 103 | Validar funções estatísticas | P | Revisar código existente e comprovar critérios de aceitação. |
+| 103 | Validar funções estatísticas | P | 8 casos adicionais JS isolado e 13 regressões aprovados; Node integral pendente. |
 | 104 | Validar cálculos financeiros | P | 18 testes de lotes anteriores repetidos, cinco novos de armazenamento aprovados; integração pendente. |
 | 105 | Validar integridade dos dados | P | Amostras não numéricas e início ambíguo excluídos da avaliação; teste offline. |
 | 106 | Simular respostas da Deriv | A | Implementar e testar. |
 | 107 | Simular interrupções de rede | P | tests/feed-watchdog.test.mjs: seis casos locais aprovados; regressão completa pendente. |
 | 108 | Simular falhas de autenticação | P | Cinco testes HTTP locais adicionais aprovados, fonte login.mjs com hash conferido. |
 | 109 | Testar proteções operacionais | P | Proteções Paper e validações DEMO testadas isoladamente; máquina de estados integral pendente. |
-| 110 | Preparar testes de regressão | P | Regressão parcial de 28 testes aprovada; suíte completa pendente. |
+| 110 | Preparar testes de regressão | P | 21 verificações síncronas neste lote; CI e regressão integrada pendentes. |
 
 ## 12. Entrega V1.0
 
