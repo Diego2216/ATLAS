@@ -4,3 +4,9 @@ test('strict 120 task progress and weighted score',()=>{const x=parse(fixture);a
 test('all A and all V endpoints',()=>{assert.equal(parse(fixture.replace(/\| [VPA] \|/g,'| A |')).total.advance,0);assert.equal(parse(fixture.replace(/\| [VPA] \|/g,'| V |')).total.advance,100)});
 test('incomplete, duplicate and invalid state rejected',()=>{assert.throws(()=>parse(fixture.replace(/^\| 001 .*$/m,'')));assert.throws(()=>parse(fixture.replace('| 002 |','| 001 |')));assert.throws(()=>parse(fixture.replace('| V |','| X |')))});
 test('static page references local script and refresh',()=>{const html=readFileSync(new URL('../core/progress.html',import.meta.url),'utf8');assert.match(html,/src="\/progress.js"/);assert.match(html,/id="refresh"/)});
+
+test('rejects tasks assigned to the wrong sector',()=>{assert.throws(()=>parse(fixture.replace('## 1. Sector','## 2. Sector')),/Identidade/);});
+test('rejects out-of-range task and sector identifiers',()=>{assert.throws(()=>parse(fixture.replace('| 001 |','| 121 |')),/Identidade/);assert.throws(()=>parse(fixture.replace('## 12. Sector','## 13. Sector')),/Setor/);});
+test('rejects non-text and oversized inputs',()=>{assert.throws(()=>parse(null),/Backlog/);assert.throws(()=>parse('x'.repeat(250001)),/Backlog/);});
+test('accepts CRLF without changing counts',()=>{assert.deepEqual(parse(fixture.replace(/\n/g,'\r\n')),parse(fixture));});
+test('all partial tasks are not validated',()=>{const x=parse(fixture.replace(/\| [VPA] \|/g,'| P |'));assert.equal(x.total.advance,50);assert.equal(x.total.validated,0);assert.equal(x.total.started,100);});
