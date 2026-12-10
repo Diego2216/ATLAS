@@ -1,0 +1,12 @@
+{
+  "id": "/mobile/",
+  "name": "ATLAS Mobile",
+  "short_name": "ATLAS",
+  "lang": "pt-BR",
+  "start_url": "/mobile/",
+  "scope": "/mobile/",
+  "display": "standalone",
+  "background_color": "#06100c",
+  "theme_color": "#07140f",
+  "icons": [{"src":"/mobile/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
