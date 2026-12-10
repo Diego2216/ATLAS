@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {projectMobileHealth} from '../mobile-status.mjs';
+const now=20000;
+const base={checkedAt:19000,execution:'disabled',healthy:true,ready:true,storage:'ephemeral',markets:[{market:'TEST',quality:'fresh',count:3,gaps:0}]};
+const project=(overrides={})=>projectMobileHealth({...base,...overrides},now);
+const codes=p=>p.notices.map(n=>n.code);
+test('observação válida produz códigos fixos',()=>assert.deepEqual(codes(project()),['observation_received','temporary_storage','coverage_available']));
+test('horário da observação preservado',()=>assert.equal(project().notices.every(n=>n.at===19000),true));
+test('armazenamento configurado não produz aviso temporário',()=>assert.deepEqual(codes(project({storage:'configured'})),['observation_received','coverage_available']));
+test('cobertura inválida não gera confirmação',()=>assert.deepEqual(codes(project({markets:[{market:'TEST',quality:'fresh',count:-1,gaps:0}]})),['observation_received','temporary_storage']));
+test('fonte sem mercados não gera cobertura confirmada',()=>assert.equal(codes(project({markets:[]})).includes('coverage_available'),false));
+test('observação expirada não gera informação',()=>assert.deepEqual(codes(project({checkedAt:1})),[]));
+test('observação futura não gera informação',()=>assert.deepEqual(codes(project({checkedAt:now+1})),[]));
+test('falha não gera confirmação positiva',()=>assert.deepEqual(codes(project({healthy:false})),[]));
+test('execução incompatível rejeita informação',()=>assert.deepEqual(codes(project({execution:'enabled'})),[]));
+test('campos externos não se tornam mensagens',()=>{const p=project({notices:[{code:'buy',at:19000}],message:'private token',account:{balance:100}});assert.equal(JSON.stringify(p.notices).includes('private'),false);assert.equal(codes(p).includes('buy'),false);assert.deepEqual(Object.keys(p.notices[0]),['code','at'])});
