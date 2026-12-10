@@ -129,3 +129,20 @@ html[data-next-theme=nebula]{--nx-bg:#080710;--nx-panel:#110F20;--nx-edge:#26214
 @media(max-width:1000px){.atlas-beta.nx-on > header{position:relative}.atlas-beta.nx-on aside{min-height:0}.nx-ticker{position:relative;margin-top:10px}.atlas-beta.nx-on{padding-bottom:0}.atlas-beta.nx-on .main{min-height:0}}
 @media(max-width:620px){.nx-on .nx-dashboard{grid-template-columns:1fr}.nx-on .nx-market-overview{grid-column:auto}.atlas-beta.nx-on > header > :is(button,a,select,.tag){white-space:normal;height:auto;min-height:36px;padding:6px 8px}.atlas-beta.nx-on .main{padding:10px}.nx-on .nx-ticker-track{animation:none;overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){.nx-on *, .nx-on *::before,.nx-on *::after{animation:none!important;transition:none!important}}
+
+.nx-on .nx-market-chart{width:100%;height:76px;display:block;border-bottom:1px solid var(--nx-edge);margin:6px 0 3px}
+.nx-on .nx-market-stats .nx-status-row{padding:5px 0;font-size:11px}
+.nx-on .nx-market-quality{align-self:stretch}
+.nx-on #mmCards .mm-card{min-height:0}
+.nx-on #mmCards .mm-digit{font-weight:400}
+.nx-on .nx-theme-choices{display:grid;gap:6px;margin:8px 0}
+.nx-on .nx-theme-choices button{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:10px 12px;text-align:left;border-radius:3px}
+.nx-on .nx-theme-choices button[aria-pressed=true]{border-color:var(--nx-accent);color:var(--nx-accent);background:rgba(var(--nx-rgb),.08)}
+.nx-theme-swatches{display:flex;gap:3px}.nx-theme-swatches i{width:16px;height:16px;border:1px solid var(--nx-edge);border-radius:2px}
+.nx-on .nx-rtt-chart{width:100%;height:150px;display:block;border-bottom:1px solid var(--nx-edge);margin:12px 0}
+.nx-on .nx-card :is(button,select){border-radius:3px}
+.nx-on .nx-card button:hover:not(:disabled){border-color:var(--nx-accent);box-shadow:0 0 12px rgba(var(--nx-rgb),.1)}
+.nx-on .nx-card button:active:not(:disabled){transform:translateY(1px)}
+/* Compact is a preference, not a clipping mode. */
+html.compact .atlas-beta.nx-on{--nx-gap:8px}
+html.compact .atlas-beta.nx-on .nx-card,html.compact .atlas-beta.nx-on .panel{padding:10px}
