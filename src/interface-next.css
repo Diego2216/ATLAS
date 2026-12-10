@@ -47,3 +47,20 @@ html[data-next-theme]{--ui-accent:var(--nx-accent);--ui-accent-rgb:var(--nx-rgb)
 @media(max-width:620px){.nx-dashboard{grid-template-columns:1fr}.nx-market-overview{grid-column:auto}.nx-market-row{grid-template-columns:58px 20px 1fr 55px}.nx-on .nx-panel-on.markets:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}.nx-on .nx-card{padding:12px}}
 @media(prefers-reduced-motion:reduce){.nx-on *, .nx-on *::before,.nx-on *::after{animation:none!important;transition:none!important}}
 html.no-motion .nx-on *,html.ui-eco .nx-on *{animation:none!important;transition:none!important}
+
+/* New content is absent in classic mode and must respect the hidden attribute. */
+.nx-dashboard[hidden],.nx-card[hidden],.nx-nav[hidden]{display:none!important}
+.atlas-beta.nx-on .nx-dashboard.nx-panel-on{display:grid!important}
+.atlas-beta.nx-on .account-mode.nx-panel-on{display:flex!important}
+.atlas-beta.nx-on .atlas-command.nx-panel-on{display:grid!important}
+.atlas-beta.nx-on #betaWorkspace .beta-terminal.nx-panel-on,.atlas-beta.nx-on #betaWorkspace .beta-operations.nx-panel-on{display:block!important}
+.atlas-beta.nx-on .nx-panel-off:not(.beta-terminal):not(.beta-operations){display:none!important}
+.atlas-beta.nx-on[data-account-mode=real] #betaWorkspace{display:none!important}
+.atlas-beta.nx-on .main{background:linear-gradient(90deg,rgba(var(--nx-rgb),.025) 1px,transparent 1px),linear-gradient(rgba(var(--nx-rgb),.025) 1px,transparent 1px);background-size:48px 48px}
+.nx-on .nx-ring-inner small{color:var(--nx-muted)}
+.nx-on .nx-nav button:last-child{margin-top:12px}
+.nx-on.nx-collapsed .nx-nav button:last-child{font-size:0}.nx-on.nx-collapsed .nx-nav button:last-child::after{content:"»";font-size:20px}
+.nx-on .nx-legacy{margin:0}
+.nx-on .nx-panel-on#quality .scroll{max-height:500px}
+.nx-on .nx-panel-on#matrix{max-width:100%}
+.nx-on .nx-status-row:last-child{border-bottom:0}
