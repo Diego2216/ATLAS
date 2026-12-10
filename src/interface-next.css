@@ -146,3 +146,39 @@ html[data-next-theme=nebula]{--nx-bg:#080710;--nx-panel:#110F20;--nx-edge:#26214
 /* Compact is a preference, not a clipping mode. */
 html.compact .atlas-beta.nx-on{--nx-gap:8px}
 html.compact .atlas-beta.nx-on .nx-card,html.compact .atlas-beta.nx-on .panel{padding:10px}
+
+/* NEXT third pass — stable offline layout and consistent navigation. */
+.nx-market-grid[hidden]{display:none!important}
+.atlas-beta.nx-on .nx-market-grid.nx-panel-on:not([hidden]){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.atlas-beta.nx-on #mmCards{display:none!important}
+.nx-on .nx-market-detail{min-height:260px;display:flex;flex-direction:column;gap:5px}
+.nx-on .nx-market-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--nx-muted);font-size:11px}
+.nx-on .nx-market-state{border:1px solid var(--nx-edge);padding:3px 6px;font-size:11px}
+.nx-on .nx-market-detail[data-state=recente] .nx-market-state{color:#3DDC97;border-color:#275a47}
+.nx-on .nx-market-detail[data-state=desatualizado] .nx-market-state{color:#F5B94D;border-color:#62491e}
+.nx-on .nx-market-detail[data-state=interrompido] .nx-market-state{color:#FF6B81;border-color:#68313f}
+.nx-on .nx-market-digit{font:400 36px/1.1 ui-monospace,monospace;color:var(--nx-accent)}
+.nx-on .nx-market-detail p{margin:0}
+.nx-on .nx-market-chart{height:66px}
+.nx-histogram{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.nx-hist-column{display:grid;grid-template-rows:45px 14px;gap:3px;text-align:center}
+.nx-hist-column small{font:10px ui-monospace,monospace;color:var(--nx-muted)}
+.nx-hist-track{display:flex;align-items:flex-end;background:rgba(var(--nx-rgb),.025);border-bottom:1px solid var(--nx-edge)}
+.nx-hist-track i{display:block;width:100%;height:0;background:var(--nx-accent);opacity:.7;transition:height .26s var(--nx-ease)}
+.nx-on .nx-market-quality{min-height:260px}
+.nx-on .nx-market-stats .nx-status-row{font-size:12px;padding:4px 0}
+.atlas-beta.nx-on .main{font-size:14px}
+.atlas-beta.nx-on .nx-card h2{font-size:14px}
+.atlas-beta.nx-on .nx-status-row,.atlas-beta.nx-on .nx-market-row{font-size:13px}
+.atlas-beta.nx-on .nx-card p,.atlas-beta.nx-on .nx-caption{font-size:12px}
+.atlas-beta.nx-on > header > :is(button,a,select,.tag){height:36px;min-height:36px;line-height:1.2;font-weight:500;box-sizing:border-box}
+.atlas-beta.nx-on > header > :is(#atlasDerivState,#atlasGitState,#coreTopState){min-width:78px;font:500 10px ui-monospace,monospace}
+.atlas-beta.nx-on > header > #uiSearch{padding:0 8px}
+.nx-on .nx-nav button{min-height:44px;transition:background .16s,border-color .16s,color .16s}
+.nx-on .nx-nav button:hover:not([aria-current=page]){background:rgba(var(--nx-rgb),.055);color:var(--nx-text)}
+.nx-on .nx-nav button[aria-current=page]{position:relative;box-shadow:none}
+.nx-on .nx-nav button[aria-current=page]::before{position:absolute;content:"";left:-1px;top:5px;bottom:5px;width:2px;background:var(--nx-accent);box-shadow:0 0 8px var(--nx-accent)}
+@media(min-width:1500px){.nx-on .nx-ring{width:min(100%,330px)}.nx-on .nx-market-detail{min-height:280px}.nx-on .nx-market-chart{height:78px}}
+@media(max-width:1250px){.atlas-beta.nx-on .nx-market-grid.nx-panel-on:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.atlas-beta.nx-on .nx-market-grid.nx-panel-on:not([hidden]){grid-template-columns:minmax(0,1fr)}.atlas-beta.nx-on > header > :is(button,a,select,.tag){height:auto;min-height:36px}}
+@media(prefers-reduced-motion:reduce){.nx-on *, .nx-on *::before,.nx-on *::after{animation:none!important;transition:none!important}}
