@@ -267,3 +267,37 @@ html[data-ui-speed=slow] .nx-on{--nx-motion:.36s}html[data-ui-speed=fast] .nx-on
 }
 @media(prefers-reduced-motion:reduce){.nx-on *, .nx-on *::before,.nx-on *::after{animation:none!important;transition:none!important}}
 html.no-motion .nx-on *,html.no-motion .nx-on *::before,html.no-motion .nx-on *::after,html.ui-eco .nx-on *,html.ui-eco .nx-on *::before,html.ui-eco .nx-on *::after{animation:none!important;transition:none!important}
+
+/* RC07: fit focused task areas at normal browser zoom. Never scale or clip the terminal. */
+.nx-subnav[hidden]{display:none!important}
+.atlas-beta.nx-on .nx-subnav.nx-panel-on:not([hidden]){display:flex!important;align-items:center;flex-wrap:wrap;gap:6px;padding:7px 9px;border:1px solid var(--nx-edge);background:var(--nx-panel)}
+.nx-subnav button{min-height:36px;padding:7px 12px;margin:0;white-space:nowrap;font-size:12px;border-radius:3px}
+.nx-subnav button[aria-pressed=true]{border-color:var(--nx-accent);color:var(--nx-accent);background:rgba(var(--nx-rgb),.08)}
+.nx-window-control{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--nx-muted)}
+.nx-window-control select{width:auto;min-width:76px;height:36px;padding:4px 8px}
+.nx-lab-activity{color:var(--nx-muted);font-size:11px}
+.atlas-beta.nx-on[data-nx-view=lab] #betaWorkspace.nx-panel-off,.atlas-beta.nx-on[data-nx-view=lab] #betaWorkspace .screen.nx-panel-off{display:none!important}
+.atlas-beta.nx-on[data-nx-view=lab][data-nx-lab-tab=digits] #betaWorkspace.nx-panel-on{grid-template-columns:minmax(0,1fr)}
+.atlas-beta.nx-on[data-nx-view=lab][data-nx-lab-tab=paper] .beta-ops-grid .beta-auto{grid-row:1}
+.atlas-beta.nx-on[data-nx-view=lab] .nx-lab-grid .nx-card{padding:14px}
+.atlas-beta.nx-on[data-nx-view=lab] .nx-heatmap{max-width:min(100%,460px);margin:8px auto}
+.atlas-beta.nx-on[data-nx-view=lab] .nx-heat-cell{aspect-ratio:1.48}
+.atlas-beta.nx-on[data-nx-view=lab] .nx-compare-chart{height:clamp(120px,15vh,180px);margin:6px 0}
+.atlas-beta.nx-on[data-nx-view=lab] .nx-lab-grid .nx-status-row{padding:6px 0}
+.atlas-beta.nx-on[data-nx-view=markets] .nx-market-detail{min-height:0;gap:2px}
+.atlas-beta.nx-on[data-nx-view=markets] .nx-market-grid .nx-card{padding:12px}
+.atlas-beta.nx-on[data-nx-view=markets] .nx-market-grid .nx-card h2{margin-bottom:6px}
+.atlas-beta.nx-on[data-nx-view=markets] .nx-market-digit{font-size:30px}
+.atlas-beta.nx-on[data-nx-view=markets] .nx-market-chart{height:42px;margin:3px 0}
+.atlas-beta.nx-on[data-nx-view=markets] .nx-hist-column{grid-template-rows:28px 12px;gap:2px}
+.atlas-beta.nx-on[data-nx-view=markets] .nx-market-stats .nx-status-row{padding:3px 0;font-size:12px}
+.atlas-beta.nx-on[data-nx-view=markets] .nx-market-quality{min-height:0}
+@media(min-width:1251px){
+.atlas-beta.nx-on[data-nx-view=lab] .main,.atlas-beta.nx-on[data-nx-view=markets] .main{padding:10px 14px;gap:8px}
+.atlas-beta.nx-on:is([data-nx-view=lab],[data-nx-view=markets]) .market{padding:7px 10px;min-height:44px}
+.atlas-beta.nx-on[data-nx-view=markets] .nx-market-grid.nx-panel-on:not([hidden]){gap:8px}
+.atlas-beta.nx-on[data-nx-view=markets] .atlas-command{padding:7px 12px;margin:0}
+.atlas-beta.nx-on[data-nx-view=lab] .nx-lab-grid.nx-panel-on:not([hidden]){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}
+.atlas-beta.nx-on[data-nx-view=lab] .nx-lab-grid .nx-matrix-card{grid-row:span 2}
+}
+@media(max-width:1000px){.nx-window-control{margin-left:0}.nx-lab-activity{flex-basis:100%}.atlas-beta.nx-on[data-nx-view=lab] .nx-lab-grid .nx-matrix-card{grid-row:auto}}
