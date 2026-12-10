@@ -1,0 +1,21 @@
+# ATLAS Resilient — rodada 024: independência do Render e GitHub
+10/12/2026. Branch atlas/interface-next. RC10 e candidato de homologação preservados. Nenhuma ordem, conta conectada, acesso externo de negociação, deploy ou contratação.
+
+## Entrega
+- core/autonomous-public-worker.mjs (43d5f41fa76194be0bcb99a6dfcfe1efab265a81): composição do runtime público, bloqueio local, ciclo de vida explícito, amostragem a cada 1s e projeção sanitizada em português do Brasil. Adquire bloqueio antes de abrir o runtime; não inicia segunda instância cooperante com o mesmo banco de bloqueio. Falha de snapshot/coletor encerra coleta; fechamento não confirmado mantém bloqueio. Não concede autorização financeira.
+- scripts/autonomous-public.mjs (1dcf630238609eb2841c16458537c72a300c85bc): ponto de entrada Node 22, requer argumento --coletar e ATLAS_DATA_DIR absoluto, existente e privado. Usa lock persistente de guardian.sqlite (mesmo mecanismo da rodada 014), runtime local, SIGTERM/SIGINT e encerramento normal. Sem cliente Render/GitHub, chamadas aos provedores, servidor web ou segredos. Deriv pública e disco local continuam dependências essenciais. Comando sem argumento informa uso em português e termina código 2, sem iniciar coleta. Nenhuma execução --coletar em ambiente real nesta rodada.
+- core/tests/autonomous-public-worker.test.mjs (93ff15850681077ee3e6b0f54490c18089e23d05): seis casos novos.
+- docs/ATLAS_AUTONOMOUS_ARCHITECTURE.md (ce3f9548d36489b12504764a25bffd8eaa579fef): seção 13 estabelece regra obrigatória de front-end integralmente em português do Brasil, inclusive notificações, estados, acessibilidade, erros, números/datas e textos dinâmicos. IDs internos podem permanecer em inglês, sem exibição direta. Tradução do RC10 publicado não auditada nesta rodada.
+
+## Evidência executada
+Node v22.16.0: node --experimental-sqlite --test core/tests/*.test.mjs em /tmp/atlas-r024, cópia isolada das oito suítes da rodada 021 mais a suíte nova. 72/72 aprovados, zero falhas, cancelados ou ignorados (6 novos + 66 regressões). 27/27 blobs locais conferidos por git hash-object contra árvore remota 93ff15850681077ee3e6b0f54490c18089e23d05. Os três novos arquivos:
+- core/autonomous-public-worker.mjs e255ab7af73062ea85f75922e809d53f4d678a23
+- scripts/autonomous-public.mjs 7dd4d366ce84f6627e1329a0a08114b302396fd3
+- core/tests/autonomous-public-worker.test.mjs 0b9ea8f50da539580ddf906042e262a0f0de27b9
+Testes cobrem inicialização explícita, bloqueio ocupado, falha de snapshot, encerramento não confirmado, apresentação sanitizada em português e composição real do runtime/SQLite/lock com WebSocket simulado. Caso integrado gravou sete ticks artificiais, exibiu coleta Disponível, estado Pausado, rejeitou segunda aquisição e liberou lock após encerramento confirmado. Não foram chamadas APIs Render ou GitHub pelo coletor durante ensaio. node --check scripts/autonomous-public.mjs passou; execução sem argumentos retornou 2. Não é suíte integral nem ensaio real de queda de provedores.
+
+## Dependências e limites
+Após obtenção prévia do código, execução do coletor não exige Render/GitHub para iniciar nem operar localmente; não comprova independência física de infraestrutura, rede real ou conta financeira. O diretório privado deve residir em volume durável. Lock cooperativo local compartilhado com mecanismo anterior: falha abrupta pode deixar bloqueio órfão, sem tomada automática. Não é garantia de exclusividade entre hosts, proteção contra clientes que ignoram o lock ou supervisão permanente. Não integrado ao supervisor de processos 022, sem health endpoint independente, Docker/serviço provisionado, teste de sinal de sistema em processo CLI real com coleta, recuperação de travamento ou failover. Saída em português é projeção para futura interface, não tradução completa do painel existente. Nenhum serviço publicado alterado.
+
+## Estado
+24/50 trabalhadas (48% por contagem); 17/50 encerradas no escopo técnico/documental (34%): 001,006–011,013–014,016–018,020–024. 002–005,012,015,019 aguardam validação. Resilient 9/15 trabalhadas (60%), 8/15 encerradas no escopo. Próxima 025: fila persistente de sincronização, somente registros locais e sem reenvio de compras. Nenhum gasto adicional.
