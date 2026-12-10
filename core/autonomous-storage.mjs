@@ -37,11 +37,26 @@ export function openAutonomousStorage(dir,{clock=Date.now}={}){
    if(prior){if(prior.account!==x.account||prior.cost!==x.cost)throw Error('Conflicting pending record');return false;}
    db.prepare("INSERT INTO demo_journal(id,account,state,cost,created_at) VALUES(?,?,'pending',?,?)").run(x.id,x.account,x.cost,now());return true;});
  }
+ // Internal confirmation from trusted adapter only; no external effect or broker verification.
+ function recordConfirmation(x){
+  if(!x||!id(x.id)||typeof x.account!=='string'||!/^DOT[0-9]{1,32}$/.test(x.account)||!money(x.cost)||x.cost<1||
+     typeof x.contractId!=='string'||! /^[1-9][0-9]{0,31}$/.test(x.contractId))throw Error('Invalid confirmation');
+  return tx(()=>{const r=db.prepare('SELECT * FROM demo_journal WHERE id=?').get(x.id);
+   if(!r||r.account!==x.account||r.cost!==x.cost)throw Error('Confirmation mismatch');
+   if(r.contract_id!==null){if(r.contract_id!==x.contractId)throw Error('Conflicting confirmation');return false;}
+   if(r.state!=='pending')throw Error('Invalid pending state');
+   db.prepare("UPDATE demo_journal SET contract_id=? WHERE id=? AND state='pending'").run(x.contractId,x.id);return true;});
+ }
+ function pendingRecords(limit=100){
+  if(!Number.isSafeInteger(limit)||limit<1||limit>1000)throw Error('Invalid pending query');
+  return db.prepare("SELECT id,account,cost,created_at AS createdAt,contract_id AS contractId FROM demo_journal WHERE state='pending' ORDER BY created_at,id LIMIT ?").all(limit).map(r=>({...r}));
+ }
  function recordSettlement(x){
   // Internal trusted input only; this method does not establish broker provenance.
   if(!x||!id(x.id)||typeof x.contractId!=='string'||!/^\d{1,32}$/.test(x.contractId)||!Number.isSafeInteger(x.profit)||Math.abs(x.profit)>100000000)throw Error('Invalid settlement');
   return tx(()=>{const r=db.prepare('SELECT * FROM demo_journal WHERE id=?').get(x.id);
    if(!r||x.profit< -r.cost)throw Error('Invalid pending record or profit');
+   if(r.contract_id!==null&&r.contract_id!==x.contractId)throw Error('Conflicting confirmed contract');
    if(r.state==='settled'){if(r.contract_id!==x.contractId||r.profit!==x.profit)throw Error('Conflicting settlement');return false;}
    db.prepare("UPDATE demo_journal SET state='settled',contract_id=?,profit=?,settled_at=? WHERE id=? AND state='pending'").run(x.contractId,x.profit,now(),x.id);return true;});
  }
@@ -51,5 +66,5 @@ export function openAutonomousStorage(dir,{clock=Date.now}={}){
  function pruneTicks(days){if(!Number.isInteger(days)||days<1||days>90)throw Error('Invalid retention');
   return tx(()=>Number(db.prepare('DELETE FROM public_ticks WHERE epoch<?').run(Math.floor((now()-days*86400000)/1000)).changes));}
  function counts(){return {ticks:db.prepare('SELECT COUNT(*) AS n FROM public_ticks').get().n,pending:db.prepare("SELECT COUNT(*) AS n FROM demo_journal WHERE state='pending'").get().n,settled:db.prepare("SELECT COUNT(*) AS n FROM demo_journal WHERE state='settled'").get().n};}
- return Object.freeze({recordTick,history,recordPending,recordSettlement,controls,pause,emergency,pruneTicks,counts,close:()=>db.close()});
+ return Object.freeze({recordTick,history,recordPending,recordConfirmation,pendingRecords,recordSettlement,controls,pause,emergency,pruneTicks,counts,close:()=>db.close()});
 }
