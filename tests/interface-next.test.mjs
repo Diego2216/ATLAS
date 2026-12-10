@@ -62,3 +62,13 @@ test('NEXT motion and settings preserve exact values and respect reduced-motion 
  assert.ok(css.includes('html.ui-eco .nx-on'));
  assert.ok(css.includes('[data-nx-view=settings]'));
 });
+
+test('NEXT task workspaces preserve original controls at normal browser zoom',()=>{
+ for(const token of ["let labTab='overview',marketTab='overview'","const labScope=new Map(","const marketScope=new Map(","windowControl(labTabs,'window','Janela')","windowControl(marketTabs,'mmWindow','Janela')","scope.includes(current==='lab'?labTab:marketTab)"])assert.ok(adapter.includes(token),token);
+ assert.ok(css.includes('nx-subnav.nx-panel-on'));
+ assert.doesNotMatch(css,/\bzoom\s*:\s*(?:0?\.[0-9]+|[0-9]{1,2}%)/);
+ const login=readFileSync(new URL('../core/login.html',import.meta.url),'utf8');
+ assert.ok(login.includes('nx-login-network'));
+ assert.ok(login.includes('body.active .nx-login-network{display:none}'));
+ assert.ok(login.includes('aria-hidden="true" focusable="false"'));
+});
