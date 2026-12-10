@@ -57,6 +57,7 @@ test('NEXT motion and settings preserve exact values and respect reduced-motion 
  for(const token of ['nx-settings-layout','nx-settings-info','nx-value-motion','prefers-reduced-motion: reduce','document.hidden','qualitySignature','clearInterval(ageTimer)','riskReady=!isReal&&deriv'])assert.ok(adapter.includes(token),token);
  assert.match(adapter,/e\.textContent=String\(v\)/);
  assert.match(adapter,/e\.getAttribute\(k\)!==v/);
+ assert.ok(adapter.includes("age>15000?'Desatualizado':'Recebido recentemente'"));
  assert.match(adapter,/setInterval\(\(\)=>\{if\(!pref\.legacy&&!document\.hidden&&latest\?\.multi\)schedule\(\)\},1000\)/);
  assert.ok(css.includes('html.ui-eco .nx-on'));
  assert.ok(css.includes('[data-nx-view=settings]'));
