@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let generation=0,expiryTimer=null,busy=false;
+let generation=0,expiryTimer=null,observationTimer=null,busy=false;
 const msg=s=>{$('message').textContent=s};
 const historyLabels=Object.freeze({feed_state:'Estado do feed registrado',tick_rejected:'Registro de dados recusado',discontinuity:'Descontinuidade de dados registrada'});
 function clearHistory(){ $('historyEvents').replaceChildren();$('historyStatus').textContent='Não consultado.'; }
@@ -24,11 +24,41 @@ function renderNotices(x,now=Date.now()){
  const nodes=x.notices.map(n=>{const li=document.createElement('li'),label=document.createElement('strong'),time=document.createElement('time');label.textContent=noticeLabels[n.code];time.dateTime=new Date(n.at).toISOString();time.textContent=new Date(n.at).toLocaleString('pt-BR');li.append(label,time);return li});
  $('noticesList').replaceChildren(...nodes);
 }
-function clear(){clearHistory();clearNotices();generation++;busy=false;clearTimeout(expiryTimer);$('password').value='';$('dashboard').hidden=true;$('auth').hidden=false;$('enter').disabled=false;$('refresh').disabled=false;for(const id of ['health','feed','storage','markets','stamp','coverageTotal','coverageDelayed','coverageStale','coverageEmpty','coverageTicks','coverageGaps','accountAvailability','accountReason'])$(id).textContent='—'}
+const faultLabels=Object.freeze({
+ observation_unverified:'Observação técnica não confirmada',
+ core_fault:'Falha técnica informada pelo Core',
+ feed_unavailable:'Feed público indisponível na observação',
+ feed_unverified:'Disponibilidade do feed não confirmada',
+ coverage_unverified:'Cobertura de dados não confirmada',
+ data_delayed:'Existem dados com atraso',
+ data_stale:'Existem dados desatualizados',
+ data_empty:'Existem fontes sem registros',
+ storage_unverified:'Armazenamento não confirmado'
+});
+function clearAlerts(){ $('alertsList').replaceChildren();$('alertsStatus').textContent='Não consultado.'; }
+function renderAlerts(x,now=Date.now()){
+ clearAlerts();
+ const recent=Number.isSafeInteger(x?.checkedAt)&&x.checkedAt>0&&x.checkedAt<=now&&now-x.checkedAt<=15000;
+ if(x?.schema!=='atlas.mobile.health.v1'||x.execution!=='disabled'||!recent){$('alertsStatus').textContent='Observação não confirmada ou desatualizada. Atualize o painel.';return}
+ if(!Array.isArray(x.alerts)||x.alerts.length>5){$('alertsStatus').textContent='Alertas não confirmados.';return}
+ const seen=new Set();
+ for(const a of x.alerts){if(!a||!Object.hasOwn(faultLabels,a.code)||a.at!==x.checkedAt||seen.has(a.code)){$('alertsStatus').textContent='Alertas não confirmados.';return}seen.add(a.code)}
+ $('alertsStatus').textContent=x.alerts.length?x.alerts.length+' alerta(s) da observação':'Nenhum alerta identificado nesta observação.';
+ const nodes=x.alerts.map(a=>{const li=document.createElement('li'),label=document.createElement('strong'),time=document.createElement('time');if(a.code==='core_fault')li.dataset.level='critical';label.textContent=faultLabels[a.code];time.dateTime=new Date(a.at).toISOString();time.textContent=new Date(a.at).toLocaleString('pt-BR');li.append(label,time);return li});
+ $('alertsList').replaceChildren(...nodes);
+}
+function expireObservation(g){
+ if(g!==generation)return;
+ clearNotices();clearAlerts();
+ for(const id of ['health','feed','storage','markets','coverageTotal','coverageDelayed','coverageStale','coverageEmpty','coverageTicks','coverageGaps'])$(id).textContent='—';
+ $('noticesStatus').textContent='Observação expirada. Atualize o painel.';
+ $('alertsStatus').textContent='Estado técnico desatualizado. Atualize o painel.';
+}
+function clear(){clearHistory();clearNotices();clearAlerts();clearTimeout(observationTimer);generation++;busy=false;clearTimeout(expiryTimer);$('password').value='';$('dashboard').hidden=true;$('auth').hidden=false;$('enter').disabled=false;$('refresh').disabled=false;for(const id of ['health','feed','storage','markets','stamp','coverageTotal','coverageDelayed','coverageStale','coverageEmpty','coverageTicks','coverageGaps','accountAvailability','accountReason'])$(id).textContent='—'}
 const request=(url,options={})=>fetch(url,{...options,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(10000)});
 async function refresh(){
- if(busy)return;busy=true;const g=++generation;$('refresh').disabled=true;$('dashboard').hidden=true;$('auth').hidden=true;msg('Verificando sessão e integridade…');
- try{const auth=await request('/auth/status');if(!auth.ok)throw Error('session');const a=await auth.json();if(a.ok!==true||!Number.isSafeInteger(a.expires)||a.expires<=Date.now())throw Error('session');const r=await request('/mobile/status');if(!r.ok)throw Error('status');const x=await r.json();let h=null;try{const hr=await request('/mobile/history');if(hr.status===401||hr.status===403)throw Error('history_auth');if(hr.ok)h=await hr.json()}catch(e){if(e.message==='history_auth')throw e}if(g!==generation)return;if(x.schema!=='atlas.mobile.health.v1'||x.execution!=='disabled')throw Error('status');if(a.expires<=Date.now()||document.hidden)throw Error('session');$('health').textContent=x.health;$('feed').textContent=x.feed;$('storage').textContent=x.storage;const count=v=>Number.isSafeInteger(v)&&v>=0?v.toLocaleString('pt-BR'):'—';$('markets').textContent=count(x.freshMarkets);for(const [id,key] of [['coverageTotal','totalMarkets'],['coverageDelayed','delayedMarkets'],['coverageStale','staleMarkets'],['coverageEmpty','emptyMarkets'],['coverageTicks','recordedTicks'],['coverageGaps','discontinuities']])$(id).textContent=count(x.coverage?.[key]);$('accountAvailability').textContent='INDISPONÍVEL';$('accountReason').textContent='Acesso exclusivamente consultivo ainda não homologado.';$('stamp').textContent='Última observação: '+(x.checkedAt?new Date(x.checkedAt).toLocaleString('pt-BR'):'não confirmada');renderHistory(h);renderNotices(x);$('dashboard').hidden=false;msg('Sessão confirmada.');clearTimeout(expiryTimer);expiryTimer=setTimeout(()=>{clear();msg('Sessão expirada. Entre novamente.')},Math.max(0,a.expires-Date.now()))}
+ if(busy)return;busy=true;clearTimeout(observationTimer);const g=++generation;$('refresh').disabled=true;$('dashboard').hidden=true;$('auth').hidden=true;msg('Verificando sessão e integridade…');
+ try{const auth=await request('/auth/status');if(!auth.ok)throw Error('session');const a=await auth.json();if(a.ok!==true||!Number.isSafeInteger(a.expires)||a.expires<=Date.now())throw Error('session');const r=await request('/mobile/status');if(!r.ok)throw Error('status');const x=await r.json();let h=null;try{const hr=await request('/mobile/history');if(hr.status===401||hr.status===403)throw Error('history_auth');if(hr.ok)h=await hr.json()}catch(e){if(e.message==='history_auth')throw e}if(g!==generation)return;if(x.schema!=='atlas.mobile.health.v1'||x.execution!=='disabled')throw Error('status');if(a.expires<=Date.now()||document.hidden)throw Error('session');$('health').textContent=x.health;$('feed').textContent=x.feed;$('storage').textContent=x.storage;const count=v=>Number.isSafeInteger(v)&&v>=0?v.toLocaleString('pt-BR'):'—';$('markets').textContent=count(x.freshMarkets);for(const [id,key] of [['coverageTotal','totalMarkets'],['coverageDelayed','delayedMarkets'],['coverageStale','staleMarkets'],['coverageEmpty','emptyMarkets'],['coverageTicks','recordedTicks'],['coverageGaps','discontinuities']])$(id).textContent=count(x.coverage?.[key]);$('accountAvailability').textContent='INDISPONÍVEL';$('accountReason').textContent='Acesso exclusivamente consultivo ainda não homologado.';$('stamp').textContent='Última observação: '+(x.checkedAt?new Date(x.checkedAt).toLocaleString('pt-BR'):'não confirmada');renderHistory(h);renderNotices(x);renderAlerts(x);const observationAge=Date.now()-x.checkedAt;if(!Number.isSafeInteger(x.checkedAt)||x.checkedAt<=0||observationAge<0||observationAge>15000)expireObservation(g);else observationTimer=setTimeout(()=>expireObservation(g),Math.max(0,15001-observationAge));$('dashboard').hidden=false;msg('Sessão confirmada.');clearTimeout(expiryTimer);expiryTimer=setTimeout(()=>{clear();msg('Sessão expirada. Entre novamente.')},Math.max(0,a.expires-Date.now()))}
  catch{if(g===generation){clear();msg('Sessão ou serviço não confirmado. Entre novamente ou tente mais tarde.')}}
  finally{if(g===generation){busy=false;$('refresh').disabled=false}}
 }
