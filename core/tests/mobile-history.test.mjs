@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {projectMobileHistory} from '../mobile-history.mjs';
+const now=20000;
+const input=[{at:1000,kind:'feed_state',detail:'private token',session:'private session',market:'R_100'},{at:19000,kind:'discontinuity'},{at:10000,kind:'tick_rejected'}];
+test('technical labels and descending chronology',()=>{const p=projectMobileHistory(input,now);assert.equal(p.available,true);assert.deepEqual(p.events.map(e=>e.at),[19000,10000,1000]);assert.equal(p.events[0].label,'Descontinuidade de dados registrada')});
+test('raw details, identifiers and market are excluded',()=>{const p=projectMobileHistory(input,now);assert.deepEqual(Object.keys(p.events[2]),['at','kind','label']);assert.equal(JSON.stringify(p).includes('private'),false);assert.equal(JSON.stringify(p).includes('R_100'),false)});
+test('unknown and financial events excluded',()=>assert.equal(projectMobileHistory([{at:1000,kind:'buy'},{at:1001,kind:'__proto__'},{at:1002,kind:'constructor'}],now).events.length,0));
+test('invalid and future timestamps excluded',()=>assert.equal(projectMobileHistory([null,{at:0,kind:'feed_state'},{at:now+1,kind:'feed_state'},{at:'1000',kind:'feed_state'}],now).events.length,0));
+test('unavailable source differs from empty source',()=>{assert.equal(projectMobileHistory(null,now).available,false);assert.equal(projectMobileHistory([],now).available,true)});
+test('oversized response rejected',()=>assert.equal(projectMobileHistory(Array(51).fill(input[0]),now).available,false));
+test('invalid clock rejected',()=>assert.equal(projectMobileHistory(input,NaN).available,false));
+test('50 events accepted without altering source',()=>{const source=Array(50).fill(input[0]);const p=projectMobileHistory(source,now);assert.equal(p.events.length,50);assert.equal(source[0].detail,'private token')});
+test('execution remains disabled even with injected fields',()=>{const p=projectMobileHistory([{...input[0],execution:'enabled',balance:100}],now);assert.equal(p.execution,'disabled');assert.equal(Object.hasOwn(p.events[0],'balance'),false)});
