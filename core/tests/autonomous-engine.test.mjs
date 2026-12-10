@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createResearchEngine, ENGINE_SCHEMA } from '../autonomous-engine.mjs';
+const MARKETS=['R_100','R_75','R_50','R_25','R_10','RDBEAR','RDBULL'];
+const make=(checkedAt=100000)=>({checkedAt,healthy:true,phase:'live',markets:MARKETS.map(market=>({market,count:100,gaps:0,quality:'fresh',age:0}))});
+const fixture=()=>{let now=100000;return {e:createResearchEngine({clock:()=>now}),advance:n=>{now+=n}}};
+test('starts waiting without any financial capability',()=>{const {e}=fixture();assert.equal(e.snapshot().schema,ENGINE_SCHEMA);assert.equal(e.snapshot().state,'WAITING_FEED');assert.equal(e.snapshot().execution,'disabled');assert.equal(e.snapshot().feedReady,false);assert.equal(e.buy,undefined)});
+test('readiness from complete public feed is independent of DOM',()=>{const {e}=fixture();assert.equal(e.observe(make()),true);assert.equal(e.snapshot().state,'RESEARCH_READY');assert.equal(e.snapshot().execution,'disabled')});
+test('stale observations expire even without new events',()=>{const {e,advance}=fixture();e.observe(make());advance(5000);assert.equal(e.snapshot().feedReady,true);advance(1);assert.equal(e.snapshot().feedReady,false);assert.equal(e.snapshot().reason,'stale_observation')});
+test('market age advances independently of observation age',()=>{const {e,advance}=fixture();const x=make();x.markets[0].age=4999;e.observe(x);advance(2);assert.equal(e.snapshot().feedReady,false)});
+test('partial, retrying and unhealthy feed stays unready',()=>{for(const x of [{...make(),phase:'retry'},{...make(),healthy:false}]){const {e}=fixture();assert.equal(e.observe(x),true);assert.equal(e.snapshot().feedReady,false)}const {e}=fixture();const x=make();x.markets.pop();assert.equal(e.observe(x),false)});
+test('duplicates, impossible counters and future or old observations are rejected',()=>{for(const x of [make(100001),make(94999),{...make(),markets:MARKETS.map(()=>make().markets[0])},{...make(),markets:make().markets.map(m=>({...m,gaps:101}))}]){const {e}=fixture();assert.equal(e.observe(x),false);assert.equal(e.snapshot().feedReady,false)}});
+test('out of order and duplicate observations cannot roll state backward',()=>{const {e,advance}=fixture();assert.equal(e.observe(make()),true);advance(1);assert.equal(e.observe({...make(),healthy:false}),false);assert.equal(e.snapshot().feedReady,true);assert.equal(e.observe({...make(100001),healthy:false}),true);assert.equal(e.snapshot().feedReady,false)});
+test('manual pause is not cleared by a healthy feed update',()=>{const {e,advance}=fixture();e.pause();e.observe(make());advance(1);e.observe(make(100001));assert.equal(e.snapshot().state,'PAUSED');e.resumeResearch();assert.equal(e.snapshot().state,'RESEARCH_READY');assert.equal(e.snapshot().execution,'disabled')});
+test('input and output mutation and sensitive extra fields do not alter internal state',()=>{const {e}=fixture();const x=make();x.token='fixture';x.markets[0].secret='fixture';e.observe(x);x.markets[0].count=0;const s=e.snapshot();s.markets[0].count=0;assert.equal(e.snapshot().markets[0].count,100);assert.equal(JSON.stringify(e.snapshot()).includes('fixture'),false)});
+test('clock rollback cannot produce readiness',()=>{const {e,advance}=fixture();e.observe(make());advance(-1);assert.equal(e.snapshot().feedReady,false)});
