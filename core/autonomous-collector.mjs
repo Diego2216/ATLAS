@@ -2,9 +2,9 @@
 import {createPublicResearchSession} from './autonomous-feed.mjs';
 export function createCollector({clock=Date.now,session=createPublicResearchSession({clock}),schedule=setInterval,cancel=clearInterval,retryMs=60000,intervalMs=1000,maxRetryMs=900000,stableMs=180000}={}){
  if(![retryMs,intervalMs,maxRetryMs,stableMs].every(Number.isSafeInteger)||retryMs<1000||intervalMs<100||intervalMs>retryMs||maxRetryMs<retryMs||maxRetryMs>3600000||stableMs<1000||stableMs>3600000)throw Error('Invalid intervals');
- let running=false,timer=null,startedAt=null,lastTime=0,retryAt=null,restarts=0,fault=null,cycles=0,stableSince=null,lastGeneration=null;
+ let running=false,timer=null,startedAt=null,lastTime=0,retryAt=null,restarts=0,fault=null,cycles=0,stableSince=null,lastGeneration=null,lastReadyAt=null,runEpoch=0;
  function time(){const t=clock();if(!Number.isSafeInteger(t)||t<=0||t<lastTime)throw Error('clock_fault');lastTime=t;return t;}
- function halt(){running=false;retryAt=null;stableSince=null;lastGeneration=null;if(timer!==null){cancel(timer);timer=null;}try{session.stop();}catch{fault=fault??'stop_failed';}}
+ function halt(){runEpoch++;running=false;retryAt=null;stableSince=null;lastGeneration=null;lastReadyAt=null;if(timer!==null){cancel(timer);timer=null;}try{session.stop();}catch{fault=fault??'stop_failed';}}
  function fail(why){fault=why;halt();}
  function poll(){
   if(!running)return;
@@ -12,7 +12,7 @@ export function createCollector({clock=Date.now,session=createPublicResearchSess
    const t=time(),s=session.snapshot();if(s.fault){fail('feed_fault');return;}
    // Transport owns its short reconnect sequence. Only idle permits a new supervisor cycle.
    if(s.connectionPhase==='idle'){
-    stableSince=null;lastGeneration=null;
+    stableSince=null;lastGeneration=null;lastReadyAt=null;
     if(retryAt===null)retryAt=t+Math.min(maxRetryMs,retryMs*2**Math.min(cycles,30));
     else if(t>=retryAt){
      retryAt=null;
@@ -23,15 +23,16 @@ export function createCollector({clock=Date.now,session=createPublicResearchSess
     retryAt=null;
     // Only observed current-generation ready feed can reset the long retry budget.
     if(s.connectionPhase==='live'&&s.feedReady===true&&Number.isSafeInteger(s.generation)&&s.generation>=0){
-     if(stableSince===null||lastGeneration!==s.generation){stableSince=t;lastGeneration=s.generation;}
+     if(stableSince===null||lastGeneration!==s.generation||lastReadyAt===null||t-lastReadyAt>2*intervalMs){stableSince=t;lastGeneration=s.generation;}
      else if(t-stableSince>=stableMs)cycles=0;
-    }else{stableSince=null;lastGeneration=null;}
+     lastReadyAt=t;
+    }else{stableSince=null;lastGeneration=null;lastReadyAt=null;}
    }
   }catch{fail('collector_fault');}
  }
  function start(){
   if(running||fault)return false;
-  try{startedAt=time();running=true;retryAt=null;cycles=0;stableSince=null;lastGeneration=null;if(session.start()===false)throw Error('Session start rejected');timer=schedule(poll,intervalMs);return true;}
+  try{startedAt=time();running=true;retryAt=null;cycles=0;stableSince=null;lastGeneration=null;lastReadyAt=null;if(session.start()===false)throw Error('Session start rejected');const epoch=++runEpoch;timer=schedule(()=>{if(epoch===runEpoch)poll();},intervalMs);return true;}
   catch{fail('start_failed');return false;}
  }
  function stop(){halt();}
@@ -42,7 +43,7 @@ export function createCollector({clock=Date.now,session=createPublicResearchSess
   return {schema:'atlas.autonomous.collector.v1',execution:'disabled',source:'public',
    state:fault?'FAULT':!running?'STOPPED':ready?'COLLECTING':'WAITING_FEED',
    running,checkedAt:t,startedAt,retryAt,restarts,fault,consecutiveRecoveryCycles:cycles,
-   stableSince:running&&ready&&s.generation===lastGeneration?stableSince:null,
+   stableSince:running&&ready&&s.generation===lastGeneration&&lastReadyAt!==null&&t-lastReadyAt<=2*intervalMs?stableSince:null,
    feedReady:ready,feed:running&&!fault?s:null};
  }
  return Object.freeze({start,stop,snapshot});
