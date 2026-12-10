@@ -230,3 +230,40 @@ html.compact .atlas-beta.nx-on .nx-card,html.compact .atlas-beta.nx-on .panel{pa
 @media(max-width:1000px){.atlas-beta.nx-on[data-nx-view=demo] #betaWorkspace.nx-panel-on{grid-template-columns:minmax(0,1fr)}.atlas-beta.nx-on .nx-lab-grid.nx-panel-on:not([hidden]){grid-template-columns:minmax(0,1fr)}.nx-lab-grid .nx-matrix-card{grid-row:auto}}
 @media(max-width:620px){.atlas-beta.nx-on .nx-risk-grid.nx-panel-on:not([hidden]){grid-template-columns:1fr}.nx-heat-row{grid-template-columns:16px repeat(10,minmax(0,1fr));gap:2px}.nx-heat-cell{font-size:10px}.nx-on #demoHistoryRows .listrow{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.nx-on *, .nx-on *::before,.nx-on *::after{animation:none!important;transition:none!important}}
+
+/* Round 05 — premium finish. Presentation only, no fixed-height clipping. */
+.nx-on{--nx-font:system-ui,-apple-system,"Segoe UI",sans-serif;--nx-mono:ui-monospace,SFMono-Regular,Consolas,monospace;--nx-motion:.24s;--nx-glow:var(--ui-glow,.55)}
+html[data-ui-speed=slow] .nx-on{--nx-motion:.36s}html[data-ui-speed=fast] .nx-on{--nx-motion:.15s}
+.atlas-beta.nx-on .main{font-family:var(--nx-font);font-variant-numeric:tabular-nums}
+.atlas-beta.nx-on .titlebar h1{font-weight:500;letter-spacing:-.025em}
+.atlas-beta.nx-on .nx-card h2{font-weight:600;letter-spacing:.035em}
+.nx-on .nx-card{transition:border-color var(--nx-motion),box-shadow var(--nx-motion)}
+.nx-on .nx-card:hover{border-color:color-mix(in srgb,var(--nx-accent) 25%,var(--nx-edge));box-shadow:0 0 18px rgba(var(--nx-rgb),.045)}
+.nx-on .nx-value-motion{font-variant-numeric:tabular-nums}
+.nx-on .nx-market-row polyline,.nx-on .nx-market-chart polyline{filter:drop-shadow(0 0 3px rgba(var(--nx-rgb),.25))}
+.nx-on .nx-radar-orbit,.nx-on .nx-radar-sweep{will-change:transform}
+.nx-on .nx-nav button:focus-visible,.nx-on .nx-card button:focus-visible,.nx-on .nx-card select:focus-visible{outline:2px solid var(--nx-accent);outline-offset:2px}
+.nx-on .nx-settings-buttons{display:grid;gap:8px;margin:12px 0}
+.nx-on .nx-settings-buttons button{margin:0;min-height:42px;text-align:left}
+.nx-on .nx-settings-buttons button[aria-pressed=true]{border-color:var(--nx-accent);color:var(--nx-accent);background:rgba(var(--nx-rgb),.07)}
+.nx-on .nx-settings-info .nx-status-row{align-items:center}
+@media(min-width:1251px){
+.atlas-beta.nx-on[data-nx-view=settings] .main{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.atlas-beta.nx-on[data-nx-view=settings] .main>*{grid-column:1/-1}
+.atlas-beta.nx-on[data-nx-view=settings] .main>.nx-card:not(.nx-settings-layout):not(.nx-settings-info){grid-column:1}
+.atlas-beta.nx-on[data-nx-view=settings] .main>.nx-settings-layout{grid-column:2}
+.atlas-beta.nx-on[data-nx-view=settings] .main>.nx-settings-info{grid-column:3}
+}
+@media(min-width:1500px) and (min-height:900px){
+.atlas-beta.nx-on[data-nx-view=command] .main{gap:8px;padding:10px 14px}
+.atlas-beta.nx-on[data-nx-view=command] .nx-dashboard.nx-panel-on{gap:8px;grid-template-rows:minmax(205px,auto) minmax(205px,auto)}
+.atlas-beta.nx-on[data-nx-view=command] .nx-dashboard .nx-card{padding:12px}
+.atlas-beta.nx-on[data-nx-view=command] .nx-ring{width:min(100%,280px);margin:4px auto 10px}
+.atlas-beta.nx-on[data-nx-view=command] .nx-status-row{padding:5px 0;font-size:12px}
+.atlas-beta.nx-on[data-nx-view=command] .nx-market-row{padding:4px 0}
+.atlas-beta.nx-on[data-nx-view=command] .nx-distribution{width:min(165px,100%)}
+.atlas-beta.nx-on[data-nx-view=command] .atlas-command{padding:8px 12px;margin:0}
+.atlas-beta.nx-on[data-nx-view=command] .notice{margin:0}
+}
+@media(prefers-reduced-motion:reduce){.nx-on *, .nx-on *::before,.nx-on *::after{animation:none!important;transition:none!important}}
+html.no-motion .nx-on *,html.no-motion .nx-on *::before,html.no-motion .nx-on *::after,html.ui-eco .nx-on *,html.ui-eco .nx-on *::before,html.ui-eco .nx-on *::after{animation:none!important;transition:none!important}
