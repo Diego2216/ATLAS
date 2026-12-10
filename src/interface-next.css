@@ -71,3 +71,5 @@ html.no-motion .nx-on *,html.ui-eco .nx-on *{animation:none!important;transition
 .nx-on #mmCards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:1250px){.nx-on #mmCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.nx-on #mmCards{grid-template-columns:1fr}}
+
+.nx-performance-chart{width:100%;height:clamp(150px,24vw,280px);display:block;overflow:visible}.nx-on .nx-card button{margin-top:8px}
