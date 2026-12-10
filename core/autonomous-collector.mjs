@@ -9,7 +9,7 @@ export function createCollector({clock=Date.now,session=createPublicResearchSess
  function poll(){
   if(!running)return;
   try{
-   const t=time(),s=session.snapshot();
+   const t=time(),s=session.snapshot();if(s.fault){fail('feed_fault');return;}
    if(s.connectionPhase==='idle'){
     if(retryAt===null)retryAt=t+retryMs;
     else if(t>=retryAt){retryAt=null;restarts++;session.start();}
@@ -18,13 +18,13 @@ export function createCollector({clock=Date.now,session=createPublicResearchSess
  }
  function start(){
   if(running||fault)return false;
-  try{startedAt=time();running=true;retryAt=null;session.start();timer=schedule(poll,intervalMs);return true;}
+  try{startedAt=time();running=true;retryAt=null;if(session.start()===false)throw Error('Session start rejected');timer=schedule(poll,intervalMs);return true;}
   catch{fail('start_failed');return false;}
  }
  function stop(){halt();}
  function snapshot(){
   let t=null,s=null;
-  try{t=time();if(running)s=session.snapshot();}catch{fail('snapshot_fault');}
+  try{t=time();if(running){s=session.snapshot();if(s.fault)fail('feed_fault');}}catch{fail('snapshot_fault');}
   return {schema:'atlas.autonomous.collector.v1',execution:'disabled',source:'public',
    state:fault?'FAULT':!running?'STOPPED':s?.feedReady?'COLLECTING':'WAITING_FEED',
    running,checkedAt:t,startedAt,retryAt,restarts,fault,
