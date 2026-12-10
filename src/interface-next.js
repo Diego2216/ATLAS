@@ -16,7 +16,7 @@ const line=(label)=>{const row=E('div','nx-status-row'),value=E('b','','—');ro
 const prefKey='atlas.interface.next.v1';let pref={theme:'aurora',collapsed:false,legacy:false};
 try{const p=JSON.parse(localStorage.getItem(prefKey)||'{}');if(themes.some(t=>t[0]===p.theme))pref.theme=p.theme;pref.collapsed=p.collapsed===true;pref.legacy=p.legacy===true}catch{}
 function save(){try{localStorage.setItem(prefKey,JSON.stringify(pref))}catch{}}
-let current='command',latest=null,queued=false,bootTimer=0;
+let current='command',latest=null,latestAt=0,queued=false,bootTimer=0;
 const nav=E('nav','nx-nav');nav.setAttribute('aria-label','Módulos ATLAS NEXT');
 const navButtons=new Map();
 for(const [id,name,path] of views){const b=button('',()=>select(id));b.dataset.page='next-'+id;b.title=name;b.setAttribute('aria-label',name);const svg=S('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});svg.append(S('path',{d:path}));b.append(svg,E('span','',name));nav.append(b);navButtons.set(id,b)}
@@ -135,6 +135,7 @@ $('guideOpen')?.addEventListener('click',()=>{if(!pref.legacy)setLegacy(true)},t
 document.addEventListener('keydown',e=>{if(pref.legacy||e.ctrlKey||e.metaKey||e.altKey||e.repeat||document.querySelector('dialog[open]')||e.target?.matches('input,textarea,select,[contenteditable],button'))return;const n=Number(e.key);if(Number.isInteger(n)&&n>=1&&n<=8){e.preventDefault();select(views[n-1][0])}});
 function update(){
 if(pref.legacy)return;
+const rawSnapshot=latest?.multi;if(rawSnapshot&&latestAt){const elapsed=Math.max(0,Date.now()-latestAt);latest={...latest,multi:{...rawSnapshot,quality:(rawSnapshot.quality||[]).map(q=>({...q,age:typeof q.age==='number'?q.age+elapsed:q.age}))}};latestAt=Date.now()}
 const core=$('coreTopState')?.dataset.state==='ok',deriv=$('atlasDerivState')?.dataset.state==='on',git=$('atlasGitState')?.dataset.state==='on',vault=globalThis.AtlasVaultGithub?.unlocked?.()===true;
 const statuses=[[true,'Terminal autenticado'],[vault,vault?'Desbloqueado':'Bloqueado'],[deriv,val('atlasDerivState')],[git,val('atlasGitState')],[core,val('coreTopState')]];
 statuses.forEach(([ok,label],i)=>{connections[i].dataset.ok=String(ok);radarArcs[i].setAttribute('data-ok',String(ok));put(connections[i],label);healthValues[i].dataset.ok=String(ok);put(healthValues[i],label)});
@@ -143,11 +144,11 @@ put(age,val('commandAge'));const isReal=body.dataset.accountMode==='real',r=glob
 [isReal?'REAL · consulta':'DEMO',val('commandMarket'),paper?'Coleta em andamento':'Sem coleta ativa',r&&r.phase!=='idle'?r.phase:'Sem teste ativo',latest?.source==='local'?'Simulação local':val('commandStatus'),Array.isArray(latest?.multi?.quality)?latest.multi.quality.reduce((a,b)=>a+(Number(b.count)||0),0).toLocaleString('pt-BR'):'—'].forEach((v,i)=>put(fields[i],v));
 const reason=$('demoRunGate')?.querySelector('span')?.textContent||'—';const risk=val('demoRiskStatus');put(riskText,risk);put(demoGate,reason);put(riskLine,risk);put(riskReason,reason);
 const contractMatch=risk.match(/contratos:\s*(\d+)\s*\/\s*(\d+)/i),lossMatch=risk.match(/Perdas brutas hoje:\s*(?:US\$|\$)?\s*([\d.,]+)\s*\/\s*(?:US\$|\$)?\s*([\d.,]+)/i);
-const money=n=>n.includes(',')?Number(n.replace(/\./g,'').replace(',','.')):Number(n);
-for(const m of [dayMeter,riskDay])setMeter(m,!isReal&&contractMatch?Number(contractMatch[1]):NaN,!isReal&&contractMatch?Number(contractMatch[2]):NaN,contractMatch?contractMatch[1]+'/'+contractMatch[2]:'—');
-for(const m of [lossMeter,riskLoss])setMeter(m,!isReal&&lossMatch?money(lossMatch[1]):NaN,!isReal&&lossMatch?money(lossMatch[2]):NaN,lossMatch?'US$ '+lossMatch[1]+' / '+lossMatch[2]:'—');
-const dd=val('atlasLedgerDD').replace(/\s/g,'').match(/^US\$([\d.,]+)$/),limitDD=globalThis.AtlasDemoLedger?.LIMITS?.drawdown;paintRing(rings[0],!isReal&&contractMatch?Number(contractMatch[1]):NaN,!isReal&&contractMatch?Number(contractMatch[2]):NaN,contractMatch?contractMatch[1]+' de '+contractMatch[2]:'—');paintRing(rings[1],!isReal&&lossMatch?money(lossMatch[1]):NaN,!isReal&&lossMatch?money(lossMatch[2]):NaN,lossMatch?'US$ '+lossMatch[1]+' / '+lossMatch[2]:'—');paintRing(rings[2],!isReal&&dd?money(dd[1]):NaN,Number.isFinite(limitDD)?limitDD/100:NaN,dd&&Number.isFinite(limitDD)?val('atlasLedgerDD')+' / US$ '+(limitDD/100).toFixed(2):'—');if(current==='demo')renderDemo(isReal,reason);if(current==='lab')renderLab();
-if(isReal){put(riskText,'DEMO · consulta de risco indisponível no ambiente REAL.');put(demoGate,'Conta REAL somente consulta.');put(riskLine,'Selecione DEMO para consultar seus limites.');put(riskReason,'Sem execução REAL.')}
+const riskReady=!isReal&&deriv;const money=n=>n.includes(',')?Number(n.replace(/\./g,'').replace(',','.')):Number(n);
+for(const m of [dayMeter,riskDay])setMeter(m,riskReady&&contractMatch?Number(contractMatch[1]):NaN,riskReady&&contractMatch?Number(contractMatch[2]):NaN,contractMatch?contractMatch[1]+'/'+contractMatch[2]:'—');
+for(const m of [lossMeter,riskLoss])setMeter(m,riskReady&&lossMatch?money(lossMatch[1]):NaN,riskReady&&lossMatch?money(lossMatch[2]):NaN,lossMatch?'US$ '+lossMatch[1]+' / '+lossMatch[2]:'—');
+const dd=val('atlasLedgerDD').replace(/\s/g,'').match(/^US\$([\d.,]+)$/),limitDD=globalThis.AtlasDemoLedger?.LIMITS?.drawdown;paintRing(rings[0],riskReady&&contractMatch?Number(contractMatch[1]):NaN,riskReady&&contractMatch?Number(contractMatch[2]):NaN,contractMatch?contractMatch[1]+' de '+contractMatch[2]:'—');paintRing(rings[1],riskReady&&lossMatch?money(lossMatch[1]):NaN,riskReady&&lossMatch?money(lossMatch[2]):NaN,lossMatch?'US$ '+lossMatch[1]+' / '+lossMatch[2]:'—');paintRing(rings[2],riskReady&&dd?money(dd[1]):NaN,Number.isFinite(limitDD)?limitDD/100:NaN,dd&&Number.isFinite(limitDD)?val('atlasLedgerDD')+' / US$ '+(limitDD/100).toFixed(2):'—');if(current==='demo')renderDemo(isReal,reason);if(current==='lab')renderLab();
+if(!isReal&&!deriv){put(riskText,'Aguardando conexão DEMO para consultar limites.');put(riskLine,'Aguardando conexão DEMO para consultar limites.')}if(isReal){put(riskText,'DEMO · consulta de risco indisponível no ambiente REAL.');put(demoGate,'Conta REAL somente consulta.');put(riskLine,'Selecione DEMO para consultar seus limites.');put(riskReason,'Sem execução REAL.')}
 
 put(nextText,isReal?'Conta REAL: somente consulta.':!vault?'Desbloqueie o cofre para conectar a conta DEMO.':$('demoRunStart')?.disabled?reason:'Revise os parâmetros e autorize o teste DEMO antes de iniciar.');
 const ping=val('opsPing');put(healthAge,ping);const pm=ping.match(/^(\d+(?:[.,]\d+)?)\s*ms$/i);if(pm){const v=Number(pm[1].replace(',','.'));if(Number.isFinite(v)&&rttValues.at(-1)!==v){rttValues.push(v);if(rttValues.length>40)rttValues.shift();}}if(!pm||!latest?.multi?.running){rttValues.length=0;rttLine.setAttribute('points','')}else{const lo=Math.min(...rttValues),hi=Math.max(...rttValues),span=Math.max(1,hi-lo);rttLine.setAttribute('points',rttValues.map((v,i)=>(i*600/Math.max(1,rttValues.length-1)).toFixed(1)+','+(110-100*(v-lo)/span).toFixed(1)).join(' '))}put(healthNote,'Última interrupção: '+val('opsDisconnect')+' · '+val('corePanelState'));
@@ -168,7 +169,7 @@ const table=E('table'),head=E('thead'),tr=E('tr');for(const t of ['Mercado','Tic
 if(current==='lab'){const cells=[...document.querySelectorAll('#matrix td')],max=Math.max(1,...cells.map(c=>Number(c.textContent)||0));for(const c of cells)c.style.setProperty('--nx-heat',String(.04+.55*(Number(c.textContent)||0)/max))}
 }
 function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update()})}
-window.addEventListener('atlas:visual',e=>{latest=e.detail;schedule()});
+window.addEventListener('atlas:visual',e=>{latest=e.detail;latestAt=Date.now();schedule()});
 for(const id of ['demoStake','demoCount','contract','barrier','demoConsent']){const el=$(id);el?.addEventListener('input',schedule);el?.addEventListener('change',schedule)}
 const watch=new MutationObserver(schedule);for(const id of ['atlasDerivState','atlasGitState','coreTopState','demoRiskStatus','demoRunGate','opsPing','accountModeStatus','demoHistoryRows','atlasLedgerDD','opsProgress','opsRate','opsGate'])if($(id))watch.observe($(id),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-state']});
 window.addEventListener('pagehide',()=>watch.disconnect(),{once:true});
