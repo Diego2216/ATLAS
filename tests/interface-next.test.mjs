@@ -72,3 +72,17 @@ test('NEXT task workspaces preserve original controls at normal browser zoom',()
  assert.ok(login.includes('body.active .nx-login-network{display:none}'));
  assert.ok(login.includes('aria-hidden="true" focusable="false"'));
 });
+
+test('RC08 login uses interactive canvas without changing the authentication flow',()=>{
+ const html=readFileSync(new URL('../core/login.html',import.meta.url),'utf8');
+ const client=readFileSync(new URL('../core/login-client.js',import.meta.url),'utf8');
+ const marker='// RC08: decorative login network only.';
+ assert.ok(client.includes(marker));
+ const visual=client.slice(client.indexOf(marker));
+ new Script(visual);
+ assert.match(html,/<canvas id="nxLoginCanvas" class="nx-login-canvas" aria-hidden="true"><\/canvas>/);
+ assert.doesNotMatch(html,/<g class="nx-network-(?:links|nodes)"/);
+ for(const token of ['pointermove','pointerleave','requestAnimationFrame','cancelAnimationFrame','prefers-reduced-motion: reduce','visibilitychange','pagehide','pageshow','mouse.tx-mouse.x'])assert.ok(visual.includes(token),token);
+ assert.doesNotMatch(visual,/\b(?:fetch|localStorage|sessionStorage|password|XMLHttpRequest|WebSocket)\b/);
+ assert.match(html,/body\.active \.nx-login-canvas\{display:none\}/);
+});
