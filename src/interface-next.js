@@ -144,7 +144,7 @@ $('guideOpen')?.addEventListener('click',()=>{if(!pref.legacy)setLegacy(true)},t
 document.addEventListener('keydown',e=>{if(pref.legacy||e.ctrlKey||e.metaKey||e.altKey||e.repeat||document.querySelector('dialog[open]')||e.target?.matches('input,textarea,select,[contenteditable],button'))return;const n=Number(e.key);if(Number.isInteger(n)&&n>=1&&n<=8){e.preventDefault();select(views[n-1][0])}});
 function update(){
 if(pref.legacy)return;
-const rawSnapshot=latest?.multi;if(rawSnapshot&&latestAt){const elapsed=Math.max(0,Date.now()-latestAt);latest={...latest,multi:{...rawSnapshot,quality:(rawSnapshot.quality||[]).map(q=>({...q,age:typeof q.age==='number'?q.age+elapsed:q.age}))}};latestAt=Date.now()}
+const rawSnapshot=latest?.multi;if(rawSnapshot&&latestAt){const elapsed=Math.max(0,Date.now()-latestAt);latest={...latest,multi:{...rawSnapshot,quality:(rawSnapshot.quality||[]).map(q=>{const age=typeof q.age==='number'?q.age+elapsed:q.age;return{...q,age,status:typeof age!=='number'?'Sem dados':age>15000?'Desatualizado':'Recebido recentemente'}})}};latestAt=Date.now()}
 const core=$('coreTopState')?.dataset.state==='ok',deriv=$('atlasDerivState')?.dataset.state==='on',git=$('atlasGitState')?.dataset.state==='on',vault=globalThis.AtlasVaultGithub?.unlocked?.()===true;
 const statuses=[[true,'Terminal autenticado'],[vault,vault?'Desbloqueado':'Bloqueado'],[deriv,val('atlasDerivState')],[git,val('atlasGitState')],[core,val('coreTopState')]];
 statuses.forEach(([ok,label],i)=>{connections[i].dataset.ok=String(ok);attr(radarArcs[i],'data-ok',String(ok));put(connections[i],label);healthValues[i].dataset.ok=String(ok);put(healthValues[i],label)});
