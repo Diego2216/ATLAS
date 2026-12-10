@@ -2,6 +2,7 @@ import { randomBytes,createHash,timingSafeEqual,scrypt as scryptCB } from 'node:
 import { promisify } from 'node:util';
 import { readFileSync,existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { projectMobileHealth } from './mobile-status.mjs';
 const scrypt=promisify(scryptCB),productionOrigin='https://atlas-core-preview.onrender.com',cookie='__Host-atlas_login',TTL=8*60*60*1000;
 const hash=x=>createHash('sha256').update(x).digest('hex');
 function parse(v){const m=/^scrypt-v1:([a-f0-9]{32}):([a-f0-9]{128})$/.exec(v??'');if(!m)throw Error('Invalid ATLAS login password hash');return{salt:Buffer.from(m[1],'hex'),hash:Buffer.from(m[2],'hex')}}
@@ -12,19 +13,22 @@ function send(res,code,body,type='application/json; charset=utf-8',csp="default-
 async function body(req){if(!/^application\/json(?:\s*;.*)?$/i.test(req.headers['content-type']??''))throw Error('JSON required');const parts=[];let n=0;for await(const x of req){n+=x.length;if(n>4096){req.destroy();throw Error('Request too large')}parts.push(x)}return JSON.parse(Buffer.concat(parts).toString('utf8'))}
 const shellCSP="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'";
 const terminalCSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data: https:; connect-src 'self' https://api.derivws.com wss://api.derivws.com https://api.github.com https://atlas-core-preview.onrender.com; frame-ancestors 'self'; object-src 'none'; form-action 'self'; base-uri 'self'";
-export function createLogin(env,root,{now=Date.now,localPreview=false}={}){
+export function createLogin(env,root,{now=Date.now,localPreview=false,mobileHealth=()=>null}={}){
  const origin=localPreview===true?'http://127.0.0.1:8765':productionOrigin;
  const terminalPolicy=localPreview===true?"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; object-src 'none'; form-action 'self'; base-uri 'self'":terminalCSP;
  if(!env.ATLAS_LOGIN_EMAIL&&!env.ATLAS_LOGIN_PASSWORD_HASH)return null;
  if(typeof env.ATLAS_LOGIN_EMAIL!=='string'||!/^\S+@\S+\.\S+$/.test(env.ATLAS_LOGIN_EMAIL)||env.ATLAS_LOGIN_EMAIL.length>254)throw Error('Invalid ATLAS login email');
  const ph=parse(env.ATLAS_LOGIN_PASSWORD_HASH),email=env.ATLAS_LOGIN_EMAIL.toLowerCase(),sessions=new Map();let attempts=[],busy=false;
  const shell=readFileSync(join(root,'core/login.html')),script=readFileSync(join(root,'core/login-client.js')),terminal=readFileSync(join(root,'core/terminal.html'));
+ const mobileAssets=new Map([['/mobile/',['mobile.html','text/html; charset=utf-8']],['/mobile/client.js',['mobile-client.js','application/javascript; charset=utf-8']],['/mobile/manifest.webmanifest',['mobile-manifest.webmanifest','application/manifest+json']],['/mobile/icon.svg',['mobile-icon.svg','image/svg+xml']],['/mobile/sw.js',['mobile-sw.js','application/javascript; charset=utf-8']]]);
+ const mobileCSP="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'";
  function clean(){const t=now();for(const [k,v] of sessions)if(v<=t)sessions.delete(k);attempts=attempts.filter(a=>t-a<15*60000)}
  function auth(req){clean();const t=token(req);return /^[a-f0-9]{64}$/.test(t)?sessions.get(hash(t))??null:null}
  async function handle(req,res,u){
  const p=u.pathname,m=req.method;
- if(!['/','/login','/login-client.js','/terminal','/auth/login','/auth/logout','/auth/status','/progresso','/progress.js'].includes(p)&&!p.startsWith('/src/'))return false;
+ if(!['/','/login','/login-client.js','/terminal','/auth/login','/auth/logout','/auth/status','/progresso','/progress.js'].includes(p)&&!p.startsWith('/src/')&&!mobileAssets.has(p)&&p!=='/mobile/status')return false;
  try{
+ if(m==='GET'&&mobileAssets.has(p)){const [name,type]=mobileAssets.get(p);send(res,200,readFileSync(join(root,'core',name)),type,p==='/mobile/'?mobileCSP:undefined);return true}
  if(m==='GET'&&p==='/progresso'){send(res,200,readFileSync(join(root,'core/progress.html')),'text/html; charset=utf-8',"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src "+(localPreview===true?"'none'":"https://api.github.com")+"; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");return true}
  if(m==='GET'&&p==='/progress.js'){send(res,200,readFileSync(join(root,'core/progress.js')),'application/javascript; charset=utf-8');return true}
  if(m==='GET'&&(p==='/'||p==='/login')){send(res,200,shell,'text/html; charset=utf-8',shellCSP);return true}
@@ -35,6 +39,7 @@ export function createLogin(env,root,{now=Date.now,localPreview=false}={}){
  if(m==='POST'&&p==='/auth/logout'){if(req.headers.origin!==origin){send(res,403,{error:'origin'});return true}const t=token(req);if(t)sessions.delete(hash(t));setCookie(res,'',0);send(res,200,{ok:true});return true}
  const expires=auth(req);
  if(!expires){if(token(req))setCookie(res,'',0);send(res,401,{error:'login_required'});return true}
+ if(m==='GET'&&p==='/mobile/status'){send(res,200,projectMobileHealth(mobileHealth(),now()));return true}
  if(m==='GET'&&p==='/auth/status'){send(res,200,{ok:true,expires});return true}
  if(m==='GET'&&p==='/terminal'){send(res,200,terminal,'text/html; charset=utf-8',terminalPolicy);return true}
  if(m==='GET'&&/^\/src\/[a-zA-Z0-9_-]+\.(?:js|css)$/.test(p)){
