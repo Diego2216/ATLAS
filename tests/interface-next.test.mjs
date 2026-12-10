@@ -27,3 +27,20 @@ test('NEXT header, radar, market tape and palette expose presentation only',()=>
  for(const token of ['radarArcs[i].setAttribute','risk.match(','atlas:visual','demoRiskStatus','!isReal&&contractMatch','themeBtns','palette.showModal()'])assert.ok(adapter.includes(token),token);
  assert.doesNotMatch(adapter,/\bMath\.random\s*\(|\bfetch\s*\(|\bWebSocket\b/);
 });
+
+test('NEXT market cards do not depend on the legacy market card DOM',()=>{
+ assert.match(adapter,/marketGrid=E\('section','nx-market-grid'\)/);
+ assert.match(adapter,/marketGrid\.append\(target\)/);
+ assert.match(adapter,/marketGrid\.append\(qualityCard\)/);
+ assert.match(adapter,/status==='recente'/);
+ assert.match(adapter,/marketGrid\.hidden=pref\.legacy/);
+ assert.ok(css.includes('.nx-market-grid.nx-panel-on:not([hidden])'));
+});
+test('NEXT login Aurora is an inline presentation enhancement only',()=>{
+ const login=readFileSync(new URL('../core/login.html',import.meta.url),'utf8');
+ assert.match(login,/NEXT Aurora: visual-only login shell/);
+ assert.match(login,/id="login" method="post" action="\/auth\/login"/);
+ assert.match(login,/id="password" name="password" type="password"/);
+ assert.match(login,/src="\/login-client\.js" defer/);
+ assert.match(login,/prefers-reduced-motion:reduce/);
+});
