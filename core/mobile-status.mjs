@@ -13,11 +13,20 @@ function coverage(input,healthy){
  return {totalMarkets:seen.size,delayedMarkets:delayed,staleMarkets:stale,emptyMarkets:empty,recordedTicks:ticks,discontinuities:gaps};
 }
 const accountAvailability=()=>({status:'INDISPONÍVEL',reason:'Acesso exclusivamente consultivo ainda não homologado'});
+// Fixed codes only. No external messages, financial content or push delivery.
+function informationalNotices(p){
+ if(p.checkedAt===null||p.health!=='OBSERVADA')return [];
+ const notices=[{code:'observation_received',at:p.checkedAt}];
+ if(p.storage==='TEMPORÁRIO')notices.push({code:'temporary_storage',at:p.checkedAt});
+ if(p.coverage?.totalMarkets!==null&&Number.isSafeInteger(p.coverage?.totalMarkets)&&p.coverage.totalMarkets>0)notices.push({code:'coverage_available',at:p.checkedAt});
+ return notices;
+}
 export function projectMobileHealth(input,now=Date.now()){
  const valid=Number.isSafeInteger(now)&&now>0&&Number.isSafeInteger(input?.checkedAt)&&input.checkedAt>0&&input.checkedAt<=now&&now-input.checkedAt<=15000&&input.execution==='disabled'&&typeof input.healthy==='boolean';
- const base={schema:'atlas.mobile.health.v1',execution:'disabled',checkedAt:null,health:'NÃO CONFIRMADA',feed:'NÃO CONFIRMADO',storage:'NÃO CONFIRMADO',freshMarkets:null,coverage:coverage(null,false),account:accountAvailability()};
+ const base={schema:'atlas.mobile.health.v1',execution:'disabled',checkedAt:null,health:'NÃO CONFIRMADA',feed:'NÃO CONFIRMADO',storage:'NÃO CONFIRMADO',freshMarkets:null,coverage:coverage(null,false),account:accountAvailability(),notices:[]};
  if(!valid)return base;
  const markets=Array.isArray(input.markets)&&input.markets.length<=100?input.markets:null;
  const count=markets&&markets.every(m=>typeof m?.quality==='string')?markets.filter(m=>m.quality==='fresh').length:null;
- return {...base,checkedAt:input.checkedAt,health:input.healthy?'OBSERVADA':'FALHA',feed:input.healthy&&input.ready===true?'DISPONÍVEL':input.ready===false||!input.healthy?'INDISPONÍVEL':'NÃO CONFIRMADO',storage:input.storage==='ephemeral'?'TEMPORÁRIO':input.storage==='configured'?'CONFIGURADO':base.storage,freshMarkets:count,coverage:coverage(markets,input.healthy),account:accountAvailability()};
+ const result={...base,checkedAt:input.checkedAt,health:input.healthy?'OBSERVADA':'FALHA',feed:input.healthy&&input.ready===true?'DISPONÍVEL':input.ready===false||!input.healthy?'INDISPONÍVEL':'NÃO CONFIRMADO',storage:input.storage==='ephemeral'?'TEMPORÁRIO':input.storage==='configured'?'CONFIGURADO':base.storage,freshMarkets:count,coverage:coverage(markets,input.healthy),account:accountAvailability()};
+ return {...result,notices:informationalNotices(result)};
 }
