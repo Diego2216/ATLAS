@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {projectMobileHealth} from '../mobile-status.mjs';
+const now=20000,valid={checkedAt:19000,execution:'disabled',healthy:true,ready:true,storage:'ephemeral',markets:[{quality:'fresh',secret:'ignore'},{quality:'stale'}],account:'ignore',balance:100};
+test('observação e feed disponível',()=>{const p=projectMobileHealth(valid,now);assert.equal(p.health,'OBSERVADA');assert.equal(p.feed,'DISPONÍVEL')});
+test('contagem de mercados recentes',()=>assert.equal(projectMobileHealth(valid,now).freshMarkets,1));
+test('não propaga dados privados',()=>{const p=projectMobileHealth(valid,now);assert.equal(JSON.stringify(p).includes('ignore'),false);assert.equal(Object.hasOwn(p,'balance'),false)});
+test('amostra velha',()=>assert.equal(projectMobileHealth({...valid,checkedAt:1},now).checkedAt,null));
+test('amostra futura',()=>assert.equal(projectMobileHealth({...valid,checkedAt:now+1},now).checkedAt,null));
+test('execução habilitada não é aceita',()=>assert.equal(projectMobileHealth({...valid,execution:'enabled'},now).health,'NÃO CONFIRMADA'));
+test('falha técnica',()=>assert.equal(projectMobileHealth({...valid,healthy:false},now).feed,'INDISPONÍVEL'));
+test('readiness ausente',()=>assert.equal(projectMobileHealth({...valid,ready:undefined},now).feed,'NÃO CONFIRMADO'));
+test('mercados ausentes',()=>assert.equal(projectMobileHealth({...valid,markets:undefined},now).freshMarkets,null));
+test('armazenamento desconhecido',()=>assert.equal(projectMobileHealth({...valid,storage:'unknown'},now).storage,'NÃO CONFIRMADO'));
+test('entrada ausente',()=>{const p=projectMobileHealth(null,now);assert.equal(p.execution,'disabled');assert.equal(p.checkedAt,null)});
