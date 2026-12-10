@@ -48,13 +48,14 @@ const title=()=>views.find(v=>v[0]===current)?.[1]||'Command Center';
 function applyPrefs(){body.classList.toggle('nx-collapsed',pref.collapsed);root.dataset.nextTheme=pref.theme;themeSelect.value=pref.theme;collapse.setAttribute('aria-expanded',String(!pref.collapsed));save()}
 function paintView(){for(const [el,set] of map){const on=!pref.legacy&&set.has(current);el.classList.toggle('nx-panel-on',on);el.classList.toggle('nx-panel-off',!pref.legacy&&!on)}dashboard.hidden=pref.legacy;themePanel.hidden=pref.legacy;riskSummary.hidden=pref.legacy;health.hidden=pref.legacy;nav.hidden=pref.legacy;for(const [id,b] of navButtons){if(id===current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}if(!pref.legacy){put($('heading'),title());$('multimarket').classList.toggle('active',current==='markets')}}
 function setLegacy(v){pref.legacy=v;body.classList.toggle('nx-on',!v);toggle.textContent=v?'ATLAS NEXT':'Interface clássica';if(v){delete root.dataset.nextTheme;$('multimarket').classList.remove('active');put($('heading'),body.dataset.betaView==='analytics'?'Analítico':'Operação')}else applyPrefs();paintView();save()}
-function select(id){if(!views.some(v=>v[0]===id))return;current=id;if(pref.legacy)setLegacy(false);paintView();update();main.scrollIntoView({block:'start',behavior:'instant'})}
+function select(id){if(!views.some(v=>v[0]===id))return;current=id;if(pref.legacy)setLegacy(false);paintView();update();window.scrollTo({top:0,behavior:'auto'})}
+$('nav')?.addEventListener('click',()=>{if(!pref.legacy)setLegacy(true)},true);
 $('guideOpen')?.addEventListener('click',()=>{if(!pref.legacy)setLegacy(true)},true);
 document.addEventListener('keydown',e=>{if(pref.legacy||e.ctrlKey||e.metaKey||e.altKey||e.repeat||document.querySelector('dialog[open]')||e.target?.matches('input,textarea,select,[contenteditable],button'))return;const n=Number(e.key);if(Number.isInteger(n)&&n>=1&&n<=8){e.preventDefault();select(views[n-1][0])}});
 function update(){
 if(pref.legacy)return;
 const core=$('coreTopState')?.dataset.state==='ok',deriv=$('atlasDerivState')?.dataset.state==='on',git=$('atlasGitState')?.dataset.state==='on',vault=globalThis.AtlasVaultGithub?.unlocked?.()===true;
-const statuses=[[true,'Sessão do terminal'],[vault,vault?'Desbloqueado':'Bloqueado'],[deriv,val('atlasDerivState')],[git,val('atlasGitState')],[core,val('coreTopState')]];
+const statuses=[[true,'Terminal autenticado'],[vault,vault?'Desbloqueado':'Bloqueado'],[deriv,val('atlasDerivState')],[git,val('atlasGitState')],[core,val('coreTopState')]];
 statuses.forEach(([ok,label],i)=>{connections[i].dataset.ok=String(ok);put(connections[i],label)});
 const count=statuses.filter(x=>x[0]).length;ring.style.setProperty('--nx-ready',count*20+'%');put(readyTitle,count===5?'Conectado':'Atenção');put(readyCount,count+' de 5 estados confirmados');
 put(age,val('commandAge'));const isReal=body.dataset.accountMode==='real',r=globalThis.AtlasDemoRun?.diagnostic?.(),paper=$('opsStop')?.disabled===false;
