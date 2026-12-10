@@ -7,6 +7,7 @@ const NAME='autonomous.sqlite',SCHEMA='atlas.contingency.snapshot.v1';
 function directory(p){if(typeof p!=='string'||!isAbsolute(p))throw Error('Absolute directory required');const r=realpathSync(p);if(!statSync(r).isDirectory())throw Error('Directory required');return r;}
 function within(a,b){const r=relative(a,b);return r===''||(!isAbsolute(r)&&r!=='..'&&!r.startsWith('..'+sep));}
 function file(p){const s=lstatSync(p);if(!s.isFile()||s.isSymbolicLink())throw Error('Regular file required');return s;}
+function rejectSidecars(p){for(const suffix of ['-wal','-shm','-journal'])if(lstatSync(p+suffix,{throwIfNoEntry:false}))throw Error('Unexpected SQLite sidecar');}
 function digest(p){const fd=openSync(p,'r'),h=createHash('sha256'),buf=Buffer.alloc(65536);try{let n;while((n=readSync(fd,buf,0,buf.length,null))>0)h.update(buf.subarray(0,n));return h.digest('hex');}finally{closeSync(fd);}}
 function sync(p){const fd=openSync(p,'r');try{fsyncSync(fd);}finally{closeSync(fd);}}
 function inspect(p){
@@ -24,8 +25,9 @@ export function verifyContingencySnapshot(dir){
  const root=directory(dir),mp=join(root,'manifest.json'),p=join(root,NAME);
  if(file(mp).size>16384)throw Error('Manifest too large');const m=JSON.parse(readFileSync(mp,'utf8'));
  if(m?.schema!==SCHEMA||m.file!==NAME||!Number.isSafeInteger(m.createdAt)||m.createdAt<=0||!Number.isSafeInteger(m.bytes)||m.bytes<=0||typeof m.sha256!=='string'||!/^[a-f0-9]{64}$/.test(m.sha256))throw Error('Invalid manifest');
+ rejectSidecars(p);
  if(file(p).size!==m.bytes||digest(p)!==m.sha256)throw Error('Snapshot digest mismatch');
- const summary=inspect(p);for(const k of Object.keys(summary))if(summary[k]!==m.summary?.[k])throw Error('Snapshot summary mismatch');
+ const summary=inspect(p);rejectSidecars(p);for(const k of Object.keys(summary))if(summary[k]!==m.summary?.[k])throw Error('Snapshot summary mismatch');
  return {schema:SCHEMA,state:'VERIFIED_COPY',createdAt:m.createdAt,summary,execution:'disabled',canPromote:false,canResume:false};
 }
 export function createContingencySnapshot(primaryDir,secondaryDir,{clock=Date.now}={}){
