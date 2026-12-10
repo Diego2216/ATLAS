@@ -182,3 +182,51 @@ html.compact .atlas-beta.nx-on .nx-card,html.compact .atlas-beta.nx-on .panel{pa
 @media(max-width:1250px){.atlas-beta.nx-on .nx-market-grid.nx-panel-on:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.atlas-beta.nx-on .nx-market-grid.nx-panel-on:not([hidden]){grid-template-columns:minmax(0,1fr)}.atlas-beta.nx-on > header > :is(button,a,select,.tag){height:auto;min-height:36px}}
 @media(prefers-reduced-motion:reduce){.nx-on *, .nx-on *::before,.nx-on *::after{animation:none!important;transition:none!important}}
+
+/* Round 04: research, operational review, performance, risk and system diagnostics. */
+.nx-lab-grid[hidden],.nx-risk-grid[hidden]{display:none!important}
+.atlas-beta.nx-on .nx-lab-grid.nx-panel-on:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.nx-lab-grid .nx-matrix-card{grid-row:span 2}
+.nx-heatmap{display:grid;gap:3px;width:100%;max-width:680px;margin:12px auto}
+.nx-heat-row{display:grid;grid-template-columns:24px repeat(10,minmax(0,1fr));gap:3px}
+.nx-heat-cell,.nx-heat-label{display:grid;place-items:center;min-width:0;aspect-ratio:1.18;font:500 clamp(10px,.8vw,14px) ui-monospace,monospace}
+.nx-heat-label{color:var(--nx-muted);aspect-ratio:auto;font-size:11px}
+.nx-heat-cell{background:rgba(var(--nx-rgb),var(--nx-heat,0));border:1px solid var(--nx-edge);border-radius:2px;transition:background-color .25s var(--nx-ease)}
+.nx-heat-cell:hover{border-color:var(--nx-accent)}
+.nx-compare-chart{display:block;width:100%;height:clamp(130px,15vw,220px);margin:10px 0}
+.nx-compare-chart rect{transition:height .24s var(--nx-ease),y .24s var(--nx-ease)}
+.nx-demo-review .nx-status-row:last-of-type{border-color:var(--nx-edge)}
+.atlas-beta.nx-on[data-nx-view=demo] #betaWorkspace.nx-panel-on{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.atlas-beta.nx-on[data-nx-view=demo] .demo-run{margin:0;border-color:var(--nx-edge)}
+.atlas-beta.nx-on[data-nx-view=demo] .demo-run .demo-confirm{border:1px solid var(--nx-edge);padding:12px;line-height:1.45;border-radius:3px}
+.atlas-beta.nx-on[data-nx-view=demo] .demo-run .demo-confirm input{width:18px;height:18px;flex:none;accent-color:var(--nx-accent)}
+.atlas-beta.nx-on[data-nx-view=demo] .demo-run .gate{min-height:34px;padding:9px 12px;line-height:1.4}
+.atlas-beta.nx-on[data-nx-view=demo] .demo-run .metric b{font-size:clamp(15px,1.6vw,24px)}
+.atlas-beta.nx-on[data-nx-view=demo] #demoRunStart,.atlas-beta.nx-on[data-nx-view=demo] #demoRunStop{min-height:44px}
+.atlas-beta.nx-on .nx-risk-grid.nx-panel-on:not([hidden]){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nx-risk-ring-card{text-align:center}.nx-risk-ring-card h2{text-align:left}.nx-risk-ring{display:block;width:min(210px,100%);margin:4px auto;color:var(--nx-text)}
+.nx-risk-arc{transition:stroke-dasharray .4s var(--nx-ease),stroke .2s;filter:drop-shadow(0 0 4px rgba(var(--nx-rgb),.2))}
+.nx-risk-ring-card p{min-height:20px}
+.nx-perf-area{fill:var(--nx-accent);opacity:.13}.nx-draw-card .nx-performance-chart{height:clamp(130px,17vw,210px)}
+.nx-on .nx-perf-stats .nx-status-row b{font:500 18px ui-monospace,monospace}
+.nx-on #atlasLedgerPanel .metricgrid{gap:10px}.nx-on #atlasLedgerPanel .metric b{font-size:clamp(15px,1.4vw,23px)}
+.nx-on #demoHistoryRows .listrow{padding:9px 4px;gap:12px}
+.nx-on #demoHistoryRows .listrow b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.nx-on #auditList{max-height:320px}
+.nx-on #qualityRows table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:11px}
+.nx-on #qualityRows th,.nx-on #qualityRows td{padding:8px 6px;border-bottom:1px solid var(--nx-edge);text-align:left}
+.nx-on #qualityRows{overflow:auto}
+@media(min-width:1251px){
+ .atlas-beta.nx-on[data-nx-view=health] .main,.atlas-beta.nx-on[data-nx-view=performance] .main{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+ .atlas-beta.nx-on:is([data-nx-view=health],[data-nx-view=performance]) .main>*{grid-column:1/-1}
+ .atlas-beta.nx-on[data-nx-view=health] .main>.nx-health-status{grid-column:1}
+ .atlas-beta.nx-on[data-nx-view=health] .main>.nx-card:not(.nx-health-status){grid-column:2}
+ .atlas-beta.nx-on[data-nx-view=health] .main>#atlasCorePanel{grid-column:3}
+ .atlas-beta.nx-on[data-nx-view=health] .main>#audit{grid-column:1/-1}
+ .atlas-beta.nx-on[data-nx-view=performance] .main>.nx-card:not(.nx-perf-stats):not(.nx-draw-card){grid-column:1/3}
+ .atlas-beta.nx-on[data-nx-view=performance] .main>.nx-perf-stats{grid-column:3}
+ .atlas-beta.nx-on[data-nx-view=performance] .main>.nx-draw-card{grid-column:1/-1}
+}
+@media(max-width:1000px){.atlas-beta.nx-on[data-nx-view=demo] #betaWorkspace.nx-panel-on{grid-template-columns:minmax(0,1fr)}.atlas-beta.nx-on .nx-lab-grid.nx-panel-on:not([hidden]){grid-template-columns:minmax(0,1fr)}.nx-lab-grid .nx-matrix-card{grid-row:auto}}
+@media(max-width:620px){.atlas-beta.nx-on .nx-risk-grid.nx-panel-on:not([hidden]){grid-template-columns:1fr}.nx-heat-row{grid-template-columns:16px repeat(10,minmax(0,1fr));gap:2px}.nx-heat-cell{font-size:10px}.nx-on #demoHistoryRows .listrow{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.nx-on *, .nx-on *::before,.nx-on *::after{animation:none!important;transition:none!important}}
