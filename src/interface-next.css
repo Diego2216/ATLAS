@@ -64,3 +64,10 @@ html.no-motion .nx-on *,html.ui-eco .nx-on *{animation:none!important;transition
 .nx-on .nx-panel-on#quality .scroll{max-height:500px}
 .nx-on .nx-panel-on#matrix{max-width:100%}
 .nx-on .nx-status-row:last-child{border-bottom:0}
+
+.nx-on .nx-distribution{display:block;width:min(220px,100%);margin:0 auto;color:var(--nx-muted)}
+.nx-on .nx-distribution line{transition:x2 220ms ease-out}
+.nx-on .nx-market-overview{grid-row:span 2}
+.nx-on #mmCards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:1250px){.nx-on #mmCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.nx-on #mmCards{grid-template-columns:1fr}}
