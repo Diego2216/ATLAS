@@ -20,3 +20,10 @@ test('NEXT adapter syntax, element references and theme declarations',()=>{
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
  assert.doesNotMatch(adapter,/\bfetch\s*\(|\.request\s*\(|\bWebSocket\b|demoRunStart[^;\n]*\.click\s*\(/);
 });
+
+test('NEXT header, radar, market tape and palette expose presentation only',()=>{
+ for(const token of ['--nx-control-h:36px','.nx-radar-arc[data-ok=true]','.nx-ticker','.nx-palette','.nx-view-enter','grid-template-areas:"ready state markets markets" "ready dist risk action"'])assert.ok(css.includes(token),token);
+ for(const label of ['Command Center','Market Intelligence','Strategy Lab','Demo Control','Performance','Risk Center','System Health','Settings'])assert.ok(adapter.includes(label),label);
+ for(const token of ['radarArcs[i].setAttribute','risk.match(','atlas:visual','demoRiskStatus','!isReal&&contractMatch','themeBtns','palette.showModal()'])assert.ok(adapter.includes(token),token);
+ assert.doesNotMatch(adapter,/\bMath\.random\s*\(|\bfetch\s*\(|\bWebSocket\b/);
+});
