@@ -1,0 +1,27 @@
+{
+  "schema": "atlas.candidate.manifest.v1",
+  "sourceCommit": "8f013084ed085e12e463f77fee171e95a0283a68",
+  "files": {
+    "core/Dockerfile": "fec5716ec827e0d5f99c51590c3b7cfc6c6659b9",
+    "core/store.mjs": "f6afd14680947c325c180d1c6fc73cc1c93850eb",
+    "core/readiness.mjs": "3bc880046b5b0d5a56f3bf177f52a9fedcbff077",
+    "core/technical-service-state.mjs": "eede099db3f041931fdee5385dccdedabb2b625c",
+    "core/server.mjs": "df62576a94bc447120faecee8b1b2d446eae5595",
+    "core/login.mjs": "3fb3deb51d036e96f03a89c446366302b64cd6ef",
+    "core/candidate-entry.mjs": "2155bcf95497e744d3f93ed251705149b9a6ecae",
+    "core/progress.html": "5f1ad17e3edf1b70c654c911cd8ef2b6c0188457",
+    "core/progress.js": "b810c3be0edf5b975775eaaf3da1ad7877b6eced",
+    "core/mobile.html": "214acbd10a1bfcff7a83f1d14c3de96bd8591aba",
+    "core/mobile-client.js": "448ad07ae12780c05252b6520e69ab429350b1e1",
+    "core/mobile-status.mjs": "d8492d2ddb4384587b01b905ad7bbb9ba898827d",
+    "core/mobile-history.mjs": "ed5c1dea1b53ca9beb1ce5927325eb90687bd97a",
+    "core/public-collector-control.mjs": "218488b6a5b7961648a418f78dda2ce543acf29c",
+    "core/public-collector-control-file.mjs": "eb16fec0abb128e44377c38c925a56392cb5ae45",
+    "core/mobile-recovery.mjs": "cd6ad1a729012009b02af7102eac7f8bd0e67c1f",
+    "core/mobile-manifest.webmanifest": "abe923adca7d57ada54c20d9ecfedc293a88c366",
+    "core/mobile-icon.svg": "e642aeab482bd5010b6d2a2110cd7be09cde1722",
+    "core/mobile-sw.js": "42afed840c52813060a3e7942fe17e1212f7495b",
+    "src/deriv-config.js": "76652cc090332f54e39402114454e90654f6270c",
+    "src/public-feed.js": "06a8bd379c6a7ba888f65d07e9e06f0e65a0bbd1"
+  }
+}
