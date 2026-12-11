@@ -1,0 +1,18 @@
+{
+  "schema": "atlas.candidate.gates.v1",
+  "revision": "7dad950b3365968093cd5e597749ff7f6d664d51",
+  "gates": {
+    "source_manifest": {"state":"verified","evidence":"Lote 13: 21/21 identificadores Git blob coincidentes na revisao fixada, consulta remota."},
+    "local_manifest": {"state":"pending","evidence":"Lote 12: copia parcial 5/21; lote 13 sem checkout integral."},
+    "core_regression": {"state":"pending","evidence":"Suites parciais anteriores; regressao integral apos quarentena ainda nao executada."},
+    "image_build": {"state":"pending","evidence":"Docker e Podman indisponiveis no ambiente local."},
+    "image_inventory": {"state":"pending","evidence":"Inspecao estatica do Dockerfile nao comprova conteudo da imagem."},
+    "isolated_runtime": {"state":"pending","evidence":"Processo Core completo com pacote reduzido ainda nao validado."},
+    "browser_mobile": {"state":"pending","evidence":"Navegador bloqueado no lote 08; homologacao visual pendente."},
+    "tls_session": {"state":"pending","evidence":"HTTP local com cookie manual nao comprova TLS e sessao real no navegador."},
+    "volume_recovery": {"state":"pending","evidence":"Backup isolado historico; volume existente e migracao nao homologados."},
+    "uptime_24h": {"state":"pending","evidence":"Sem observacao de 24 horas da candidata isolada."},
+    "uptime_7d": {"state":"pending","evidence":"Sem observacao de sete dias da candidata isolada."},
+    "security_review": {"state":"pending","evidence":"Auditoria integral de seguranca e conformidade nao concluida."}
+  }
+}
