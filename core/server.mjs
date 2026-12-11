@@ -5,6 +5,7 @@ import { createAdmin } from './admin.mjs';
 import { createLogin } from './login.mjs';
 import { createCollectorStopControl } from './public-collector-control.mjs';
 import { collectorControlFile } from './public-collector-control-file.mjs';
+import { assessTechnicalRecovery } from './mobile-recovery.mjs';
 import { feedReady } from './readiness.mjs';
 import { fileURLToPath } from 'node:url';
 import '../src/deriv-config.js';
@@ -29,7 +30,7 @@ function allowed(req){const a=req.headers.authorization;if(typeof a!=='string'||
 function json(res,code,body){const data=JSON.stringify(body);res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"});res.end(data)}
 function snapshot(){const markets=store.status();return{phase:feed.phase,rtt:feed.rtt,ready:feedReady({healthy:!fault,phase:feed.phase,markets}),markets,execution:'disabled',storage:'sqlite',retention}}
 const admin=preview?null:createAdmin({dir,env,snapshot});
-const login=createLogin(env,fileURLToPath(new URL('../',import.meta.url)),{mobileHealth:publicHealth,mobileHistory:()=>fault?null:store.events(50),mobileControl:()=>collectorControl.snapshot(),mobileStop:action=>collectorControl.request(action)});
+const login=createLogin(env,fileURLToPath(new URL('../',import.meta.url)),{mobileHealth:publicHealth,mobileHistory:()=>fault?null:store.events(50),mobileControl:()=>collectorControl.snapshot(),mobileStop:action=>collectorControl.request(action),mobileRecovery:()=>assessTechnicalRecovery({control:collectorControl.snapshot(),healthy:!fault,preview,closing,observedStopped:feed.wanted===false&&feed.ws===null&&feed.retryTimer===null})});
 const FRONT_ORIGIN='https://atlas-synthetic-intelligence.onrender.com';
 function publicHealth(){const markets=preview?store.status():[];return{service:'atlas-core',version:'0.6.1-preview',healthy:!fault,execution:'disabled',storage:preview?'ephemeral':'configured',checkedAt:Date.now(),...(preview?{phase:feed.phase,ready:feedReady({healthy:!fault,phase:feed.phase,markets}),markets:markets.map(m=>({market:m.market,count:m.count,quality:m.quality,gaps:m.gaps,age:m.age}))}:{})}}
 const server=createServer(async(req,res)=>{
