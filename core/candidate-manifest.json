@@ -1,6 +1,6 @@
 {
   "schema": "atlas.candidate.manifest.v1",
-  "sourceCommit": "8f013084ed085e12e463f77fee171e95a0283a68",
+  "sourceCommit": "78772d4881a6c01d6dd4af26e90322a1b26ce0f4",
   "files": {
     "core/Dockerfile": "fec5716ec827e0d5f99c51590c3b7cfc6c6659b9",
     "core/store.mjs": "f6afd14680947c325c180d1c6fc73cc1c93850eb",
@@ -13,7 +13,7 @@
     "core/progress.js": "b810c3be0edf5b975775eaaf3da1ad7877b6eced",
     "core/mobile.html": "214acbd10a1bfcff7a83f1d14c3de96bd8591aba",
     "core/mobile-client.js": "448ad07ae12780c05252b6520e69ab429350b1e1",
-    "core/mobile-status.mjs": "d8492d2ddb4384587b01b905ad7bbb9ba898827d",
+    "core/mobile-status.mjs": "61263e7e183732408f8be0dee3b9736b4611e9a2",
     "core/mobile-history.mjs": "ed5c1dea1b53ca9beb1ce5927325eb90687bd97a",
     "core/public-collector-control.mjs": "218488b6a5b7961648a418f78dda2ce543acf29c",
     "core/public-collector-control-file.mjs": "eb16fec0abb128e44377c38c925a56392cb5ae45",
