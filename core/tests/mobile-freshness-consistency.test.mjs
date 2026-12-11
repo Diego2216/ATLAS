@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {projectMobileHealth} from '../mobile-status.mjs';
+const now=20000,a={market:'A',quality:'fresh',count:12,gaps:2},b={market:'B',quality:'stale',count:1,gaps:0};
+const base={checkedAt:19000,execution:'disabled',healthy:true,ready:false,storage:'ephemeral',markets:[a,b]};
+const project=(changes={})=>projectMobileHealth({...base,...changes},now);
+test('validated coverage determines the recent count',()=>{const p=project();assert.equal(p.freshMarkets,1);assert.equal(p.coverage.totalMarkets,2)});
+test('duplicate sources cannot produce a recent count',()=>assert.equal(project({markets:[a,a]}).freshMarkets,null));
+test('failed Core cannot produce a recent count',()=>assert.equal(project({healthy:false}).freshMarkets,null));
+test('incomplete or empty input cannot produce a recent count',()=>{for(const markets of [[],[{quality:'fresh'}],null,[{...a,count:-1}],[a,{...b,quality:'unknown'}]])assert.equal(project({markets}).freshMarkets,null)});
+test('validated stale and empty sources correctly produce zero',()=>assert.equal(project({markets:[b,{market:'C',quality:'empty',count:0,gaps:0}]}).freshMarkets,0));
+test('expired or incompatible observations remain unknown',()=>{assert.equal(project({checkedAt:1}).freshMarkets,null);assert.equal(project({execution:'enabled'}).freshMarkets,null)});
