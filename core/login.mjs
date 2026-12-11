@@ -27,7 +27,7 @@ export function createLogin(env,root,{now=Date.now,localPreview=false,mobileHeal
  function auth(req){clean();const t=token(req);return /^[a-f0-9]{64}$/.test(t)?sessions.get(hash(t))??null:null}
  async function handle(req,res,u){
  const p=u.pathname,m=req.method;
- if(!['/','/login','/login-client.js','/terminal','/auth/login','/auth/logout','/auth/status','/progresso','/progress.js'].includes(p)&&!p.startsWith('/src/')&&!mobileAssets.has(p)&&p!=='/mobile/status'&&p!=='/mobile/history'&&p!=='/mobile/control')return false;
+ if(!['/','/login','/login-client.js','/terminal','/auth/login','/auth/logout','/auth/status','/progresso','/progress.js'].includes(p)&&!p.startsWith('/src/')&&!mobileAssets.has(p)&&p!=='/mobile/status'&&p!=='/mobile/history'&&p!=='/mobile/control'&&p!=='/mobile/queries')return false;
  try{
  if(m==='GET'&&mobileAssets.has(p)){const [name,type]=mobileAssets.get(p);send(res,200,readFileSync(join(root,'core',name)),type,p==='/mobile/'?mobileCSP:undefined);return true}
  if(m==='GET'&&p==='/progresso'){send(res,200,readFileSync(join(root,'core/progress.html')),'text/html; charset=utf-8',"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src "+(localPreview===true?"'none'":"https://api.github.com")+"; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");return true}
@@ -40,6 +40,11 @@ export function createLogin(env,root,{now=Date.now,localPreview=false,mobileHeal
  if(m==='POST'&&p==='/auth/logout'){if(req.headers.origin!==origin){send(res,403,{error:'origin'});return true}const t=token(req);if(t)sessions.delete(hash(t));setCookie(res,'',0);send(res,200,{ok:true});return true}
  const expires=auth(req);
  if(!expires){if(token(req))setCookie(res,'',0);send(res,401,{error:'login_required'});return true}
+ if(p==='/mobile/queries'){
+  if(m!=='GET'){res.setHeader('Allow','GET');send(res,405,{error:'method'});return true}
+  if(u.search){send(res,400,{error:'invalid_query'});return true}
+  send(res,200,{schema:'atlas.mobile.queries.v1',execution:'disabled',queries:[{id:'health',path:'/mobile/status'},{id:'history',path:'/mobile/history'}],accountAccess:false});return true
+ }
  if(m==='GET'&&p==='/mobile/status'){send(res,200,{...projectMobileHealth(mobileHealth(),now()),control:mobileControl(),recovery:mobileRecovery()});return true}
  if(p==='/mobile/control'){
   if(m!=='POST'){res.setHeader('Allow','POST');send(res,405,{error:'method'});return true}
