@@ -42,7 +42,8 @@ export function projectMobileHealth(input,now=Date.now()){
  const base={schema:'atlas.mobile.health.v1',execution:'disabled',checkedAt:null,health:'NÃO CONFIRMADA',feed:'NÃO CONFIRMADO',storage:'NÃO CONFIRMADO',freshMarkets:null,coverage:coverage(null,false),account:accountAvailability(),notices:[]};
  if(!valid)return {...base,alerts:technicalAlerts(base)};
  const markets=Array.isArray(input.markets)&&input.markets.length<=100?input.markets:null;
- const count=markets&&markets.every(m=>typeof m?.quality==='string')?markets.filter(m=>m.quality==='fresh').length:null;
- const result={...base,checkedAt:input.checkedAt,health:input.healthy?'OBSERVADA':'FALHA',feed:input.healthy&&input.ready===true?'DISPONÍVEL':input.ready===false||!input.healthy?'INDISPONÍVEL':'NÃO CONFIRMADO',storage:input.storage==='ephemeral'?'TEMPORÁRIO':input.storage==='configured'?'CONFIGURADO':base.storage,freshMarkets:count,coverage:coverage(markets,input.healthy),account:accountAvailability()};
+ const totals=coverage(markets,input.healthy);
+ const count=totals.totalMarkets===null?null:totals.totalMarkets-totals.delayedMarkets-totals.staleMarkets-totals.emptyMarkets;
+ const result={...base,checkedAt:input.checkedAt,health:input.healthy?'OBSERVADA':'FALHA',feed:input.healthy&&input.ready===true?'DISPONÍVEL':input.ready===false||!input.healthy?'INDISPONÍVEL':'NÃO CONFIRMADO',storage:input.storage==='ephemeral'?'TEMPORÁRIO':input.storage==='configured'?'CONFIGURADO':base.storage,freshMarkets:count,coverage:totals,account:accountAvailability()};
  return {...result,notices:informationalNotices(result),alerts:technicalAlerts(result)};
 }
