@@ -49,7 +49,7 @@ function renderAlerts(x,now=Date.now()){
 }
 function expireObservation(g){
  if(g!==generation)return;
- renderRecovery(null);
+ renderRecovery(null);renderControl(null);
  clearNotices();clearAlerts();
  for(const id of ['health','feed','storage','markets','coverageTotal','coverageDelayed','coverageStale','coverageEmpty','coverageTicks','coverageGaps'])$(id).textContent='—';
  $('noticesStatus').textContent='Observação expirada. Atualize o painel.';
@@ -67,7 +67,7 @@ async function stopCollector(action){
  const g=++generation;busy=true;clearTimeout(observationTimer);$('pauseCollector').disabled=true;$('emergencyCollector').disabled=true;
  try{const r=await request('/mobile/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,confirm:true})});
   if(g!==generation)return;if(r.status===401||r.status===403){clear();msg('Sessão ou autorização não confirmada.');return}
-  const x=await r.json();if(g!==generation||document.hidden)return;renderControl(x.control);expireObservation(g);
+  const x=await r.json();if(g!==generation||document.hidden)return;expireObservation(g);
   msg(r.ok&&x.control?.persisted===true&&x.control?.stopConfirmed===true?'Parada técnica confirmada pelo servidor.':'Parada ou persistência não confirmada. Atualize o painel.');
  }catch{if(g===generation){renderControl(null);expireObservation(g);msg('Comando não confirmado. Atualize o painel.')}}finally{if(g===generation)busy=false}
 }
