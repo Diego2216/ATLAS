@@ -14,7 +14,7 @@ function send(res,code,body,type='application/json; charset=utf-8',csp="default-
 async function body(req){if(!/^application\/json(?:\s*;.*)?$/i.test(req.headers['content-type']??''))throw Error('JSON required');const parts=[];let n=0;for await(const x of req){n+=x.length;if(n>4096){req.destroy();throw Error('Request too large')}parts.push(x)}return JSON.parse(Buffer.concat(parts).toString('utf8'))}
 const shellCSP="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'";
 const terminalCSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data: https:; connect-src 'self' https://api.derivws.com wss://api.derivws.com https://api.github.com https://atlas-core-preview.onrender.com; frame-ancestors 'self'; object-src 'none'; form-action 'self'; base-uri 'self'";
-export function createLogin(env,root,{now=Date.now,localPreview=false,mobileHealth=()=>null,mobileHistory=()=>null,mobileControl=()=>null,mobileStop=null}={}){
+export function createLogin(env,root,{now=Date.now,localPreview=false,mobileHealth=()=>null,mobileHistory=()=>null,mobileControl=()=>null,mobileStop=null,mobileRecovery=()=>null}={}){
  const origin=localPreview===true?'http://127.0.0.1:8765':productionOrigin;
  const terminalPolicy=localPreview===true?"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; object-src 'none'; form-action 'self'; base-uri 'self'":terminalCSP;
  if(!env.ATLAS_LOGIN_EMAIL&&!env.ATLAS_LOGIN_PASSWORD_HASH)return null;
@@ -40,7 +40,7 @@ export function createLogin(env,root,{now=Date.now,localPreview=false,mobileHeal
  if(m==='POST'&&p==='/auth/logout'){if(req.headers.origin!==origin){send(res,403,{error:'origin'});return true}const t=token(req);if(t)sessions.delete(hash(t));setCookie(res,'',0);send(res,200,{ok:true});return true}
  const expires=auth(req);
  if(!expires){if(token(req))setCookie(res,'',0);send(res,401,{error:'login_required'});return true}
- if(m==='GET'&&p==='/mobile/status'){send(res,200,{...projectMobileHealth(mobileHealth(),now()),control:mobileControl()});return true}
+ if(m==='GET'&&p==='/mobile/status'){send(res,200,{...projectMobileHealth(mobileHealth(),now()),control:mobileControl(),recovery:mobileRecovery()});return true}
  if(p==='/mobile/control'){
   if(m!=='POST'){res.setHeader('Allow','POST');send(res,405,{error:'method'});return true}
   if(req.headers.origin!==origin){send(res,403,{error:'origin'});return true}
