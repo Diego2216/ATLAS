@@ -1,56 +1,56 @@
 {
   "schema": "atlas.candidate.gates.v1",
-  "revision": "7dad950b3365968093cd5e597749ff7f6d664d51",
+  "revision": "78772d4881a6c01d6dd4af26e90322a1b26ce0f4",
   "gates": {
     "source_manifest": {
       "state": "verified",
-      "evidence": "Lote 13: 21/21 identificadores Git blob coincidentes na revisao fixada, consulta remota."
+      "evidence": "Lote 27: 21/21 Git blobs coincidentes na revisao corrigida, via Contents API."
     },
     "local_manifest": {
-      "state": "verified",
-      "evidence": "Lote 18: copia local completa 21/21 bytes com Git blob coincidente; verify-candidate.mjs exit 0."
+      "state": "pending",
+      "evidence": "Lote 27: runtime alterado; copia integral local da nova revisao ainda nao verificada. Evidencia lote 18 pertence a revisao anterior."
     },
     "core_regression": {
       "state": "pending",
-      "evidence": "Lote 22: 81/81 casos aprovados em 20 arquivos de teste, manifesto 21/21. Inclui teste HTTPS local com Core real e proxy temporario. Inventario integral e CI historico pendentes."
+      "evidence": "Lote 27: 17/17 testes focados aprovados, seis novos; tres novos testes falharam antes da correcao. Regressao integral e CI pendentes."
     },
     "image_build": {
       "state": "pending",
-      "evidence": "Docker e Podman indisponiveis no ambiente local."
+      "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
     },
     "image_inventory": {
       "state": "pending",
-      "evidence": "Inspecao estatica do Dockerfile nao comprova conteudo da imagem."
+      "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
     },
     "isolated_runtime": {
-      "state": "verified",
-      "evidence": "Lote 18: smoke-candidate.mjs sobre pacote reduzido 21/21, 6/6 casos aprovados; mais 1/1 quarentena em copia completa. HTTP local, SQLite temporario, coleta pausada, sem placeholders. Nao equivale a imagem Docker ou navegador."
+      "state": "pending",
+      "evidence": "Lote 27: runtime alterado; smoke integral deve ser reexecutado na nova revisao."
     },
     "browser_mobile": {
       "state": "pending",
-      "evidence": "Lote 21: oito casos de ciclo de sessao/observacao executados em VM Node com DOM, fetch e temporizadores simulados; navegador bloqueado no lote 08, homologacao visual e PWA real pendentes."
+      "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
     },
     "tls_session": {
       "state": "pending",
-      "evidence": "Lote 22: HTTPS local com certificado efemero explicitamente confiado, validacao de nome e cadeia, TLS 1.2 ou 1.3, cookie e revogacao confirmados por cliente Node. Origin e Cookie inseridos manualmente; navegador e TLS hospedado pendentes."
+      "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
     },
     "volume_recovery": {
       "state": "pending",
-      "evidence": "Backup isolado historico; volume existente e migracao nao homologados."
+      "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
     },
     "uptime_24h": {
       "state": "pending",
-      "evidence": "Sem observacao de 24 horas da candidata isolada."
+      "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
     },
     "uptime_7d": {
       "state": "pending",
-      "evidence": "Sem observacao de sete dias da candidata isolada."
+      "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
     },
     "security_review": {
       "state": "pending",
-      "evidence": "Auditoria integral de seguranca e conformidade nao concluida."
+      "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
     }
   },
-  "manifestSourceCommit": "8f013084ed085e12e463f77fee171e95a0283a68",
-  "manifestBlob": "6edde4a6b54e356712e4a756f3e4806995911916"
+  "manifestSourceCommit": "78772d4881a6c01d6dd4af26e90322a1b26ce0f4",
+  "manifestBlob": "e8422a479cd1569cb67bdb2de50aa6b90436a4a5"
 }
