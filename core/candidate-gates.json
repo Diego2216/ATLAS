@@ -50,5 +50,7 @@
       "state": "pending",
       "evidence": "Auditoria integral de seguranca e conformidade nao concluida."
     }
-  }
+  },
+  "manifestSourceCommit": "8f013084ed085e12e463f77fee171e95a0283a68",
+  "manifestBlob": "6edde4a6b54e356712e4a756f3e4806995911916"
 }
