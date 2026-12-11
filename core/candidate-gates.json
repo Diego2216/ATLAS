@@ -12,7 +12,7 @@
     },
     "core_regression": {
       "state": "pending",
-      "evidence": "Lote 21: 80/80 casos aprovados em 19 arquivos locais, runtime 21/21. Inclui quatro testes adicionais de observacao e sessao Mobile; inventario integral e CI historico pendentes."
+      "evidence": "Lote 22: 81/81 casos aprovados em 20 arquivos de teste, manifesto 21/21. Inclui teste HTTPS local com Core real e proxy temporario. Inventario integral e CI historico pendentes."
     },
     "image_build": {
       "state": "pending",
@@ -32,7 +32,7 @@
     },
     "tls_session": {
       "state": "pending",
-      "evidence": "HTTP local com cookie manual nao comprova TLS e sessao real no navegador."
+      "evidence": "Lote 22: HTTPS local com certificado efemero explicitamente confiado, validacao de nome e cadeia, TLS 1.2 ou 1.3, cookie e revogacao confirmados por cliente Node. Origin e Cookie inseridos manualmente; navegador e TLS hospedado pendentes."
     },
     "volume_recovery": {
       "state": "pending",
