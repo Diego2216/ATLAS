@@ -3,6 +3,8 @@ import { randomUUID,randomBytes,createHash,timingSafeEqual } from 'node:crypto';
 import { openStore,MARKETS } from './store.mjs';
 import { createAdmin } from './admin.mjs';
 import { createLogin } from './login.mjs';
+import { createCollectorStopControl } from './public-collector-control.mjs';
+import { collectorControlFile } from './public-collector-control-file.mjs';
 import { feedReady } from './readiness.mjs';
 import { fileURLToPath } from 'node:url';
 import '../src/deriv-config.js';
@@ -19,13 +21,15 @@ const feed=new globalThis.AtlasPublicFeed(MARKETS,{onStatus(label){
  if(lastPhase!==feed.phase||lastLabel!==label){lastPhase=feed.phase;lastLabel=label;log('feed_state',null,safeLabel(label));}
  if(feed.phase==='idle'&&!feed.wanted)retryAt=Date.now()+60000;
 },onTick(t){
- if(closing||fault)return;try{const x=store.record(t,session,feed.gen);if(!x.accepted&&Date.now()-lastRejectedLog>10000){lastRejectedLog=Date.now();log('tick_rejected',t.symbol,x.reason)}}catch{fail()}
+ if(closing||fault||!collectorControl.canCollect())return;try{const x=store.record(t,session,feed.gen);if(!x.accepted&&Date.now()-lastRejectedLog>10000){lastRejectedLog=Date.now();log('tick_rejected',t.symbol,x.reason)}}catch{fail()}
 }});
+const collectorControl=createCollectorStopControl({...collectorControlFile(dir),stop:()=>{feed.stop();return feed.wanted===false&&feed.ws===null&&feed.retryTimer===null}});
+collectorControl.confirmStopped();
 function allowed(req){const a=req.headers.authorization;if(typeof a!=='string'||a.length>1024||!a.startsWith('Bearer '))return false;return timingSafeEqual(digest(a.slice(7)),expected)}
 function json(res,code,body){const data=JSON.stringify(body);res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"});res.end(data)}
 function snapshot(){const markets=store.status();return{phase:feed.phase,rtt:feed.rtt,ready:feedReady({healthy:!fault,phase:feed.phase,markets}),markets,execution:'disabled',storage:'sqlite',retention}}
 const admin=preview?null:createAdmin({dir,env,snapshot});
-const login=createLogin(env,fileURLToPath(new URL('../',import.meta.url)),{mobileHealth:publicHealth,mobileHistory:()=>fault?null:store.events(50)});
+const login=createLogin(env,fileURLToPath(new URL('../',import.meta.url)),{mobileHealth:publicHealth,mobileHistory:()=>fault?null:store.events(50),mobileControl:()=>collectorControl.snapshot(),mobileStop:action=>collectorControl.request(action)});
 const FRONT_ORIGIN='https://atlas-synthetic-intelligence.onrender.com';
 function publicHealth(){const markets=preview?store.status():[];return{service:'atlas-core',version:'0.6.1-preview',healthy:!fault,execution:'disabled',storage:preview?'ephemeral':'configured',checkedAt:Date.now(),...(preview?{phase:feed.phase,ready:feedReady({healthy:!fault,phase:feed.phase,markets}),markets:markets.map(m=>({market:m.market,count:m.count,quality:m.quality,gaps:m.gaps,age:m.age}))}:{})}}
 const server=createServer(async(req,res)=>{
@@ -41,7 +45,7 @@ const server=createServer(async(req,res)=>{
  }catch{json(res,500,{error:'internal_error'})}
 });
 server.requestTimeout=10000;server.headersTimeout=10000;server.keepAliveTimeout=5000;server.maxHeadersCount=40;
-const timer=setInterval(()=>{if(closing||fault)return;try{admin?.tick().catch(()=>{});const now=Date.now();if(now-lastPrune>=86400000){store.prune(retention);lastPrune=now}if(feed.phase==='idle'&&!feed.wanted&&now>=retryAt)feed.connect()}catch{fail()}},5000);
+const timer=setInterval(()=>{if(closing||fault)return;try{admin?.tick().catch(()=>{});const now=Date.now();if(now-lastPrune>=86400000){store.prune(retention);lastPrune=now}if(collectorControl.canCollect()&&feed.phase==='idle'&&!feed.wanted&&now>=retryAt)feed.connect()}catch{fail()}},5000);
 function shutdown(){if(closing)return;closing=true;clearInterval(timer);feed.stop();server.close(()=>{try{admin?.close();store.end(session);store.close()}finally{process.exit(0)}});setTimeout(()=>process.exit(1),10000).unref()}
 process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);server.on('error',()=>{console.error('ATLAS HTTP startup failed');shutdown()});
-server.listen(port,host,()=>{console.log('ATLAS Core read-only collector listening');feed.connect()});
+server.listen(port,host,()=>{console.log('ATLAS Core read-only collector listening; collection starts paused');if(collectorControl.canCollect())feed.connect()});
