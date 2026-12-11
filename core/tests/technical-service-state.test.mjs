@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {technicalServiceState} from '../technical-service-state.mjs';
+const control={schema:'atlas.public.collector.control.v1',state:'PAUSED',execution:'disabled',canCollect:false,canResume:false,stopConfirmed:true,storageFault:false};
+const input={healthy:true,closing:false,control,observedStopped:true};
+const assess=(changes={})=>technicalServiceState({...input,...changes});
+test('responsive is not operationally ready',()=>assert.deepEqual(assess(),{serviceState:'RESPONDING',collectorState:'PAUSED',operationalReady:false,execution:'disabled'}));
+test('fault reported independently of collection state',()=>assert.equal(assess({healthy:false}).serviceState,'FAULT'));
+test('shutdown takes precedence',()=>assert.equal(assess({closing:true}).serviceState,'STOPPING'));
+test('emergency stays visible',()=>assert.equal(assess({control:{...control,state:'EMERGENCY'}}).collectorState,'EMERGENCY'));
+test('storage fault forces emergency',()=>assert.equal(assess({control:{...control,storageFault:true}}).collectorState,'EMERGENCY'));
+test('stop requires independent observation',()=>assert.equal(assess({observedStopped:false}).collectorState,'STOP_UNCONFIRMED'));
+test('unconfirmed stop not labeled paused',()=>assert.equal(assess({control:{...control,stopConfirmed:false}}).collectorState,'STOP_UNCONFIRMED'));
+test('incompatible control is not accepted',()=>assert.equal(assess({control:{...control,canCollect:true}}).collectorState,'UNVERIFIED'));
+test('unknown inputs never signal readiness',()=>assert.deepEqual(technicalServiceState(),{serviceState:'UNVERIFIED',collectorState:'UNVERIFIED',operationalReady:false,execution:'disabled'}));
+test('injected fields not exposed',()=>{const p=assess({control:{...control,token:'secret',balance:100},execution:'enabled'});assert.equal(JSON.stringify(p).includes('secret'),false);assert.equal(p.execution,'disabled');assert.equal(p.operationalReady,false)});
