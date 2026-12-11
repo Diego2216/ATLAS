@@ -7,12 +7,12 @@
       "evidence": "Lote 13: 21/21 identificadores Git blob coincidentes na revisao fixada, consulta remota."
     },
     "local_manifest": {
-      "state": "pending",
-      "evidence": "Lote 17: 14/21 arquivos coincidentes localmente, sete assets Mobile/progresso ausentes da copia; manifesto integral ainda pendente."
+      "state": "verified",
+      "evidence": "Lote 18: copia local completa 21/21 bytes com Git blob coincidente; verify-candidate.mjs exit 0."
     },
     "core_regression": {
       "state": "pending",
-      "evidence": "Lote 17: 4/4 testes reais de processo Core apos quarentena (3 regressões, 1 novo). CI historico com failure e logs inacessiveis; suite integral pendente."
+      "evidence": "Lote 18: 7/7 casos reais/estaticos selecionados passaram; suite integral e CI continuam pendentes. Falha historica sem causa confirmada."
     },
     "image_build": {
       "state": "pending",
@@ -23,8 +23,8 @@
       "evidence": "Inspecao estatica do Dockerfile nao comprova conteudo da imagem."
     },
     "isolated_runtime": {
-      "state": "pending",
-      "evidence": "Lote 17: processo real do Core executado com os 13 modulos exatos, sem placeholders legados. 4/4 testes HTTP/SQLite, incluindo quarentena, persistencia e parada. Pacote completo e assets ainda pendentes."
+      "state": "verified",
+      "evidence": "Lote 18: smoke-candidate.mjs sobre pacote reduzido 21/21, 6/6 casos aprovados; mais 1/1 quarentena em copia completa. HTTP local, SQLite temporario, coleta pausada, sem placeholders. Nao equivale a imagem Docker ou navegador."
     },
     "browser_mobile": {
       "state": "pending",
