@@ -12,7 +12,7 @@
     },
     "core_regression": {
       "state": "pending",
-      "evidence": "Lote 19: regressao conjunta de 13 arquivos de teste, 65/65 casos aprovados em copia local completa do runtime (21/21), Node 22 e SQLite temporario. Inventario de todas as suites do repositorio e causa do CI historico ainda pendentes."
+      "evidence": "Lote 20: 72/72 casos aprovados em 17 arquivos de teste, runtime local 21/21. Inclui seguranca HTTP, sessao, persistencia de emergencia e dois novos testes de limites de autenticacao. Inventario integral das suites e causa do CI historico pendentes."
     },
     "image_build": {
       "state": "pending",
