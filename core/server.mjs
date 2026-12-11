@@ -1,7 +1,6 @@
 import { createServer } from 'node:http';
 import { randomUUID,randomBytes,createHash,timingSafeEqual } from 'node:crypto';
 import { openStore,MARKETS } from './store.mjs';
-import { createAdmin } from './admin.mjs';
 import { createLogin } from './login.mjs';
 import { createCollectorStopControl } from './public-collector-control.mjs';
 import { collectorControlFile } from './public-collector-control-file.mjs';
@@ -29,12 +28,12 @@ collectorControl.confirmStopped();
 function allowed(req){const a=req.headers.authorization;if(typeof a!=='string'||a.length>1024||!a.startsWith('Bearer '))return false;return timingSafeEqual(digest(a.slice(7)),expected)}
 function json(res,code,body){const data=JSON.stringify(body);res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"});res.end(data)}
 function snapshot(){const markets=store.status();return{phase:feed.phase,rtt:feed.rtt,ready:feedReady({healthy:!fault,phase:feed.phase,markets}),markets,execution:'disabled',storage:'sqlite',retention}}
-const admin=preview?null:createAdmin({dir,env,snapshot});
+// Legacy administrative integrations quarantined pending compliance and permission audit. No vault is opened.
 const login=createLogin(env,fileURLToPath(new URL('../',import.meta.url)),{mobileHealth:publicHealth,mobileHistory:()=>fault?null:store.events(50),mobileControl:()=>collectorControl.snapshot(),mobileStop:action=>collectorControl.request(action),mobileRecovery:()=>assessTechnicalRecovery({control:collectorControl.snapshot(),healthy:!fault,preview,closing,observedStopped:feed.wanted===false&&feed.ws===null&&feed.retryTimer===null})});
 const FRONT_ORIGIN='https://atlas-synthetic-intelligence.onrender.com';
 function publicHealth(){const markets=preview?store.status():[];return{service:'atlas-core',version:'0.6.1-preview',healthy:!fault,execution:'disabled',storage:preview?'ephemeral':'configured',checkedAt:Date.now(),...(preview?{phase:feed.phase,ready:feedReady({healthy:!fault,phase:feed.phase,markets}),markets:markets.map(m=>({market:m.market,count:m.count,quality:m.quality,gaps:m.gaps,age:m.age}))}:{})}}
 const server=createServer(async(req,res)=>{
- try{const url=new URL(req.url,'http://localhost');if(login&&await login.handle(req,res,url))return;if(admin&&await admin.handle(req,res,url))return;if(req.method!=='GET'){res.setHeader('Allow','GET');json(res,405,{error:'read_only'});return}const u=new URL(req.url,'http://localhost');
+ try{const url=new URL(req.url,'http://localhost');if(login&&await login.handle(req,res,url))return;if(url.pathname==='/admin'||url.pathname.startsWith('/admin/')){json(res,503,{error:'legacy_admin_suspended',execution:'disabled'});return}if(req.method!=='GET'){res.setHeader('Allow','GET');json(res,405,{error:'read_only'});return}const u=new URL(req.url,'http://localhost');
  if(u.pathname==='/healthz'){res.setHeader('Vary','Origin');if(preview&&req.headers.origin===FRONT_ORIGIN)res.setHeader('Access-Control-Allow-Origin',FRONT_ORIGIN);json(res,fault?503:200,publicHealth());return}
  if(!allowed(req)){json(res,401,{error:'unauthorized'});return}
  if(fault){json(res,503,{error:'storage_fault'});return}
@@ -46,7 +45,7 @@ const server=createServer(async(req,res)=>{
  }catch{json(res,500,{error:'internal_error'})}
 });
 server.requestTimeout=10000;server.headersTimeout=10000;server.keepAliveTimeout=5000;server.maxHeadersCount=40;
-const timer=setInterval(()=>{if(closing||fault)return;try{admin?.tick().catch(()=>{});const now=Date.now();if(now-lastPrune>=86400000){store.prune(retention);lastPrune=now}if(collectorControl.canCollect()&&feed.phase==='idle'&&!feed.wanted&&now>=retryAt)feed.connect()}catch{fail()}},5000);
-function shutdown(){if(closing)return;closing=true;clearInterval(timer);feed.stop();server.close(()=>{try{admin?.close();store.end(session);store.close()}finally{process.exit(0)}});setTimeout(()=>process.exit(1),10000).unref()}
+const timer=setInterval(()=>{if(closing||fault)return;try{const now=Date.now();if(now-lastPrune>=86400000){store.prune(retention);lastPrune=now}if(collectorControl.canCollect()&&feed.phase==='idle'&&!feed.wanted&&now>=retryAt)feed.connect()}catch{fail()}},5000);
+function shutdown(){if(closing)return;closing=true;clearInterval(timer);feed.stop();server.close(()=>{try{store.end(session);store.close()}finally{process.exit(0)}});setTimeout(()=>process.exit(1),10000).unref()}
 process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);server.on('error',()=>{console.error('ATLAS HTTP startup failed');shutdown()});
 server.listen(port,host,()=>{console.log('ATLAS Core read-only collector listening; collection starts paused');if(collectorControl.canCollect())feed.connect()});
