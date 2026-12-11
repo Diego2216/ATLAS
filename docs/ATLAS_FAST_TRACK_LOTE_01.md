@@ -1,0 +1,14 @@
+# ATLAS FAST TRACK — lote 01
+11/12/2026. Escopo congelado: monitoramento técnico, dados públicos, interface, segurança, pesquisa educacional independente. Sem alteração na produção, deploy, contratação, ordens, credenciais financeiras ou retomada operacional. Referências: ATLAS_MARKET_COMPLIANCE.md e ATLAS_COMPLIANCE_EXECUTION_AUDIT.md.
+
+## Entregas
+Rodada 040: rota GET /mobile/queries já presente no checkpoint inicial, autenticada, sem parâmetros, catálogo fixo de saúde e histórico, accountAccess false. f4570f11238dc2631eb8af3d06414639ddd3c679 adiciona painel de consultas; 3c82ae2c0a6d9def2ab3693a45389c7d6ebfcdce integra validação estrita do catálogo, consulta paralela de saúde e histórico somente após sessão/catalogo confirmados, limpeza ao bloquear. 97652b802fdb6b5a75e5e5f94fc0bc830fc0d1ba adiciona 11 casos de regressão.
+Rodada 041 iniciada: 18208379eb135c582dc23ad0f88ce326e833238f adiciona suíte HTTP loopback com autenticação real de fixture, cookies, rotas, origem, confirmação de pausa e expiração. Suíte escrita e relida, ainda não executada com Node/HTTP.
+
+## Evidência executada
+78/78 casos de sete suítes agrupadas: status 11, cobertura 12, notificações 10, alertas 13, histórico 9, diagnóstico de recuperação 12, catálogo 11. Código remoto extraído e executado em JavaScript isolado com adaptador test/assert. 13/13 verificações estáticas e sintaxe do cliente aprovadas.
+15/15 verificações do handler real de login/rotas em runtime isolado, com criptografia, filesystem, projeções e objetos HTTP simulados: consulta sem sessão, histórico sem sessão, sessão simulada, catálogo autorizado, no-store, parâmetros, método POST recusado, status/histórico autorizados, resume recusado, origem inválida, ausência de confirmação, callback de pausa confirmado, expiração e comando com sessão expirada. Não constitui teste de criptografia nem de HTTP real.
+A primeira tentativa do harness isolado falhou por indisponibilidade de URL nesse runtime; corrigido o harness e repetidos os 15 casos. O ambiente local Node 22.16.0 não pôde baixar GitHub por falha DNS; não executar suíte Node completa nem alegar homologação integrada. Quatro arquivos de código/teste gravados nesta execução e relidos com igualdade integral.
+
+## Estado e próximos passos
+41/50 rodadas trabalhadas (82% por contagem), 22/50 encerradas (44%), 19/50 trabalhadas pendentes de validação, 9/50 não iniciadas. Mobile 10/10 trabalhadas, 0 encerradas; integração geral iniciada, não concluída. Próximo lote: rodar suíte HTTP real, regressões Node, build Docker e testes no navegador em ambiente com acesso ao repositório; revisar demais pendências e caminhos legados. O coletor permanece pausado nesta branch, sem reinício/retomada operacional. Observações de 24h/7d não realizadas. Nenhuma liberação financeira. FAST TRACK é metodologia de agrupamento; não altera agendamento existente ou concede execução contínua.
