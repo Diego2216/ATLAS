@@ -12,7 +12,7 @@
     },
     "core_regression": {
       "state": "pending",
-      "evidence": "Lote 18: 7/7 casos reais/estaticos selecionados passaram; suite integral e CI continuam pendentes. Falha historica sem causa confirmada."
+      "evidence": "Lote 19: regressao conjunta de 13 arquivos de teste, 65/65 casos aprovados em copia local completa do runtime (21/21), Node 22 e SQLite temporario. Inventario de todas as suites do repositorio e causa do CI historico ainda pendentes."
     },
     "image_build": {
       "state": "pending",
