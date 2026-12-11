@@ -6,6 +6,7 @@ import { createCollectorStopControl } from './public-collector-control.mjs';
 import { collectorControlFile } from './public-collector-control-file.mjs';
 import { assessTechnicalRecovery } from './mobile-recovery.mjs';
 import { feedReady } from './readiness.mjs';
+import { technicalServiceState } from './technical-service-state.mjs';
 import { fileURLToPath } from 'node:url';
 import '../src/deriv-config.js';
 import '../src/public-feed.js';
@@ -31,7 +32,7 @@ function snapshot(){const markets=store.status();return{phase:feed.phase,rtt:fee
 // Legacy administrative integrations quarantined pending compliance and permission audit. No vault is opened.
 const login=createLogin(env,fileURLToPath(new URL('../',import.meta.url)),{mobileHealth:publicHealth,mobileHistory:()=>fault?null:store.events(50),mobileControl:()=>collectorControl.snapshot(),mobileStop:action=>collectorControl.request(action),mobileRecovery:()=>assessTechnicalRecovery({control:collectorControl.snapshot(),healthy:!fault,preview,closing,observedStopped:feed.wanted===false&&feed.ws===null&&feed.retryTimer===null})});
 const FRONT_ORIGIN='https://atlas-synthetic-intelligence.onrender.com';
-function publicHealth(){const markets=preview?store.status():[];return{service:'atlas-core',version:'0.6.1-preview',healthy:!fault,execution:'disabled',storage:preview?'ephemeral':'configured',checkedAt:Date.now(),...(preview?{phase:feed.phase,ready:feedReady({healthy:!fault,phase:feed.phase,markets}),markets:markets.map(m=>({market:m.market,count:m.count,quality:m.quality,gaps:m.gaps,age:m.age}))}:{})}}
+function publicHealth(){const markets=preview?store.status():[];const state=technicalServiceState({healthy:!fault,closing,control:collectorControl.snapshot(),observedStopped:feed.wanted===false&&feed.ws===null&&feed.retryTimer===null});return{...state,service:'atlas-core',version:'0.6.1-preview',healthy:!fault,execution:'disabled',storage:preview?'ephemeral':'configured',checkedAt:Date.now(),...(preview?{phase:feed.phase,ready:state.operationalReady&&feedReady({healthy:!fault,phase:feed.phase,markets}),markets:markets.map(m=>({market:m.market,count:m.count,quality:m.quality,gaps:m.gaps,age:m.age}))}:{})}}
 const server=createServer(async(req,res)=>{
  try{const url=new URL(req.url,'http://localhost');if(login&&await login.handle(req,res,url))return;if(url.pathname==='/admin'||url.pathname.startsWith('/admin/')){json(res,503,{error:'legacy_admin_suspended',execution:'disabled'});return}if(req.method!=='GET'){res.setHeader('Allow','GET');json(res,405,{error:'read_only'});return}const u=new URL(req.url,'http://localhost');
  if(u.pathname==='/healthz'){res.setHeader('Vary','Origin');if(preview&&req.headers.origin===FRONT_ORIGIN)res.setHeader('Access-Control-Allow-Origin',FRONT_ORIGIN);json(res,fault?503:200,publicHealth());return}
