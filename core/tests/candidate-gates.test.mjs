@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {assessGates,requiredGates} from '../../scripts/check-candidate-gates.mjs';
+const fixture=()=>({schema:'atlas.candidate.gates.v1',revision:'a'.repeat(40),gates:Object.fromEntries(requiredGates.map(id=>[id,{state:'verified',evidence:'fixture only'}]))});
+test('complete evidence marks never authorize automatic promotion',()=>{const r=assessGates(fixture());assert.equal(r.allEvidenceMarkedVerified,true);assert.equal(r.automaticPromotion,false);assert.equal(r.verified,12)});
+test('pending and failed criteria block the evidence gate',()=>{const f=fixture();f.gates.local_manifest.state='pending';f.gates.image_build.state='failed';const r=assessGates(f);assert.equal(r.allEvidenceMarkedVerified,false);assert.deepEqual(r.pending,['local_manifest','image_build'])});
+test('missing or unexpected criteria are rejected',()=>{const f=fixture();delete f.gates.security_review;assert.throws(()=>assessGates(f),/Invalid/);f.gates.security_review={state:'verified',evidence:'fixture'};f.gates.extra={state:'verified',evidence:'fixture'};assert.throws(()=>assessGates(f),/Invalid/)});
+test('unsubstantiated marks and invalid revisions are rejected',()=>{const f=fixture();f.gates.source_manifest.evidence=' ';assert.throws(()=>assessGates(f),/Invalid/);f.gates.source_manifest.evidence='fixture';f.revision='main';assert.throws(()=>assessGates(f),/Invalid/)});
+test('current recorded evidence blocks promotion',()=>{const r=assessGates(JSON.parse(readFileSync(new URL('../candidate-gates.json',import.meta.url),'utf8')));assert.equal(r.verified,1);assert.equal(r.pending.length,11);assert.equal(r.allEvidenceMarkedVerified,false);assert.equal(r.automaticPromotion,false)});
