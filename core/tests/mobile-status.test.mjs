@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {projectMobileHealth} from '../mobile-status.mjs';
-const now=20000,valid={checkedAt:19000,execution:'disabled',healthy:true,ready:true,storage:'ephemeral',markets:[{quality:'fresh',secret:'ignore'},{quality:'stale'}],account:'ignore',balance:100};
+const now=20000,valid={checkedAt:19000,execution:'disabled',healthy:true,ready:true,storage:'ephemeral',markets:[{market:'A',quality:'fresh',count:1,gaps:0,secret:'ignore'},{market:'B',quality:'stale',count:1,gaps:0}],account:'ignore',balance:100};
 test('observação e feed disponível',()=>{const p=projectMobileHealth(valid,now);assert.equal(p.health,'OBSERVADA');assert.equal(p.feed,'DISPONÍVEL')});
 test('contagem de mercados recentes',()=>assert.equal(projectMobileHealth(valid,now).freshMarkets,1));
 test('não propaga dados privados',()=>{const p=projectMobileHealth(valid,now);assert.equal(JSON.stringify(p).includes('ignore'),false);assert.equal(Object.hasOwn(p,'balance'),false)});
