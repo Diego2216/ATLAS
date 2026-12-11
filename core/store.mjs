@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync } from 'node:fs';
-import { join, isAbsolute } from 'node:path';
+import { mkdirSync,lstatSync,realpathSync,openSync,closeSync,constants } from 'node:fs';
+import { join, isAbsolute, resolve } from 'node:path';
 export const MARKETS=Object.freeze(['R_100','R_75','R_50','R_25','R_10','RDBEAR','RDBULL']);
 export function validateTick(t,now=Date.now()){
  if(!MARKETS.includes(t?.symbol)||!Number.isInteger(t.d)||t.d<0||t.d>9||!Number.isSafeInteger(t.epoch)||t.epoch<=0||typeof t.quote!=='string'||!/^-?\d+\.\d{1,10}$|^-?\d+$/.test(t.quote)||Number(t.quote.slice(-1))!==t.d||Math.abs(t.epoch*1000-now)>600000)return null;
@@ -9,7 +9,13 @@ export function validateTick(t,now=Date.now()){
 export function openStore(dir){
  if(!isAbsolute(dir))throw Error('ATLAS_DATA_DIR must be absolute');
  mkdirSync(dir,{recursive:true,mode:0o700});
- const db=new DatabaseSync(join(dir,'atlas.sqlite'));
+ const canonical=realpathSync(dir),ds=lstatSync(dir);
+ if(!ds.isDirectory()||ds.isSymbolicLink()||canonical!==resolve(dir)||(ds.mode&0o077)!==0)throw Error('ATLAS_DATA_DIR must be private and not a symlink');
+ const filename=join(canonical,'atlas.sqlite');
+ function checkFile(path){const f=lstatSync(path,{throwIfNoEntry:false});if(f&&(!f.isFile()||f.isSymbolicLink()||(f.mode&0o077)!==0||f.nlink!==1))throw Error('ATLAS SQLite files must be private regular files');return f}
+ for(const suffix of ['-wal','-shm','-journal'])checkFile(filename+suffix);
+ if(!checkFile(filename)){const fd=openSync(filename,constants.O_CREAT|constants.O_EXCL|constants.O_WRONLY|constants.O_NOFOLLOW,0o600);closeSync(fd)}
+ const db=new DatabaseSync(filename);
  db.exec(`PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=5000;
  CREATE TABLE IF NOT EXISTS ticks(market TEXT NOT NULL,epoch INTEGER NOT NULL,arrival INTEGER NOT NULL,digit INTEGER NOT NULL CHECK(digit BETWEEN 0 AND 9),quote TEXT NOT NULL,session TEXT NOT NULL,generation INTEGER NOT NULL,gap INTEGER NOT NULL CHECK(gap IN(0,1)),PRIMARY KEY(market,epoch));
  CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY,at INTEGER NOT NULL,session TEXT NOT NULL,kind TEXT NOT NULL,market TEXT,detail TEXT NOT NULL);
