@@ -1,0 +1,17 @@
+# ATLAS FAST TRACK — lote 18: pacote candidato completo e smoke isolado
+11/12/2026. Base 09dc583eb6819dd86f0c49557614d372225e77de confirmada idêntica. Branch atlas/interface-next. Sem deploy, retomada de coleta, acesso financeiro ou alterações em produção.
+
+## Evidência executada
+Node v22.16.0, /tmp/atlas-fast18. Cópia do lote 17 completada com os sete assets reais consultados no GitHub. Manifesto fixado no commit 8f013084ed085e12e463f77fee171e95a0283a68. Comando node scripts/verify-candidate.mjs: 21/21 arquivos coincidentes, verified=true, exit 0. Nenhum placeholder. Os sete assets recuperados correspondem aos blobs do manifesto, inclusive mobile-client.js 448ad07ae12780c05252b6520e69ab429350b1e1.
+
+Comando node scripts/smoke-candidate.mjs: 6/6 aprovados, 0 falhas, duração 11404,340537 ms. Empacotador copiou os 21 caminhos autorizados em diretório privado temporário e executou as três suítes de smoke previamente fixadas por hash. mobile-assets-http.test.mjs foi reconstruído e conferido, blob 2f929d3d5bc081b3c9a134d41b0ce6ee62c2a7a7. Após execução, staging removido. Testes: Core configurado e preview, autenticação com credenciais fictícias, emergência persistente, desligamento, entrega HTTP dos cinco assets Mobile byte a byte, cabeçalhos e checks estáticos de HTML/manifest/worker. SQLite real temporário; testes de processo não registraram ticks e a guarda de saída não foi acionada. Guarda instrumentada não é sandbox do SO.
+
+Comando node --experimental-sqlite --test core/tests/core-candidate-quarantine.test.mjs na cópia completa: 1/1 aprovado, duração 944,239314 ms. Blob e33dfb89c93c7f9e98fb5a73d8ce9cd7112609e2 confirmado. Quarentena e separação de autenticação novamente verificadas.
+
+## Alterações registradas
+- ac1b1813c1f42083f44bb57ee74bde5651445176: core/candidate-gates.json, blob c49e6678c804e2d84efc2c9bc576c077e3034ed9; marca local_manifest e isolated_runtime verificados para o pacote fonte reduzido, sem aprovar imagem Docker, navegador ou suíte integral.
+- e699bef5710d4e693468baa72f0784f6cb5d8af3: core/tests/candidate-gates.test.mjs, blob 3c2b819550b6e0492f7e20c91579b167e655a461; atualiza somente contagens esperadas para 3/12 e 9 pendentes. Os dois blobs conferem com os arquivos locais. node --test core/tests/candidate-gates.test.mjs: 5/5 aprovados, 0 falhas, duração 84,147158 ms. node scripts/check-candidate-gates.mjs: exit 1 esperado, 3 verificados, 9 pendentes, automaticPromotion=false.
+Total desta rodada: 12/12 casos aprovados (seis smoke, um quarentena, cinco critérios). Todos são reexecuções de testes existentes, com ajuste das contagens do último teste de critérios. Não somar novamente verificações de hash como casos de teste.
+
+## Limites e próximo passo
+3/12 critérios de promoção verificados, 25%, antes 1/12. Permanecem pendentes core_regression, image_build, image_inventory, browser_mobile, tls_session, volume_recovery, uptime_24h, uptime_7d, security_review. Docker/Podman não estão no PATH. CI histórico continua sem diagnóstico confirmado; nenhum rerun manual. Não se trata de aprovação visual, TLS, produção ou disponibilidade prolongada. Classificação histórica das 50 rodadas permanece 42 trabalhadas (84%), 22 encerradas (44%), pois a correspondência individual entre rodadas e critérios não foi validada. Próximo lote: regressões completas dos módulos técnicos permitidos, com inventário de suítes e evidência real, sem ampliar escopo.
