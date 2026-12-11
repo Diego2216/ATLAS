@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {candidateEntry} from '../candidate-entry.mjs';
+test('root and login direct GET to technical Mobile',()=>{for(const p of ['/','/login'])assert.deepEqual(candidateEntry(p,'GET'),{status:302,location:'/mobile/'})});
+test('entry rejects non-GET',()=>{for(const p of ['/','/login'])for(const m of ['POST','PUT','HEAD','DELETE'])assert.deepEqual(candidateEntry(p,m),{status:405,allow:'GET',error:'method'})});
+test('terminal and nested terminal paths are suspended',()=>{for(const p of ['/terminal','/terminal/','/terminal/legacy'])for(const m of ['GET','POST','HEAD'])assert.deepEqual(candidateEntry(p,m),{status:410,error:'legacy_surface_suspended'})});
+test('legacy login script is suspended',()=>assert.equal(candidateEntry('/login-client.js','GET').status,410));
+test('generic src assets are suspended for every method',()=>{for(const p of ['/src','/src/','/src/interface-next.js','/src/anything.css'])for(const m of ['GET','POST','HEAD'])assert.equal(candidateEntry(p,m).status,410)});
+test('Mobile static and protected API paths are delegated',()=>{for(const p of ['/mobile/','/mobile/client.js','/mobile/sw.js','/mobile/status','/mobile/history','/mobile/queries','/mobile/control'])assert.equal(candidateEntry(p,'GET'),null)});
+test('authentication routes retain existing handling',()=>{for(const p of ['/auth/login','/auth/logout','/auth/status'])for(const m of ['GET','POST'])assert.equal(candidateEntry(p,m),null)});
+test('progress and technical API are delegated',()=>{for(const p of ['/progresso','/progress.js','/healthz','/v1/status','/admin/status','/unknown'])assert.equal(candidateEntry(p,'GET'),null)});
