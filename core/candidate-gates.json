@@ -8,11 +8,11 @@
     },
     "local_manifest": {
       "state": "pending",
-      "evidence": "Lote 15: copia local sem os 21 arquivos de runtime/Dockerfile; smoke recusado antes de executar. Manifesto remoto verificado 21/21 no lote 13."
+      "evidence": "Lote 17: 14/21 arquivos coincidentes localmente, sete assets Mobile/progresso ausentes da copia; manifesto integral ainda pendente."
     },
     "core_regression": {
       "state": "pending",
-      "evidence": "Lote 15: execucoes CI 48834702053 e 48836472342 com failure; etapas vazias e logs 404 BlobNotFound. Causa nao confirmada. Testes locais parciais 10/10; regressao integral apos quarentena pendente."
+      "evidence": "Lote 17: 4/4 testes reais de processo Core apos quarentena (3 regressões, 1 novo). CI historico com failure e logs inacessiveis; suite integral pendente."
     },
     "image_build": {
       "state": "pending",
@@ -24,7 +24,7 @@
     },
     "isolated_runtime": {
       "state": "pending",
-      "evidence": "Processo Core completo com pacote reduzido ainda nao validado."
+      "evidence": "Lote 17: processo real do Core executado com os 13 modulos exatos, sem placeholders legados. 4/4 testes HTTP/SQLite, incluindo quarentena, persistencia e parada. Pacote completo e assets ainda pendentes."
     },
     "browser_mobile": {
       "state": "pending",
