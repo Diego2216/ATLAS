@@ -12,7 +12,7 @@
     },
     "core_regression": {
       "state": "pending",
-      "evidence": "Lote 20: 72/72 casos aprovados em 17 arquivos de teste, runtime local 21/21. Inclui seguranca HTTP, sessao, persistencia de emergencia e dois novos testes de limites de autenticacao. Inventario integral das suites e causa do CI historico pendentes."
+      "evidence": "Lote 21: 80/80 casos aprovados em 19 arquivos locais, runtime 21/21. Inclui quatro testes adicionais de observacao e sessao Mobile; inventario integral e CI historico pendentes."
     },
     "image_build": {
       "state": "pending",
@@ -28,7 +28,7 @@
     },
     "browser_mobile": {
       "state": "pending",
-      "evidence": "Navegador bloqueado no lote 08; homologacao visual pendente."
+      "evidence": "Lote 21: oito casos de ciclo de sessao/observacao executados em VM Node com DOM, fetch e temporizadores simulados; navegador bloqueado no lote 08, homologacao visual e PWA real pendentes."
     },
     "tls_session": {
       "state": "pending",
