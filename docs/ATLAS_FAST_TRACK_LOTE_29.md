@@ -1,0 +1,15 @@
+# ATLAS FAST TRACK — lote 29: execução real do backend corrigido
+11/12/2026 (Brasília). Base 160af53672b83162383f5bb7879c9f133b31c29e confirmada idêntica no início. Branch atlas/interface-next. Sem deploy, alteração de produção, acesso financeiro ou retomada de coleta.
+
+## Evidência local
+Node v22.16.0. Cópia /tmp/atlas-fast28 disponível nesta sessão e preservada; trabalho em /tmp/atlas-fast29. Reconstruídos 12 módulos adicionais do runtime, com os bytes correspondentes aos hashes fixados no manifesto e conferência por git hash-object. Verificador local retornou 13/21 coincidentes, verified=false. Todos os imports do processo server.mjs estão presentes; ausentes Dockerfile e sete assets de interface Mobile/progresso. Não se trata de checkout completo, imagem construída ou validação da interface visual.
+Execução conjunta node --experimental-sqlite --test core/tests/*.test.mjs: 63/63 aprovados, zero falhas, cancelamentos, ignorados ou todo, 784.017261 ms, nove arquivos de teste. São 61 regressões reexecutadas do lote 28 e dois novos casos. Contabilizar somente a execução final.
+
+## Entregas
+- b0a3c535d209d2331f1fdfaf0fd9c3f2ce3726e4: core/tests/mobile-freshness-http.test.mjs, blob ed69a1b4a7e8030678be7b8588f3c0cbdc4d9e2f. Handler real de login sobre HTTP local, observações artificiais injetadas. Verifica autorização, contagem válida, rejeição de duplicidade, falha, dados incompletos ou expirados, distinção entre zero e desconhecido, no-store, logout e revogação.
+- 748d674b8b385108579c5812d93b7711e9f4cc6b: core/tests/core-corrected-telemetry.test.mjs, blob 63f73c01c02ffc875fad5c25b51fb82f21596100. Processo real do Core em loopback, modos preview e configurado, credenciais fictícias, SQLite temporário, coleta pausada, autenticação, quarentena, cobertura vazia confirmada no preview versus indisponível no configurado, desligamento SIGTERM, zero ticks, duas sessões registradas e ambas encerradas. Guarda instrumentada de conexões externas não acionada; não constitui sandbox de rede do SO. Cookies fornecidos manualmente pelo cliente, não navegador real.
+Os dois arquivos publicados têm hashes iguais aos arquivos locais testados.
+- 018d14fe02b6db2fa7d3838bc5790f3f1a4b4542: atualização textual de evidências no registro de critérios, blob ff4bf7592da3f446514b891a6c13597dab590cde. Mantida uma marca verificada em 12. Nenhuma nova aprovação integral.
+
+## CI e próximos passos
+Run 48914993604 associado ao commit-base retornou failure em consulta ao GitHub; causa ainda não determinada, sem rerun manual. Docker e Podman ausentes no ambiente. Não houve teste de pacote completo, navegador, TLS hospedado, volume existente ou estabilidade prolongada. A próxima ação é recuperar os oito arquivos do manifesto ainda ausentes e reexecutar o smoke-candidate.mjs na cópia reduzida. Não executar suítes operacionais legadas indiscriminadamente. Mantidos 42/50 rodadas trabalhadas e 22/50 encerradas historicamente. A regressão local de 63 casos não é suíte integral da branch. Nenhum deploy realizado.
