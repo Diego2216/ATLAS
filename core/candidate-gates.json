@@ -12,7 +12,7 @@
     },
     "core_regression": {
       "state": "pending",
-      "evidence": "Lote 30: regressao conjunta local em 12 arquivos, 69/69 casos aprovados. Inventario integral de suites tecnicas e CI pendentes."
+      "evidence": "Lote 31: 92/92 casos aprovados em 16 arquivos locais, runtime 21/21. Inclui 19 casos adicionais reexecutados e quatro novos testes do service worker. Regressao integral e CI pendentes."
     },
     "image_build": {
       "state": "pending",
@@ -28,7 +28,7 @@
     },
     "browser_mobile": {
       "state": "pending",
-      "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
+      "evidence": "Lote 31: 19 casos de sessao, catalogo e observacao mais quatro casos de worker em VM Node aprovados. DOM, fetch, eventos e temporizadores simulados. Navegador real e instalacao PWA nao homologados; bloqueio anterior nao contornado."
     },
     "tls_session": {
       "state": "pending",
