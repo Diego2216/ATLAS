@@ -5,12 +5,12 @@ import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 const pins=Object.freeze({
- 'cloudflare/worker.mjs':'7cf9cbe5e4bd2e6c8381342c15bfbf56887b5930',
+ 'cloudflare/worker.mjs':'fbcd2cf584ad5d86ed43e81bab63d10f605011c6',
  'cloudflare/wrangler.jsonc':'5875ff33e4879fbabdb847ce9ff315abfaf481dc',
  'cloudflare/probe-store.mjs':'996b948f29729658d03559091206d9ae36da159e',
  'cloudflare/migrations/0001_technical_probe.sql':'1aa5f33c2cbb3c81e1f3d8ab38d358bb43c74770',
  'cloudflare/tests/probe-store.test.mjs':'b77a8baca3e0c479d07493062b96c6c10e5da14e',
- 'cloudflare/tests/worker.test.mjs':'6cc59b2c1cc9d67dd7b795e7218b825ec4e41851'
+ 'cloudflare/tests/worker.test.mjs':'ed33a9cfa2fb96486a514a19a253f4f031fdd5ae'
 });
 const hash=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 function checked(root,path,expected){
@@ -41,7 +41,7 @@ export function runCloudCI(root){
    counts[name]=Number(matches[0][1]);
   }
   report.tests=counts;
-  report.status=!result.error&&result.status===0&&counts.tests===19&&counts.pass===19&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0)?'passed':'failed';
+  report.status=!result.error&&result.status===0&&counts.tests===25&&counts.pass===25&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0)?'passed':'failed';
   return report;
  }catch(e){report.reason=e.message;return report}
  finally{if(stage)rmSync(stage,{recursive:true,force:true})}
