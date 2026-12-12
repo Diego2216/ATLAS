@@ -3,5 +3,12 @@
   "main": "worker.mjs",
   "compatibility_date": "2025-04-01",
   "workers_dev": false,
-  "preview_urls": false
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "atlas-technical-probe-db",
+      "database_id": "2364e9dd-06ca-4feb-8e5e-4a49d32cb19f"
+    }
+  ]
 }

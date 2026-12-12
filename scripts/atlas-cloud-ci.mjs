@@ -6,11 +6,11 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 const pins=Object.freeze({
  'cloudflare/worker.mjs':'7cf9cbe5e4bd2e6c8381342c15bfbf56887b5930',
- 'cloudflare/wrangler.jsonc':'8d00c6a6d14e31bd1424b23de65d7fdf4e0db200',
+ 'cloudflare/wrangler.jsonc':'5875ff33e4879fbabdb847ce9ff315abfaf481dc',
  'cloudflare/probe-store.mjs':'996b948f29729658d03559091206d9ae36da159e',
  'cloudflare/migrations/0001_technical_probe.sql':'1aa5f33c2cbb3c81e1f3d8ab38d358bb43c74770',
  'cloudflare/tests/probe-store.test.mjs':'b77a8baca3e0c479d07493062b96c6c10e5da14e',
- 'cloudflare/tests/worker.test.mjs':'e455a443200816c21500b6258bbf9727dc0a3abe'
+ 'cloudflare/tests/worker.test.mjs':'6cc59b2c1cc9d67dd7b795e7218b825ec4e41851'
 });
 const hash=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 function checked(root,path,expected){
