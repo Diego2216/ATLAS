@@ -28,7 +28,7 @@
     },
     "browser_mobile": {
       "state": "pending",
-      "evidence": "Lote 31: 19 casos de sessao, catalogo e observacao mais quatro casos de worker em VM Node aprovados. DOM, fetch, eventos e temporizadores simulados. Navegador real e instalacao PWA nao homologados; bloqueio anterior nao contornado."
+      "evidence": "Lote 32: 7/7 verificacoes estaticas de HTML/CSS/manifesto PWA em Node 22, arquivos com blobs coincidentes. Lote 31: simulacoes de sessao e worker. Roteiro manual registrado; renderizacao, navegacao, VoiceOver e instalacao iOS pendentes. Bloqueio anterior de navegador nao contornado."
     },
     "tls_session": {
       "state": "pending",
