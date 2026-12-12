@@ -1,0 +1,10 @@
+# ATLAS MAXIMUM EXECUTION 43 — preparação D1
+12/12/2026. Segundo check remoto Cloudflare no commit 7aebe4c942a4efa445479e17c6b15ba93b3f5a96: completed/success, build b9eb138e-1472-41cf-818e-799d6fb23d3b, versão e52fe123-4bd1-473a-b379-b65a84e4b58c. Actions falhou novamente. Logs internos não disponíveis. Não contabilizar testes hospedados sem evidência interna.
+
+## Entrega
+SQL de verificação somente leitura cloudflare/d1-verify.sql; verifica texto exato do esquema da tabela technical_probe e ausência de triggers dessa tabela, retorna SCHEMA_MATCH ou REVIEW_REQUIRED. Não é auditoria integral do banco; diferenças inofensivas de formatação podem exigir revisão manual. Migração existente preservada, hash 1aa5f33c2cbb3c81e1f3d8ab38d358bb43c74770. Recuperada e conferida em disco.
+Teste node --experimental-sqlite --test cloudflare/tests/d1-verify.test.mjs: 6/6, 0 falhas, Node 22.16.0, 189.422123 ms. Banco SQLite em memória, dados fictícios. Não testado em D1 real. Verificador blob 943b2d7268c35ae6c613996d8e29e2b558e8468e; testes blob cbc1af9c3458ec394fbc047eb9609bb37fd47a12. Novos testes independentes, ainda não incluídos no executor fixado do build Cloud existente. Cópia local antiga indisponível nesta sessão; não repetir contagem de regressão integral.
+
+## Próximo passo manual
+No painel Cloudflare, criar exclusivamente banco descartável atlas-technical-probe-db, gratuito, sem associar Worker ou dados reais. Confirmar nome e tela antes de aplicar migração. Migração preparada em cloudflare/migrations/0001_technical_probe.sql; depois conferir com cloudflare/d1-verify.sql. Em Wrangler, testes locais devem explicitar --local; não utilizar --remote sem autorização específica. Referências: https://developers.cloudflare.com/d1/best-practices/local-development/ e https://developers.cloudflare.com/d1/reference/migrations/.
+Nenhuma associação, criação de banco, cron, acesso público, publicação em produção, execução financeira ou retomada de coleta realizada. Actions ainda ativo; push pode acionar ambos os builds, consumo não confirmado. Critérios 3/12 mantidos. Disponibilidade 24/7 não comprovada.
