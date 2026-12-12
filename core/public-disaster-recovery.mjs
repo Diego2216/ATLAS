@@ -2,13 +2,13 @@
 import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
 import {realpathSync,lstatSync,statSync,mkdtempSync,chmodSync,copyFileSync,writeFileSync,readFileSync,rmSync,openSync,closeSync,fsyncSync,constants} from 'node:fs';
-import {join,isAbsolute,relative,sep} from 'node:path';
+import {join,isAbsolute,relative,resolve,sep} from 'node:path';
 const NAME='atlas.sqlite', VERSION='atlas.public.backup.v1';
 const TABLES={events:['id','at','session','kind','market','detail'],sessions:['id','started','ended'],ticks:['market','epoch','arrival','digit','quote','session','generation','gap']};
-function directory(p){if(typeof p!=='string'||!isAbsolute(p)||lstatSync(p).isSymbolicLink())throw Error('Diretório absoluto sem link exigido');const r=realpathSync(p);if(!statSync(r).isDirectory()||(statSync(r).mode&0o077)!==0)throw Error('Diretório privado exigido');return r}
+function directory(p){if(typeof p!=='string'||!isAbsolute(p)||lstatSync(p).isSymbolicLink())throw Error('Diretório absoluto sem link exigido');const r=realpathSync(p);if(r!==resolve(p)||!statSync(r).isDirectory()||(statSync(r).mode&0o077)!==0)throw Error('Diretório privado exigido');return r}
 function within(a,b){const r=relative(a,b);return r===''||(!isAbsolute(r)&&r!=='..'&&!r.startsWith('..'+sep))}
 function separate(a,b){if(within(a,b)||within(b,a))throw Error('Diretórios devem ser independentes')}
-function regular(p){const s=lstatSync(p);if(!s.isFile()||s.isSymbolicLink()||(s.mode&0o077)!==0)throw Error('Arquivo privado regular exigido');return s}
+function regular(p){const s=lstatSync(p);if(!s.isFile()||s.isSymbolicLink()||(s.mode&0o077)!==0||s.nlink!==1)throw Error('Arquivo privado regular exigido');return s}
 function sync(p){const fd=openSync(p,'r');try{fsyncSync(fd)}finally{closeSync(fd)}}
 function digest(p){return createHash('sha256').update(readFileSync(p)).digest('hex')}
 function noSidecars(p){for(const suffix of ['-wal','-shm','-journal'])if(lstatSync(p+suffix,{throwIfNoEntry:false}))throw Error('Cópia com arquivos auxiliares')}
