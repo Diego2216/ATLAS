@@ -12,7 +12,9 @@ const pins=Object.freeze({
  'cloudflare/tests/probe-store.test.mjs':'b77a8baca3e0c479d07493062b96c6c10e5da14e',
  'cloudflare/tests/worker.test.mjs':'ed33a9cfa2fb96486a514a19a253f4f031fdd5ae',
  'cloudflare/d1-verify.sql':'4dfdb145eddcd4b514fdd9d9d306b92c2667818b',
- 'cloudflare/tests/d1-verify.test.mjs':'a34f1fb1f92a6bd04a2efec2ec8fcd2e2dc7aabe'
+ 'cloudflare/tests/d1-verify.test.mjs':'a34f1fb1f92a6bd04a2efec2ec8fcd2e2dc7aabe',
+ 'cloudflare/probe-monitor.mjs':'8dea9bced6d1d9270f6064def420078f28fe1912',
+ 'cloudflare/tests/probe-monitor.test.mjs':'12d50e31d662b997795292c5090207c7062c871b'
 });
 const hash=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 function checked(root,path,expected){
@@ -34,7 +36,7 @@ export function runCloudCI(root){
   for(const [path,expected] of Object.entries(pins)){
    const bytes=checked(base,path,expected),target=join(stage,path);mkdirSync(dirname(target),{recursive:true,mode:0o700});writeFileSync(target,bytes,{flag:'wx',mode:0o600});report.checkedFiles++;
   }
-  const result=spawnSync(process.execPath,['--experimental-sqlite','--test','--test-reporter=tap','cloudflare/tests/worker.test.mjs','cloudflare/tests/probe-store.test.mjs','cloudflare/tests/d1-verify.test.mjs'],{cwd:stage,env:{PATH:''},shell:false,timeout:30000,maxBuffer:1024*1024,encoding:'utf8'});
+  const result=spawnSync(process.execPath,['--experimental-sqlite','--test','--test-reporter=tap','cloudflare/tests/worker.test.mjs','cloudflare/tests/probe-store.test.mjs','cloudflare/tests/d1-verify.test.mjs','cloudflare/tests/probe-monitor.test.mjs'],{cwd:stage,env:{PATH:''},shell:false,timeout:30000,maxBuffer:1024*1024,encoding:'utf8'});
   report.exitCode=result.status;report.signal=result.signal??null;
   const output=result.stdout??'',counts={};
   for(const name of ['tests','pass','fail','cancelled','skipped','todo']){
@@ -43,7 +45,7 @@ export function runCloudCI(root){
    counts[name]=Number(matches[0][1]);
   }
   report.tests=counts;
-  report.status=!result.error&&result.status===0&&counts.tests===34&&counts.pass===34&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0)?'passed':'failed';
+  report.status=!result.error&&result.status===0&&counts.tests===45&&counts.pass===45&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0)?'passed':'failed';
   return report;
  }catch(e){report.reason=e.message;return report}
  finally{if(stage)rmSync(stage,{recursive:true,force:true})}
