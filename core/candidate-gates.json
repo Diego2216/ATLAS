@@ -12,15 +12,15 @@
     },
     "core_regression": {
       "state": "pending",
-      "evidence": "Lote 31: 92/92 casos aprovados em 16 arquivos locais, runtime 21/21. Inclui 19 casos adicionais reexecutados e quatro novos testes do service worker. Regressao integral e CI pendentes."
+      "evidence": "Lote 31: 92/92 casos aprovados em 16 arquivos locais, runtime 21/21. Inclui 19 casos adicionais reexecutados e quatro novos testes do service worker. Regressao integral e CI pendentes. Lote 33: CI 48939858143 falhou, job sem steps, sem artefatos e log 404 BlobNotFound. Seis novos testes estaticos Docker aprovados separadamente."
     },
     "image_build": {
       "state": "pending",
-      "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
+      "evidence": "Lote 33: Dockerfile e manifesto confirmados por Git blob; seis testes estaticos da receita aprovados. Docker e Podman indisponiveis; build real pendente."
     },
     "image_inventory": {
       "state": "pending",
-      "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
+      "evidence": "Lote 33: COPY explicito de 20 arquivos de runtime corresponde ao manifesto de 21 entradas (inclui Dockerfile). Teste rejeita fontes extras, duplicadas, ausentes e curingas. Inventario da imagem construida ainda pendente."
     },
     "isolated_runtime": {
       "state": "verified",
