@@ -8,11 +8,11 @@
     },
     "local_manifest": {
       "state": "pending",
-      "evidence": "Lote 27: runtime alterado; copia integral local da nova revisao ainda nao verificada. Evidencia lote 18 pertence a revisao anterior."
+      "evidence": "Lote 29: 13/21 arquivos do manifesto coincidem localmente; todos os modulos de backend presentes. Faltam Dockerfile e sete assets visuais."
     },
     "core_regression": {
       "state": "pending",
-      "evidence": "Lote 27: 17/17 testes focados aprovados, seis novos; tres novos testes falharam antes da correcao. Regressao integral e CI pendentes."
+      "evidence": "Lote 29: 63/63 casos aprovados em nove arquivos locais, dois novos testes HTTP e Core real. Regressao integral e CI pendentes."
     },
     "image_build": {
       "state": "pending",
@@ -24,7 +24,7 @@
     },
     "isolated_runtime": {
       "state": "pending",
-      "evidence": "Lote 27: runtime alterado; smoke integral deve ser reexecutado na nova revisao."
+      "evidence": "Lote 29: Core real corrigido iniciou e encerrou em dois modos locais, com SQLite temporario, coleta pausada e zero ticks. Pacote completo e smoke dos assets pendentes."
     },
     "browser_mobile": {
       "state": "pending",
