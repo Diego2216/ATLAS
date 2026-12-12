@@ -7,12 +7,12 @@
       "evidence": "Lote 27: 21/21 Git blobs coincidentes na revisao corrigida, via Contents API."
     },
     "local_manifest": {
-      "state": "pending",
-      "evidence": "Lote 29: 13/21 arquivos do manifesto coincidem localmente; todos os modulos de backend presentes. Faltam Dockerfile e sete assets visuais."
+      "state": "verified",
+      "evidence": "Lote 30: 21/21 arquivos locais coincidentes na revisao corrigida; verify-candidate.mjs exit 0."
     },
     "core_regression": {
       "state": "pending",
-      "evidence": "Lote 29: 63/63 casos aprovados em nove arquivos locais, dois novos testes HTTP e Core real. Regressao integral e CI pendentes."
+      "evidence": "Lote 30: regressao conjunta local em 12 arquivos, 69/69 casos aprovados. Inventario integral de suites tecnicas e CI pendentes."
     },
     "image_build": {
       "state": "pending",
@@ -23,8 +23,8 @@
       "evidence": "Lote 27: requisito nao homologado para a revisao corrigida. Historico preservado na documentacao anterior."
     },
     "isolated_runtime": {
-      "state": "pending",
-      "evidence": "Lote 29: Core real corrigido iniciou e encerrou em dois modos locais, com SQLite temporario, coleta pausada e zero ticks. Pacote completo e smoke dos assets pendentes."
+      "state": "verified",
+      "evidence": "Lote 30: smoke-candidate.mjs sobre pacote reduzido 21/21, 6/6 casos aprovados, Core real em loopback, SQLite temporario, coleta pausada e assets Mobile identicos. Nao equivale a navegador ou imagem Docker."
     },
     "browser_mobile": {
       "state": "pending",
