@@ -1,0 +1,20 @@
+{
+  "schema": "atlas.cloud.ci.v1",
+  "scope": "technical-probe",
+  "node": "v22.16.0",
+  "status": "passed",
+  "checkedFiles": 16,
+  "totalFiles": 16,
+  "tests": {
+    "tests": 76,
+    "pass": 76,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "automaticPromotion": false,
+  "cloudValidated": false,
+  "exitCode": 0,
+  "signal": null
+}
