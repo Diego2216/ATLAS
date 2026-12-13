@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {projectInfrastructure as review} from './infra-status.mjs';
+const now=1800000000000;
+const sample={provider:'cloudflare',check:'build',state:'PASS',at:now};
+test('empty evidence is unknown',()=>{const r=review([],now);assert.equal(r.confirmed,0);assert.equal(r.alerts.length,6)});
+test('build success is not storage health',()=>{const r=review([sample],now);assert.equal(r.confirmed,1);assert.equal(r.rows.find(x=>x.check==='storage').state,'UNKNOWN');assert.equal(r.continuousAvailabilityVerified,false)});
+test('configuration is not Render health',()=>{const r=review([{...sample,provider:'render',check:'configuration'}],now);assert.equal(r.rows.find(x=>x.check==='health').state,'UNKNOWN')});
+test('failed CI does not imply repository failure',()=>{const r=review([{...sample,provider:'github',check:'ci',state:'FAIL'}],now);assert.equal(r.rows.find(x=>x.check==='repository').state,'UNKNOWN');assert.equal(r.alerts.find(x=>x.check==='ci').code,'CHECK_FAILED')});
+test('expired evidence is not an outage',()=>{const r=review([{...sample,at:now-300001}],now);assert.equal(r.rows[0].state,'STALE');assert.equal(r.alerts[0].code,'EVIDENCE_EXPIRED')});
+test('future time rejected',()=>assert.throws(()=>review([{...sample,at:now+1}],now)));
+test('duplicate observations rejected',()=>assert.throws(()=>review([sample,sample],now)));
+test('unknown providers and checks rejected',()=>{assert.throws(()=>review([{...sample,provider:'other'}],now));assert.throws(()=>review([{...sample,check:'other'}],now))});
+test('extra fields and accessors rejected',()=>{assert.throws(()=>review([{...sample,token:'fixture'}],now));assert.throws(()=>review([{...sample,get at(){throw Error('unexpected getter')}}],now))});
+test('all six pass without continuous availability or delivery claims',()=>{const samples=[['cloudflare','build'],['cloudflare','storage'],['render','configuration'],['render','health'],['github','repository'],['github','ci']].map(([provider,check])=>({provider,check,state:'PASS',at:now}));const r=review(samples,now);assert.equal(r.confirmed,6);assert.equal(r.alerts.length,0);assert.equal(r.deliveryEnabled,false);assert.equal(r.continuousAvailabilityVerified,false);assert.equal(r.execution,'disabled')});
