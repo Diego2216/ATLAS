@@ -1,0 +1,3 @@
+# MAXIMUM EXECUTION 92 — domain isolation verified
+Operator supplied Domains screenshot after deployment of version 0fb5ddaa: production workers.dev toggle off; preview wildcard toggle off; custom domains and routes table empty. This verifies the displayed domain configuration, not a comprehensive external penetration test.
+Next: inspect authenticated editor HTTP testing availability without saving changes or enabling public URLs. Determine whether deployed runtime and hosted D1 are actually used before accepting evidence. No runtime changes, billing changes, scheduled jobs, collection or financial execution. Active branch not modified by this documentation commit.
