@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {technicalReport,projectReport} from '../probe-report.mjs';
+const rows=[{at:1,state:'VERIFIED'},{at:2,state:'UNAVAILABLE'},{at:3,state:'UNKNOWN'},{at:4,state:'FIXTURE_MISMATCH'},{at:5,state:'VERIFIED'}];
+test('64: invalid, duplicate and future observations rejected',()=>{for(const x of [[{at:1,state:'READY'}],[rows[0],rows[0]],[{at:8,state:'VERIFIED'}],Array(61).fill(rows[0])])assert.throws(()=>technicalReport(x,7))});
+test('64: extra keys and accessors rejected',()=>{assert.throws(()=>technicalReport([{...rows[0],secret:'private'}],7));const row={at:1,get state(){throw Error('unexpected access')}};assert.throws(()=>technicalReport([row],7),/Invalid technical observations/)});
+test('65: descriptive ratios exclude unknown from known denominator',()=>{const r=technicalReport(rows,7);assert.equal(r.known,4);assert.equal(r.verifiedShare,0.5);assert.equal(r.unknownShare,0.2)});
+test('65: empty and all unknown observations have no verified ratio',()=>{assert.equal(technicalReport([],7).verifiedShare,null);assert.equal(technicalReport([rows[2]],7).verifiedShare,null)});
+test('66: counts reconcile and cannot claim actual uptime',()=>{const r=technicalReport(rows,7);assert.equal(Object.values(r.counts).reduce((a,b)=>a+b),r.total);assert.equal(r.continuousAvailabilityVerified,false);assert.equal(r.operationalReady,false)});
+test('66: report is deterministic and does not expose input rows',()=>{assert.deepEqual(technicalReport(rows,7),technicalReport(rows,7));assert.equal(Object.hasOwn(technicalReport(rows,7),'rows'),false)});
+test('67: panel projection is explicitly synthetic and disabled',()=>{assert.deepEqual(projectReport(rows,7),{schema:'atlas.cloud.panel-fixture.v1',source:'synthetic-fixtures',observations:5,verified:2,failed:2,unknown:1,verifiedShare:0.5,stale:false,cloudValidated:false,execution:'disabled'})});
+test('67: stale observation ratios are withheld from panel',()=>{assert.equal(projectReport(rows,300006).verifiedShare,null);assert.equal(projectReport([],7).stale,true)});

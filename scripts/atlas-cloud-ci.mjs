@@ -18,7 +18,9 @@ const pins=Object.freeze({
  'cloudflare/probe-policy.mjs':'7944fd709e06643ad515305ba1babca30988605b',
  'cloudflare/tests/probe-policy.test.mjs':'b6a5063ea4e9b980614624573d1327133b5558c5',
  'cloudflare/probe-snapshot.mjs':'0e226f6e7568680aab373de3e88ca551e8e52b53',
- 'cloudflare/tests/probe-snapshot.test.mjs':'f8c9530727c84ee3cba4c1b6cdea5a92bfba05e5'
+ 'cloudflare/tests/probe-snapshot.test.mjs':'f8c9530727c84ee3cba4c1b6cdea5a92bfba05e5',
+ 'cloudflare/probe-report.mjs':'849788e8d3d1392d57037833b7f4ce3319bbf793',
+ 'cloudflare/tests/probe-report.test.mjs':'9f9c86f3099798c70ccbea5d6b5803aa01bafee8'
 });
 const hash=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 function checked(root,path,expected){
@@ -40,7 +42,7 @@ export function runCloudCI(root){
   for(const [path,expected] of Object.entries(pins)){
    const bytes=checked(base,path,expected),target=join(stage,path);mkdirSync(dirname(target),{recursive:true,mode:0o700});writeFileSync(target,bytes,{flag:'wx',mode:0o600});report.checkedFiles++;
   }
-  const result=spawnSync(process.execPath,['--experimental-sqlite','--test','--test-reporter=tap','cloudflare/tests/worker.test.mjs','cloudflare/tests/probe-store.test.mjs','cloudflare/tests/d1-verify.test.mjs','cloudflare/tests/probe-monitor.test.mjs','cloudflare/tests/probe-policy.test.mjs','cloudflare/tests/probe-snapshot.test.mjs'],{cwd:stage,env:{PATH:''},shell:false,timeout:30000,maxBuffer:1024*1024,encoding:'utf8'});
+  const result=spawnSync(process.execPath,['--experimental-sqlite','--test','--test-reporter=tap','cloudflare/tests/worker.test.mjs','cloudflare/tests/probe-store.test.mjs','cloudflare/tests/d1-verify.test.mjs','cloudflare/tests/probe-monitor.test.mjs','cloudflare/tests/probe-policy.test.mjs','cloudflare/tests/probe-snapshot.test.mjs','cloudflare/tests/probe-report.test.mjs'],{cwd:stage,env:{PATH:''},shell:false,timeout:30000,maxBuffer:1024*1024,encoding:'utf8'});
   report.exitCode=result.status;report.signal=result.signal??null;
   const output=result.stdout??'',counts={};
   for(const name of ['tests','pass','fail','cancelled','skipped','todo']){
@@ -49,7 +51,7 @@ export function runCloudCI(root){
    counts[name]=Number(matches[0][1]);
   }
   report.tests=counts;
-  report.status=!result.error&&result.status===0&&counts.tests===68&&counts.pass===68&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0)?'passed':'failed';
+  report.status=!result.error&&result.status===0&&counts.tests===76&&counts.pass===76&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0)?'passed':'failed';
   return report;
  }catch(e){report.reason=e.message;return report}
  finally{if(stage)rmSync(stage,{recursive:true,force:true})}
