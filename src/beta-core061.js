@@ -16,6 +16,8 @@ $('coreRefresh').onclick=refresh;$('coreTopState').onclick=refresh;
 // Single health check on authenticated entry; no repeated network polling or artificial keep-alive.
 refresh();
 $('coreExport').onclick=()=>{if(!last)return;const b=new Blob([JSON.stringify({schema:'atlas.core.public.snapshot.v1',receivedAt:new Date(received).toISOString(),snapshot:last},null,2)],{type:'application/json'}),url=root.URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='atlas-core-diagnostic.json';a.click();setTimeout(()=>root.URL.revokeObjectURL(url),1000)};
-setInterval(()=>{if(!busy&&last&&Date.now()-received>60000&&$('corePanelState').dataset.state!=='error'&&$('corePanelState').dataset.state!=='stale'){state('CONSULTA ANTIGA','stale');$('corePanelMessage').textContent='Última consulta em '+new Date(received).toLocaleString('pt-BR')+' · valores anteriores, atualize manualmente.'}},5000);
-window.addEventListener('pagehide',()=>{controller?.abort();controller=null}); // no automatic network polling
+function checkAge(){if(!busy&&last&&Date.now()-received>60000&&kind!=='error'&&kind!=='stale'){state('CONSULTA ANTIGA','stale');$('corePanelMessage').textContent='Última consulta em '+new Date(received).toLocaleString('pt-BR')+' · valores anteriores, atualize manualmente.'}}
+setInterval(checkAge,5000);
+window.addEventListener('pagehide',()=>{if(!controller)return;const active=controller;controller=null;busy=false;active.abort();$('coreRefresh').disabled=false;$('coreTopState').disabled=false;state('CONSULTA INTERROMPIDA','error');$('corePanelMessage').textContent='Consulta interrompida. Atualize manualmente.';if(!last)$('coreExport').disabled=true});
+window.addEventListener('pageshow',checkAge); // no automatic network polling
 })(globalThis);
