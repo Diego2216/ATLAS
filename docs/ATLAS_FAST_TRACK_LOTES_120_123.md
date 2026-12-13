@@ -1,0 +1,6 @@
+# MAXIMUM EXECUTION 120–123 — isolated schedule gate
+120: local integration of synthetic observation persistence with a unique durable reservation per slot. Not imported by the hosted Worker.
+121: accepts only 15-minute aligned UTC slots and maximum five-minute delivery lag. No trigger configured.
+122: duplicate deliveries still attempt a database reservation; only the winning reservation reads the fixture. 96 synthetic slots plus duplicates produced exactly 96 fixture reads. Three concurrent deliveries of one slot produced one read. This is not a cap on provider invocations, all D1 operations or account-wide usage.
+123: read failures recorded, unconfirmed claims blocked, interrupted reservations remain incomplete, write failures require manual review, no automatic retry. Reservation survives local database reopen. No deletion implemented.
+Local regression Node v22.16.0: 41/41 passed, including 10 new tests, zero fail/cancel/skip/todo, 327.883457 ms. Three new tested blobs verified; four existing dependency blobs checked. Existing official CI not updated. Real Cloudflare integration, quota verification, migrations, scheduling and complete regression remain pending. No public URLs, financial execution, branch promotion, deployment or paid service changes.
