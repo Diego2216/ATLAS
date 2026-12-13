@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {makeSnapshot,compareSnapshot} from '../probe-snapshot.mjs';
+const a={probeId:'fixture-a',observedAt:123,state:'RESPONDING'},b={probeId:'fixture-b',observedAt:456,state:'UNAVAILABLE'};
+test('59: snapshot scope cannot be replaced by core or production',()=>{for(const scope of ['core','production'])assert.throws(()=>compareSnapshot({...makeSnapshot([a]),scope},[]),/Invalid technical snapshot/)});
+test('59: rejects nonfixture identifiers and unknown schema',()=>{assert.throws(()=>makeSnapshot([{...a,probeId:'real-account'}]));assert.throws(()=>compareSnapshot({...makeSnapshot([a]),schema:'other'},[]))});
+test('60: identical duplicate identifiers rejected',()=>{assert.throws(()=>makeSnapshot([a,a]))});
+test('60: conflicting duplicate identifiers rejected in snapshot and current',()=>{const other={...a,state:'UNAVAILABLE'};assert.throws(()=>makeSnapshot([a,other]));assert.throws(()=>compareSnapshot(makeSnapshot([a]),[a,other]))});
+test('61: extra fields rejected without reflecting input',()=>{assert.throws(()=>makeSnapshot([{...a,token:'private-value'}]),e=>e.message==='Invalid technical snapshot')});
+test('61: accessor and symbol fields rejected without invocation',()=>{const row={...a};Object.defineProperty(row,'state',{get(){throw Error('unexpected access')}});assert.throws(()=>makeSnapshot([row]),/Invalid technical snapshot/);assert.throws(()=>makeSnapshot([{...a,[Symbol('extra')]:1}]))});
+test('62: deterministic snapshot and input isolation',()=>{const rows=[{...b},{...a}];const s=makeSnapshot(rows);rows[1].state='UNAVAILABLE';assert.deepEqual(s,makeSnapshot([a,b]))});
+test('62: missing fixture requires review, never restores',()=>{const r=compareSnapshot(makeSnapshot([a,b]),[a]);assert.equal(r.state,'RESTORE_REVIEW');assert.equal(r.missing,1);assert.equal(r.restoreExecuted,false)});
+test('62: conflicts and unexpected rows require manual review',()=>{for(const current of [[{...a,state:'UNAVAILABLE'}],[a,b]])assert.equal(compareSnapshot(makeSnapshot([a]),current).state,'REVIEW_REQUIRED')});
+test('62: invalid timestamp, state and oversized snapshots rejected',()=>{for(const rows of [[{...a,observedAt:0}],[{...a,state:'READY'}],Array(121).fill(a)])assert.throws(()=>makeSnapshot(rows))});
+test('63: report contains only counts and technical scope',()=>{const r=compareSnapshot(makeSnapshot([a,b]),[b,a]);assert.deepEqual(r,{scope:'technical-probe',matched:2,missing:0,conflicts:0,extra:0,state:'MATCH',restoreExecuted:false,cloudValidated:false});assert.doesNotMatch(JSON.stringify(r),/fixture-/)});
