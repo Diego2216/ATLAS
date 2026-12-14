@@ -5,7 +5,8 @@
   "workers_dev": false,
   "preview_urls": false,
   "vars": {
-    "TECHNICAL_SCHEDULE_ENABLED": "false"
+    "TECHNICAL_SCHEDULE_ENABLED": "false",
+    "TECHNICAL_TRIAL_UTC_DAY": ""
   },
   "d1_databases": [
     {

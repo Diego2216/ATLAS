@@ -23,10 +23,11 @@ const pins={
  'cloudflare/worker.mjs':'fbcd2cf584ad5d86ed43e81bab63d10f605011c6',
  'cloudflare/probe-store.mjs':'996b948f29729658d03559091206d9ae36da159e',
  'cloudflare/tests/runtime-probe-candidate.test.mjs':'72cd77bb58805c49841aac5c0e943ea60d79195d',
- 'cloudflare/worker-scheduled-candidate.mjs':'487bc021b554cdc2b5dd3d8262b22dc01fa121ee',
- 'cloudflare/tests/worker-scheduled-candidate.test.mjs':'4a28b8f23df4ef02a08f53dfaa5f322e1793b5a7',
+ 'cloudflare/worker-scheduled-candidate.mjs':'1bfbb3b037b249d191043eec44ed2e2e11f1dc67',
+ 'cloudflare/tests/worker-scheduled-candidate.test.mjs':'7711e530287342394209c44e5cd3e00998878caa',
  'cloudflare/runtime-day-review.sql':'d213d2556757ca311dec3491eba625b930917948',
- 'cloudflare/tests/runtime-day-review.test.mjs':'8f32d848a2964fd1402d2c3995e84cdac5336b82'
+ 'cloudflare/tests/runtime-day-review.test.mjs':'8f32d848a2964fd1402d2c3995e84cdac5336b82',
+ 'cloudflare/wrangler.scheduled-candidate.jsonc':'1dba11647a313986e8dfd7ab204084736c121a83'
 };
 const hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const report={schema:'atlas.candidate.ci.v1',scope:'offline-technical',status:'blocked',checkedFiles:0,tests:null,cloudValidated:false,automaticPromotion:false};
@@ -44,7 +45,7 @@ try{
  const counts={};for(const name of ['tests','pass','fail','cancelled','skipped','todo']){
   const matches=[...(run.stdout??'').matchAll(new RegExp('^# '+name+' (\\d+)\\r?$','gm'))];if(matches.length!==1)throw Error('Unconfirmed test summary');counts[name]=Number(matches[0][1]);
  }
- report.tests=counts;report.status=!run.error&&run.status===0&&counts.tests===77&&counts.pass===77&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0)?'passed':'failed';
+ report.tests=counts;report.status=!run.error&&run.status===0&&counts.tests===83&&counts.pass===83&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0)?'passed':'failed';
 }catch(e){report.reason=e.message}
 finally{if(stage)rmSync(stage,{recursive:true,force:true})}
 console.log(JSON.stringify(report,null,2));if(report.status!=='passed')process.exitCode=1;

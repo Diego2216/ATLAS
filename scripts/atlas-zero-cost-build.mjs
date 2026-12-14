@@ -7,14 +7,14 @@ import {join,resolve} from 'node:path';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const gates=[
  {name:'original',path:'scripts/atlas-build-check.mjs',sha:'556f210b24d8682f370afc7d284749ec31fabf5f'},
- {name:'candidate',path:'scripts/atlas-candidate-ci.mjs',sha:'f00dab1d7f14f1cf1b5ea5a7f61af922a7bd7b8a'}
+ {name:'candidate',path:'scripts/atlas-candidate-ci.mjs',sha:'05b30c2c8899420c497cbe52a7c4ddd19f919663'}
 ];
 const hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const countsOK=(x,n)=>x?.tests===n&&x.pass===n&&['fail','cancelled','skipped','todo'].every(k=>x[k]===0);
 export function accepted(name,r){
  if(r?.status!=='passed'||r.cloudValidated!==false||r.automaticPromotion!==false)return false;
  if(name==='original')return r.schema==='atlas.build.check.v1'&&r.corePassed===true&&r.cloudPassed===true&&r.core?.checkedFiles===29&&r.cloud?.checkedFiles===16&&countsOK(r.cloud.tests,76);
- if(name==='candidate')return r.schema==='atlas.candidate.ci.v1'&&r.scope==='offline-technical'&&r.checkedFiles===21&&countsOK(r.tests,77);
+ if(name==='candidate')return r.schema==='atlas.candidate.ci.v1'&&r.scope==='offline-technical'&&r.checkedFiles===22&&countsOK(r.tests,83);
  return false;
 }
 function runGate(base,gate){
