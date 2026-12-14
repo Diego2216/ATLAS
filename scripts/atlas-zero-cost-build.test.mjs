@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {accepted,summarize} from './atlas-zero-cost-build.mjs';
+const counts=n=>({tests:n,pass:n,fail:0,cancelled:0,skipped:0,todo:0});
+const shared={status:'passed',cloudValidated:false,automaticPromotion:false};
+const original={...shared,schema:'atlas.build.check.v1',corePassed:true,cloudPassed:true,core:{checkedFiles:29},cloud:{checkedFiles:16,tests:counts(76)}};
+const candidate={...shared,schema:'atlas.candidate.ci.v1',scope:'offline-technical',checkedFiles:19,tests:counts(69)};
+const pair=()=>[{name:'original',status:'passed',report:original},{name:'candidate',status:'passed',report:candidate}];
+test('both exact gate summaries required',()=>assert.equal(summarize(pair()).status,'passed'));
+test('missing or reordered gates fail closed',()=>{assert.equal(summarize([pair()[1]]).status,'blocked');assert.equal(summarize(pair().reverse()).status,'blocked')});
+test('failed gate is not hidden by passing candidate',()=>{const p=pair();p[0].status='failed';assert.equal(summarize(p).status,'failed')});
+test('blocked original is not accepted',()=>{const p=pair();p[0].status='blocked';assert.equal(summarize(p).status,'blocked')});
+test('count, failures and skipped tests strictly checked',()=>{for(const patch of [{pass:68},{fail:1},{skipped:1},{tests:70}])assert.equal(accepted('candidate',{...candidate,tests:{...candidate.tests,...patch}}),false)});
+test('wrong schema and cloud or promotion claims denied',()=>{for(const patch of [{schema:'wrong'},{cloudValidated:true},{automaticPromotion:true}])assert.equal(accepted('original',{...original,...patch}),false)});
+test('unknown gate cannot be accepted',()=>assert.equal(accepted('other',candidate),false));
