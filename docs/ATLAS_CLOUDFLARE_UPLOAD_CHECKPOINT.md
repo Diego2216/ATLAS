@@ -1,0 +1,6 @@
+# Controlled upload checkpoint — 2026-12-14
+User reports selecting the homologation branch and updating build configuration. Dashboard screenshot still shows prior deployment 0fb5ddaa and no new version; GitHub candidate head has no check runs at time of verification.
+This documentation-only commit requests a Cloudflare build on the isolated homologation branch, not a deployment or a Cron activation. Expected build command: node --test scripts/atlas-zero-cost-build.test.mjs && node scripts/atlas-zero-cost-build.mjs && node --experimental-sqlite --test cloudflare/tests/runtime-schema-review.test.mjs
+Expected upload command: npx wrangler versions upload --config cloudflare/wrangler.scheduled-candidate.jsonc
+The candidate configuration remains disabled (TECHNICAL_SCHEDULE_ENABLED=false, TECHNICAL_TRIAL_UTC_DAY empty), no public routes or triggers, existing D1 binding. Actions workflow manual-only on this branch. Active interface branch and main are not changed.
+Verify build logs, resulting version and disabled runtime configuration before any promotion. Actual remote build success, usage, and continuous service are not claimed. Remote schema acceptance was recorded separately; no database mutations in this checkpoint.
