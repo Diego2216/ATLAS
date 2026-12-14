@@ -1,0 +1,94 @@
+{
+  "schema": "atlas.zero-cost-build.v1",
+  "status": "passed",
+  "gates": [
+    {
+      "name": "original",
+      "status": "passed",
+      "report": {
+        "schema": "atlas.build.check.v1",
+        "status": "passed",
+        "corePassed": true,
+        "cloudPassed": true,
+        "core": {
+          "schema": "atlas.ci.v1",
+          "mode": "candidate",
+          "manifestBlob": "e8422a479cd1569cb67bdb2de50aa6b90436a4a5",
+          "sourceCommit": "78772d4881a6c01d6dd4af26e90322a1b26ce0f4",
+          "node": "v22.16.0",
+          "status": "passed",
+          "checkedFiles": 29,
+          "phases": [
+            {
+              "name": "recipe",
+              "status": "passed",
+              "exitCode": 0,
+              "signal": null,
+              "error": null
+            },
+            {
+              "name": "manifest",
+              "status": "passed",
+              "exitCode": 0,
+              "signal": null,
+              "error": null
+            },
+            {
+              "name": "smoke",
+              "status": "passed",
+              "exitCode": 0,
+              "signal": null,
+              "error": null
+            }
+          ],
+          "automaticPromotion": false,
+          "cloudValidated": false
+        },
+        "cloud": {
+          "schema": "atlas.cloud.ci.v1",
+          "scope": "technical-probe",
+          "node": "v22.16.0",
+          "status": "passed",
+          "checkedFiles": 16,
+          "totalFiles": 16,
+          "tests": {
+            "tests": 76,
+            "pass": 76,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "automaticPromotion": false,
+          "cloudValidated": false,
+          "exitCode": 0,
+          "signal": null
+        },
+        "cloudValidated": false,
+        "automaticPromotion": false
+      }
+    },
+    {
+      "name": "candidate",
+      "status": "passed",
+      "report": {
+        "schema": "atlas.candidate.ci.v1",
+        "scope": "offline-technical",
+        "status": "passed",
+        "checkedFiles": 21,
+        "tests": {
+          "tests": 77,
+          "pass": 77,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "cloudValidated": false,
+        "automaticPromotion": false
+      }
+    }
+  ],
+  "cloudValidated": false,
+  "automaticPromotion": false
+}
