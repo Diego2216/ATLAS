@@ -17,7 +17,14 @@ const pins={
  'cloudflare/tests/observation-review.test.mjs':'70d4425eb1d56dd65283f91686d760915bc8fd05',
  'cloudflare/tests/schedule-gate-candidate.test.mjs':'2b8a79af0320924e715ade223e6c8e497d43dd5b',
  'cloudflare/tests/scheduled-ledger-candidate.test.mjs':'88d3f8c764ed92163e04b96b45999d9a281eb688',
- 'cloudflare/tests/scheduled-probe-candidate.test.mjs':'ebcc07a99f2ef6a4133154db55dcb7e9d81911cf'
+ 'cloudflare/tests/scheduled-probe-candidate.test.mjs':'ebcc07a99f2ef6a4133154db55dcb7e9d81911cf',
+ 'cloudflare/runtime-probe-candidate.mjs':'ae9f1e10aed22ea09c63e906a5b5a59a3bb8f23a',
+ 'cloudflare/migrations/0004_technical_runtime_checks.sql':'5ceadd005098100e24f3ff0313770edbcbfc0155',
+ 'cloudflare/worker.mjs':'fbcd2cf584ad5d86ed43e81bab63d10f605011c6',
+ 'cloudflare/probe-store.mjs':'996b948f29729658d03559091206d9ae36da159e',
+ 'cloudflare/tests/runtime-probe-candidate.test.mjs':'72cd77bb58805c49841aac5c0e943ea60d79195d',
+ 'cloudflare/worker-scheduled-candidate.mjs':'487bc021b554cdc2b5dd3d8262b22dc01fa121ee',
+ 'cloudflare/tests/worker-scheduled-candidate.test.mjs':'4a28b8f23df4ef02a08f53dfaa5f322e1793b5a7'
 };
 const hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const report={schema:'atlas.candidate.ci.v1',scope:'offline-technical',status:'blocked',checkedFiles:0,tests:null,cloudValidated:false,automaticPromotion:false};
@@ -35,7 +42,7 @@ try{
  const counts={};for(const name of ['tests','pass','fail','cancelled','skipped','todo']){
   const matches=[...(run.stdout??'').matchAll(new RegExp('^# '+name+' (\\d+)\\r?$','gm'))];if(matches.length!==1)throw Error('Unconfirmed test summary');counts[name]=Number(matches[0][1]);
  }
- report.tests=counts;report.status=!run.error&&run.status===0&&counts.tests===51&&counts.pass===51&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0)?'passed':'failed';
+ report.tests=counts;report.status=!run.error&&run.status===0&&counts.tests===69&&counts.pass===69&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0)?'passed':'failed';
 }catch(e){report.reason=e.message}
 finally{if(stage)rmSync(stage,{recursive:true,force:true})}
 console.log(JSON.stringify(report,null,2));if(report.status!=='passed')process.exitCode=1;
