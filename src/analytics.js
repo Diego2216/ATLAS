@@ -1,5 +1,5 @@
 'use strict';
-window.AtlasStats=(()=>{
+globalThis.AtlasStats=(()=>{
 const valid=a=>a.filter(d=>Number.isInteger(d)&&d>=0&&d<=9);
 const counts=a=>{const c=Array(10).fill(0);for(const d of valid(a))c[d]++;return c};
 function describe(a){a=valid(a);const n=a.length,c=counts(a),p=c.map(v=>n?v/n:0);return{n,c,p,entropy:n?-p.reduce((s,v)=>s+(v?v*Math.log2(v):0),0):null,chi2:n?c.reduce((s,v)=>s+(v-n/10)**2/(n/10),0):null,expected:n/10,adequate:n>=50}}

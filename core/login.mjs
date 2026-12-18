@@ -12,7 +12,7 @@ function send(res,code,body,type='application/json; charset=utf-8',csp="default-
 async function body(req){if(!/^application\/json(?:\s*;.*)?$/i.test(req.headers['content-type']??''))throw Error('JSON required');const parts=[];let n=0;for await(const x of req){n+=x.length;if(n>4096){req.destroy();throw Error('Request too large')}parts.push(x)}return JSON.parse(Buffer.concat(parts).toString('utf8'))}
 const shellCSP="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'";
 const terminalCSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data: https:; connect-src 'self' https://api.derivws.com wss://api.derivws.com https://api.github.com https://atlas-core-preview.onrender.com; frame-ancestors 'self'; object-src 'none'; form-action 'self'; base-uri 'self'";
-export function createLogin(env,root,{now=Date.now}={}){
+export function createLogin(env,root,{now=Date.now,center=null}={}){
  if(!env.ATLAS_LOGIN_EMAIL&&!env.ATLAS_LOGIN_PASSWORD_HASH)return null;
  if(typeof env.ATLAS_LOGIN_EMAIL!=='string'||!/^\S+@\S+\.\S+$/.test(env.ATLAS_LOGIN_EMAIL)||env.ATLAS_LOGIN_EMAIL.length>254)throw Error('Invalid ATLAS login email');
  const ph=parse(env.ATLAS_LOGIN_PASSWORD_HASH),email=env.ATLAS_LOGIN_EMAIL.toLowerCase(),sessions=new Map();let attempts=[],busy=false;
@@ -21,7 +21,7 @@ export function createLogin(env,root,{now=Date.now}={}){
  function auth(req){clean();const t=token(req);return /^[a-f0-9]{64}$/.test(t)?sessions.get(hash(t))??null:null}
  async function handle(req,res,u){
  const p=u.pathname,m=req.method;
- if(!['/','/login','/login-client.js','/terminal','/auth/login','/auth/logout','/auth/status','/progresso','/progress.js'].includes(p)&&!p.startsWith('/src/'))return false;
+ if(!['/','/login','/login-client.js','/terminal','/connections','/connections/api','/auth/login','/auth/logout','/auth/status','/progresso','/progress.js'].includes(p)&&!p.startsWith('/src/'))return false;
  try{
  if(m==='GET'&&p==='/progresso'){send(res,200,readFileSync(join(root,'core/progress.html')),'text/html; charset=utf-8',"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.github.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");return true}
  if(m==='GET'&&p==='/progress.js'){send(res,200,readFileSync(join(root,'core/progress.js')),'application/javascript; charset=utf-8');return true}
@@ -33,6 +33,22 @@ export function createLogin(env,root,{now=Date.now}={}){
  if(m==='POST'&&p==='/auth/logout'){if(req.headers.origin!==origin){send(res,403,{error:'origin'});return true}const t=token(req);if(t)sessions.delete(hash(t));setCookie(res,'',0);send(res,200,{ok:true});return true}
  const expires=auth(req);
  if(!expires){if(token(req))setCookie(res,'',0);send(res,401,{error:'login_required'});return true}
+ if(center && (p==='/connections'||p==='/connections/api')){
+  if(u.search){send(res,400,{error:'invalid_query'});return true}
+  if(m==='GET'&&p==='/connections'){
+   send(res,200,readFileSync(join(root,'core/connections.html')),'text/html; charset=utf-8',shellCSP);return true
+  }
+  if(p==='/connections/api'&&m==='GET'){send(res,200,center.status());return true}
+  if(p==='/connections/api'&&m==='POST'){
+   if(req.headers.origin!==origin){send(res,403,{error:'origin'});return true}
+   const input=await body(req);
+   if(!auth(req)){send(res,401,{error:'login_required'});return true}
+   const result=await center.handle(input);
+   if(!auth(req)){send(res,401,{error:'login_required'});return true}
+   send(res,result.error==='LIMITED'?429:result.error?409:200,result);return true
+  }
+  send(res,405,{error:'method'});return true
+ }
  if(m==='GET'&&p==='/auth/status'){send(res,200,{ok:true,expires});return true}
  if(m==='GET'&&p==='/terminal'){send(res,200,terminal,'text/html; charset=utf-8',terminalCSP);return true}
  if(m==='GET'&&/^\/src\/[a-zA-Z0-9_-]+\.(?:js|css)$/.test(p)){

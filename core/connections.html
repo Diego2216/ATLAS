@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS · Conexões</title>
+<style>
+:root{color-scheme:dark;background:#010504;color:#e8fff5;font:15px/1.5 ui-monospace,monospace}
+body{margin:auto;padding:clamp(12px,3vw,48px);max-width:1170px}
+header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}a,output{color:#69dce8}h1,h2,p{margin:8px 0}h1{font-size:22px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px}
+section{background:#081710;border:1px solid #214238;padding:16px;border-radius:12px;min-width:0}
+button,input{background:#091911;border:1px solid #30564a;color:inherit;font:inherit;border-radius:6px;padding:9px;min-height:44px;box-sizing:border-box}
+input{width:100%;font-size:16px}button,summary{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button:hover,button:focus-visible{border-color:#20e7a0}strong,h2,summary{color:#20e7a0}
+small{color:#a8c8bc}aside{margin:14px 0;color:#f3b562}details{margin-top:16px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{min-width:0;font-size:13px}
+[data-action=EMERGENCY],[role=alert]{color:#f0788a}
+article{max-height:200px;overflow:auto}summary{padding:8px 0}output{display:block;min-height:24px}
+@media(max-width:500px){section{padding:12px}form{grid-template-columns:1fr}}
+</style>
+<header><h1>ATLAS / Conexões</h1><a href="/terminal">Voltar ao terminal</a></header>
+<p id="feed" role="status">Consultando o servidor…</p>
+<details><summary>Estatísticas dos sete mercados</summary>
+<small>Até 100 ticks consecutivos por mercado desde a última interrupção. Contagens dos dígitos de 0 a 9, maior sequência repetida e qui-quadrado a partir de 50 amostras. Dados descritivos.</small>
+<div id="markets"></div></details>
+<aside>Somente leitura na Deriv. Os controles simulam estados por até 60 segundos e não enviam ordens. Rascunhos em USD e estados são temporários. Ao reiniciar o servidor, ambos os ambientes ficam parados.</aside>
+<main></main>
+<template>
+<section>
+<header><h2></h2><strong></strong></header>
+<p class="account"></p>
+<button data-action="READ">Consultar saldo e extrato</button>
+<output></output><article></article>
+<hr>
+<p>Controle de simulação</p>
+<nav>
+<button data-action="START">Iniciar</button><button data-action="PAUSE">Pausar</button>
+<button data-action="RESUME">Retomar</button><button data-action="STOP">Parar</button>
+<button data-action="EMERGENCY">Bloquear</button><button data-action="RESET">Desbloquear</button>
+</nav>
+<details>
+<summary>Perfil de risco · simulação</summary>
+<p><small>Valores em centavos de dólar, exceto quantidade. Stake vazio solicita o mínimo do contrato, ainda sem confirmação da Deriv. Edite com o controle parado.</small></p>
+<form></form>
+</details>
+<p role="alert"></p>
+</section>
+</template>
+<script src="/src/connection-center.js"></script>
+</html>
