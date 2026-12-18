@@ -60,3 +60,18 @@ Cada número aparece uma vez. A coluna central indica a evidência disponível n
 | 78–80 | Execução desabilitada | Homologação DEMO, REAL em leitura e auditoria operacional |
 
 A expansão internacional permanece posterior à Deriv. O centro recebe um leitor e funções de saúde e estatísticas por injeção. Nenhuma corretora adicional foi conectada.
+
+## Verificação privada sob demanda
+
+No servidor de homologação com segredos já provisionados, rodar primeiro
+`node scripts/deriv-private-check.mjs DEMO`. Após conferir o resultado, validar
+separadamente com `node scripts/deriv-private-check.mjs REAL` apenas para leitura autorizada.
+Não passar tokens pela linha de comando. Nenhum modo é selecionado por padrão.
+
+O código de saída 0 indica READ_OK, com conta ativa, identidade e moeda conferidas,
+saldo consistente entre REST e WebSocket e extrato válido na amostra consultada.
+REVIEW_BALANCE pede nova conferência de saldo após o intervalo entre leituras.
+NOT_CONFIGURED indica configuração ausente, inválida ou compartilhada entre modos.
+UNVERIFIED indica leitura inconclusiva. INVALID_ARGUMENT exige um único modo.
+Todos esses estados retornam código 1. O diagnóstico omite valores e identificadores.
+Uma leitura bem-sucedida não aprova execução, estratégia ou conciliação integral.
