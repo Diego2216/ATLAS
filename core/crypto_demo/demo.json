@@ -1,0 +1,10 @@
+{
+  "dry_run": true, "dry_run_wallet": 1000, "max_open_trades": 1,
+  "stake_currency": "USD", "stake_amount": 100, "trading_mode": "spot",
+  "timeframe": "5m", "initial_state": "running", "cancel_open_orders_on_exit": true,
+  "exchange": {"name":"kraken","pair_whitelist":["BTC/USD"], "pair_blacklist":[],
+               "ccxt_config":{"requests_trust_env":true,"aiohttp_trust_env":true,"enableRateLimit":true}},
+  "pairlists":[{"method":"StaticPairList"}],
+  "entry_pricing":{"price_side":"same","use_order_book":true,"order_book_top":1},
+  "exit_pricing":{"price_side":"same","use_order_book":true,"order_book_top":1}
+}
